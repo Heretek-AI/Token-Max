@@ -1,0 +1,1313 @@
+{
+  "id": "opencode",
+  "name": "OpenCode",
+  "category": "coding-router",
+  "url": "https://opencode.ai/go",
+  "sourceUrls": [
+    "https://opencode.ai/inference/go/v1/models",
+    "https://opencode.ai/go"
+  ],
+  "syncMode": "api",
+  "lastVerified": "2026-12-07",
+  "stackingPolicy": "prohibited",
+  "stackingPolicyNote": "Terms of Service: prohibits users who \"create, maintain, or use multiple accounts to circumvent usage limits, access restrictions, billing obligations... or any other restriction or policy.\"",
+  "dataTraining": "Zero data retention (0 days) on most models; 30 days on Grok 4.6 & GPT-5.6 Luna; Muse Spark Contributor trains on code",
+  "ipIndemnity": false,
+  "gotchas": [
+    "OpenCode Go ($10/mo) provides $15, $30, or $60 monthly usage allowance per model with 20% 5h and 50% weekly caps",
+    "Optional 'Use balance' falls back to Zen PAYG balance when Go model limits are reached",
+    "DeepSeek V4.1 Flash has 4× promotional limits ($60/mo limit) through Sep 20, 2026 (normally $15)",
+    "Muse Spark Contributor models train on prompt/output data and are not zero data retention (ZDR); all other Go models provide zero training (0 days retention, except Grok 4.6 and GPT-5.6 Luna with 30 days retention)",
+    "Zen PAYG charges $1.23 card processing fee on top-ups; auto top-up at $20 below $5 balance"
+  ],
+  "tosHighlights": [
+    "Zero data retention on most Go models (0 days); 30 days on Grok 4.6 and GPT-5.6 Luna; Muse Spark Contributor trains on code",
+    "Zen models US-hosted with zero retention"
+  ],
+  "tiers": [
+    {
+      "name": "OpenSource CLI",
+      "monthlyPrice": 0,
+      "poolArchitecture": "free-stealth",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "BYOK any provider"
+      ],
+      "notes": "Free open-source agent; BYOK to any provider (preserved from legacy data)."
+    },
+    {
+      "name": "Go",
+      "monthlyPrice": 10,
+      "poolArchitecture": "shared-proportional",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {
+        "deepseek-v4.1-flash-1017": 100,
+        "deepseek-v4-pro": 15,
+        "glm-5.3": 200,
+        "grok-4.7": 15,
+        "muse-spark-1.2-contributor": 60,
+        "muse-spark-1.3-contributor": 60,
+        "glm-5.3-flash": 60,
+        "gpt-5.6-luna": 15,
+        "gpt-6-luna": 15,
+        "claude-haiku-5.5": 15,
+        "kimi-k3": 15,
+        "mimo-v2.6-flash": 60,
+        "mimo-v2.6-pro": 15,
+        "minimax-m3": 60,
+        "minimax-m3.1-flash": 20,
+        "qwen3.8-max": 15,
+        "qwen3.8-flash": 30,
+        "qwen3.7-plus": 60,
+        "kimi-k3.1-pro": 60,
+        "gemini-4-argon": 15,
+        "hy4": 60,
+        "qwen4-max": 15,
+        "longcat-2.5": 60,
+        "step-5": 60,
+        "hy4-flash": 100,
+        "glm-5.4": 15,
+        "minimax-m4": 15
+      },
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [
+        {
+          "modelId": "iceman-contributor-free",
+          "modelName": "Iceman Contributor Free",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "beam-contributor",
+          "modelName": "Beam Contributor",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "subq-savant-1.4-free",
+          "modelName": "SubQ Savant 1.4 Free",
+          "dailyRequestCap": null,
+          "training": false,
+          "zdr": false,
+          "temporary": true
+        }
+      ],
+      "models": [
+        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4 Pro",
+        "GLM-5.3",
+        "Grok 4.7",
+        "Muse Spark 1.2 Contributor",
+        "Muse Spark 1.3 Contributor",
+        "GLM-5.3-Flash",
+        "GPT-5.6 Luna",
+        "GPT-6 Luna",
+        "Claude Haiku 5.5",
+        "Kimi K3",
+        "MiMo-V2.6-Flash",
+        "MiMo-V2.6-Pro",
+        "MiniMax-M3",
+        "MiniMax M3.1 Flash",
+        "Qwen3.8 Max",
+        "Qwen3.8 Flash",
+        "Qwen3.7 Plus",
+        "Kimi K3.1 Pro",
+        "Gemini 4 Argon",
+        "Hy4",
+        "Qwen4 Max",
+        "LongCat-2.5",
+        "Step 5",
+        "Hy4 flash",
+        "GLM-5.4",
+        "MiniMax M4"
+      ],
+      "peakSchedules": {
+        "deepseek-v4.1-flash-1017": {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "utcWindows": [
+            {
+              "start": "01:00",
+              "end": "04:00"
+            },
+            {
+              "start": "06:00",
+              "end": "10:00"
+            }
+          ],
+          "multiplier": 2
+        },
+        "deepseek-v4-pro": {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "utcWindows": [
+            {
+              "start": "01:00",
+              "end": "04:00"
+            },
+            {
+              "start": "06:00",
+              "end": "10:00"
+            }
+          ],
+          "multiplier": 2
+        }
+      },
+      "modelPricing": {
+        "deepseek-v4.1-flash-1017": {
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.003,
+          "cacheWrite": null
+        },
+        "deepseek-v4-pro": {
+          "input": 0.66,
+          "output": 1.98,
+          "cacheRead": 0.022,
+          "cacheWrite": null
+        },
+        "glm-5.3": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": null
+        },
+        "grok-4.7": {
+          "input": 2,
+          "output": 6,
+          "cacheRead": 0.5,
+          "cacheWrite": null
+        },
+        "muse-spark-1.2-contributor": {
+          "input": 0.1,
+          "output": 0.2,
+          "cacheRead": 0.002,
+          "cacheWrite": null
+        },
+        "muse-spark-1.3-contributor": {
+          "input": 0.1,
+          "output": 0.2,
+          "cacheRead": 0.002,
+          "cacheWrite": null
+        },
+        "glm-5.3-flash": {
+          "input": 0.15,
+          "output": 0.5,
+          "cacheRead": 0.03,
+          "cacheWrite": null
+        },
+        "gpt-5.6-luna": {
+          "input": 0.2,
+          "output": 1.2,
+          "cacheRead": 0.02,
+          "cacheWrite": 0.25
+        },
+        "gpt-6-luna": {
+          "input": 0.1,
+          "output": 0.5,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125
+        },
+        "claude-haiku-5.5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125
+        },
+        "kimi-k3": {
+          "input": 3,
+          "output": 15,
+          "cacheRead": 0.3,
+          "cacheWrite": 3
+        },
+        "mimo-v2.6-flash": {
+          "input": 0.14,
+          "output": 0.28,
+          "cacheRead": 0.0028,
+          "cacheWrite": null
+        },
+        "mimo-v2.6-pro": {
+          "input": 0.435,
+          "output": 0.87,
+          "cacheRead": 0.003625,
+          "cacheWrite": null
+        },
+        "minimax-m3": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.06,
+          "cacheWrite": null
+        },
+        "minimax-m3.1-flash": {
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.015,
+          "cacheWrite": null
+        },
+        "qwen3.8-max": {
+          "input": 2,
+          "output": 6,
+          "cacheRead": 0.25,
+          "cacheWrite": 2.5
+        },
+        "qwen3.8-flash": {
+          "input": 0.15,
+          "output": 0.47,
+          "cacheRead": 0.016,
+          "cacheWrite": 0.2
+        },
+        "qwen3.7-plus": {
+          "input": 0.4,
+          "output": 1.6,
+          "cacheRead": 0.04,
+          "cacheWrite": 0.5
+        },
+        "kimi-k3.1-pro": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.2,
+          "cacheWrite": 2
+        },
+        "gemini-4-argon": {
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "cacheWrite": null
+        },
+        "hy4": {
+          "input": 0.834,
+          "output": 2.501,
+          "cacheRead": 0.042,
+          "cacheWrite": null
+        },
+        "qwen4-max": {
+          "input": 1.5,
+          "output": 4.5,
+          "cacheRead": 0.075,
+          "cacheWrite": 1.875
+        },
+        "longcat-2.5": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.006,
+          "cacheWrite": 0
+        },
+        "step-5": {
+          "input": 1,
+          "output": 2.7,
+          "cacheRead": 0.1,
+          "cacheWrite": null
+        },
+        "hy4-flash": {
+          "input": 0.07,
+          "output": 0.281,
+          "cacheRead": 0.003,
+          "cacheWrite": null
+        },
+        "glm-5.4": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": null
+        },
+        "minimax-m4": {
+          "input": 0.8,
+          "output": 3.1,
+          "cacheRead": 0.05,
+          "cacheWrite": null
+        },
+        "iceman-contributor-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        },
+        "beam-contributor": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        },
+        "subq-savant-1.4-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        }
+      },
+      "notes": "One shared proportional meter: sum(listCost_i / allowance_i) <= 1. Per-model monthly dollar allowances live-synced from opencode.ai Go API."
+    },
+    {
+      "name": "Go Plus",
+      "monthlyPrice": 40,
+      "poolArchitecture": "shared-proportional",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {
+        "deepseek-v4.1-flash-1017": 200,
+        "deepseek-v4-pro": 60,
+        "glm-5.3": 400,
+        "grok-4.7": 60,
+        "muse-spark-1.2-contributor": 120,
+        "muse-spark-1.3-contributor": 120,
+        "glm-5.3-flash": 180,
+        "gpt-5.6-luna": 60,
+        "gpt-6-luna": 60,
+        "claude-haiku-5.5": 60,
+        "kimi-k3": 60,
+        "mimo-v2.6-flash": 120,
+        "mimo-v2.6-pro": 60,
+        "minimax-m3": 180,
+        "minimax-m3.1-flash": 80,
+        "qwen3.8-max": 60,
+        "qwen3.8-flash": 90,
+        "qwen3.7-plus": 180,
+        "kimi-k3.1-pro": 120,
+        "gemini-4-argon": 60,
+        "hy4": 240,
+        "qwen4-max": 60,
+        "longcat-2.5": 240,
+        "step-5": 180,
+        "hy4-flash": 200,
+        "glm-5.4": 60,
+        "minimax-m4": 60
+      },
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [
+        {
+          "modelId": "iceman-contributor-free",
+          "modelName": "Iceman Contributor Free",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "beam-contributor",
+          "modelName": "Beam Contributor",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "subq-savant-1.4-free",
+          "modelName": "SubQ Savant 1.4 Free",
+          "dailyRequestCap": null,
+          "training": false,
+          "zdr": false,
+          "temporary": true
+        }
+      ],
+      "models": [
+        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4 Pro",
+        "GLM-5.3",
+        "Grok 4.7",
+        "Muse Spark 1.2 Contributor",
+        "Muse Spark 1.3 Contributor",
+        "GLM-5.3-Flash",
+        "GPT-5.6 Luna",
+        "GPT-6 Luna",
+        "Claude Haiku 5.5",
+        "Kimi K3",
+        "MiMo-V2.6-Flash",
+        "MiMo-V2.6-Pro",
+        "MiniMax-M3",
+        "MiniMax M3.1 Flash",
+        "Qwen3.8 Max",
+        "Qwen3.8 Flash",
+        "Qwen3.7 Plus",
+        "Kimi K3.1 Pro",
+        "Gemini 4 Argon",
+        "Hy4",
+        "Qwen4 Max",
+        "LongCat-2.5",
+        "Step 5",
+        "Hy4 flash",
+        "GLM-5.4",
+        "MiniMax M4"
+      ],
+      "peakSchedules": {
+        "deepseek-v4.1-flash-1017": {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "utcWindows": [
+            {
+              "start": "01:00",
+              "end": "04:00"
+            },
+            {
+              "start": "06:00",
+              "end": "10:00"
+            }
+          ],
+          "multiplier": 2
+        },
+        "deepseek-v4-pro": {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "utcWindows": [
+            {
+              "start": "01:00",
+              "end": "04:00"
+            },
+            {
+              "start": "06:00",
+              "end": "10:00"
+            }
+          ],
+          "multiplier": 2
+        }
+      },
+      "modelPricing": {
+        "deepseek-v4.1-flash-1017": {
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.003,
+          "cacheWrite": null
+        },
+        "deepseek-v4-pro": {
+          "input": 0.66,
+          "output": 1.98,
+          "cacheRead": 0.022,
+          "cacheWrite": null
+        },
+        "glm-5.3": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": null
+        },
+        "grok-4.7": {
+          "input": 2,
+          "output": 6,
+          "cacheRead": 0.5,
+          "cacheWrite": null
+        },
+        "muse-spark-1.2-contributor": {
+          "input": 0.1,
+          "output": 0.2,
+          "cacheRead": 0.002,
+          "cacheWrite": null
+        },
+        "muse-spark-1.3-contributor": {
+          "input": 0.1,
+          "output": 0.2,
+          "cacheRead": 0.002,
+          "cacheWrite": null
+        },
+        "glm-5.3-flash": {
+          "input": 0.15,
+          "output": 0.5,
+          "cacheRead": 0.03,
+          "cacheWrite": null
+        },
+        "gpt-5.6-luna": {
+          "input": 0.2,
+          "output": 1.2,
+          "cacheRead": 0.02,
+          "cacheWrite": 0.25
+        },
+        "gpt-6-luna": {
+          "input": 0.1,
+          "output": 0.5,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125
+        },
+        "claude-haiku-5.5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125
+        },
+        "kimi-k3": {
+          "input": 3,
+          "output": 15,
+          "cacheRead": 0.3,
+          "cacheWrite": 3
+        },
+        "mimo-v2.6-flash": {
+          "input": 0.14,
+          "output": 0.28,
+          "cacheRead": 0.0028,
+          "cacheWrite": null
+        },
+        "mimo-v2.6-pro": {
+          "input": 0.435,
+          "output": 0.87,
+          "cacheRead": 0.003625,
+          "cacheWrite": null
+        },
+        "minimax-m3": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.06,
+          "cacheWrite": null
+        },
+        "minimax-m3.1-flash": {
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.015,
+          "cacheWrite": null
+        },
+        "qwen3.8-max": {
+          "input": 2,
+          "output": 6,
+          "cacheRead": 0.25,
+          "cacheWrite": 2.5
+        },
+        "qwen3.8-flash": {
+          "input": 0.15,
+          "output": 0.47,
+          "cacheRead": 0.016,
+          "cacheWrite": 0.2
+        },
+        "qwen3.7-plus": {
+          "input": 0.4,
+          "output": 1.6,
+          "cacheRead": 0.04,
+          "cacheWrite": 0.5
+        },
+        "kimi-k3.1-pro": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.2,
+          "cacheWrite": 2
+        },
+        "gemini-4-argon": {
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "cacheWrite": null
+        },
+        "hy4": {
+          "input": 0.834,
+          "output": 2.501,
+          "cacheRead": 0.042,
+          "cacheWrite": null
+        },
+        "qwen4-max": {
+          "input": 1.5,
+          "output": 4.5,
+          "cacheRead": 0.075,
+          "cacheWrite": 1.875
+        },
+        "longcat-2.5": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.006,
+          "cacheWrite": 0
+        },
+        "step-5": {
+          "input": 1,
+          "output": 2.7,
+          "cacheRead": 0.1,
+          "cacheWrite": null
+        },
+        "hy4-flash": {
+          "input": 0.07,
+          "output": 0.281,
+          "cacheRead": 0.003,
+          "cacheWrite": null
+        },
+        "glm-5.4": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": null
+        },
+        "minimax-m4": {
+          "input": 0.8,
+          "output": 3.1,
+          "cacheRead": 0.05,
+          "cacheWrite": null
+        },
+        "iceman-contributor-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        },
+        "beam-contributor": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        },
+        "subq-savant-1.4-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        }
+      },
+      "notes": "Go Plus shared proportional allowances (go-plus key)."
+    },
+    {
+      "name": "Go Teams",
+      "monthlyPrice": 20,
+      "poolArchitecture": "shared-proportional",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {
+        "deepseek-v4.1-flash-1017": 105,
+        "deepseek-v4-pro": 20,
+        "glm-5.3": 205,
+        "grok-4.7": 20,
+        "muse-spark-1.2-contributor": 65,
+        "muse-spark-1.3-contributor": 65,
+        "glm-5.3-flash": 65,
+        "gpt-5.6-luna": 20,
+        "gpt-6-luna": 20,
+        "claude-haiku-5.5": 20,
+        "kimi-k3": 20,
+        "mimo-v2.6-flash": 65,
+        "mimo-v2.6-pro": 20,
+        "minimax-m3": 65,
+        "minimax-m3.1-flash": 25,
+        "qwen3.8-max": 20,
+        "qwen3.8-flash": 35,
+        "qwen3.7-plus": 65,
+        "kimi-k3.1-pro": 65,
+        "gemini-4-argon": 20,
+        "hy4": 65,
+        "qwen4-max": 20,
+        "longcat-2.5": 65,
+        "step-5": 65,
+        "hy4-flash": 105,
+        "glm-5.4": 20,
+        "minimax-m4": 20
+      },
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [
+        {
+          "modelId": "iceman-contributor-free",
+          "modelName": "Iceman Contributor Free",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "beam-contributor",
+          "modelName": "Beam Contributor",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "subq-savant-1.4-free",
+          "modelName": "SubQ Savant 1.4 Free",
+          "dailyRequestCap": null,
+          "training": false,
+          "zdr": false,
+          "temporary": true
+        }
+      ],
+      "models": [
+        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4 Pro",
+        "GLM-5.3",
+        "Grok 4.7",
+        "Muse Spark 1.2 Contributor",
+        "Muse Spark 1.3 Contributor",
+        "GLM-5.3-Flash",
+        "GPT-5.6 Luna",
+        "GPT-6 Luna",
+        "Claude Haiku 5.5",
+        "Kimi K3",
+        "MiMo-V2.6-Flash",
+        "MiMo-V2.6-Pro",
+        "MiniMax-M3",
+        "MiniMax M3.1 Flash",
+        "Qwen3.8 Max",
+        "Qwen3.8 Flash",
+        "Qwen3.7 Plus",
+        "Kimi K3.1 Pro",
+        "Gemini 4 Argon",
+        "Hy4",
+        "Qwen4 Max",
+        "LongCat-2.5",
+        "Step 5",
+        "Hy4 flash",
+        "GLM-5.4",
+        "MiniMax M4"
+      ],
+      "peakSchedules": {
+        "deepseek-v4.1-flash-1017": {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "utcWindows": [
+            {
+              "start": "01:00",
+              "end": "04:00"
+            },
+            {
+              "start": "06:00",
+              "end": "10:00"
+            }
+          ],
+          "multiplier": 2
+        },
+        "deepseek-v4-pro": {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "utcWindows": [
+            {
+              "start": "01:00",
+              "end": "04:00"
+            },
+            {
+              "start": "06:00",
+              "end": "10:00"
+            }
+          ],
+          "multiplier": 2
+        }
+      },
+      "modelPricing": {
+        "deepseek-v4.1-flash-1017": {
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.003,
+          "cacheWrite": null
+        },
+        "deepseek-v4-pro": {
+          "input": 0.66,
+          "output": 1.98,
+          "cacheRead": 0.022,
+          "cacheWrite": null
+        },
+        "glm-5.3": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": null
+        },
+        "grok-4.7": {
+          "input": 2,
+          "output": 6,
+          "cacheRead": 0.5,
+          "cacheWrite": null
+        },
+        "muse-spark-1.2-contributor": {
+          "input": 0.1,
+          "output": 0.2,
+          "cacheRead": 0.002,
+          "cacheWrite": null
+        },
+        "muse-spark-1.3-contributor": {
+          "input": 0.1,
+          "output": 0.2,
+          "cacheRead": 0.002,
+          "cacheWrite": null
+        },
+        "glm-5.3-flash": {
+          "input": 0.15,
+          "output": 0.5,
+          "cacheRead": 0.03,
+          "cacheWrite": null
+        },
+        "gpt-5.6-luna": {
+          "input": 0.2,
+          "output": 1.2,
+          "cacheRead": 0.02,
+          "cacheWrite": 0.25
+        },
+        "gpt-6-luna": {
+          "input": 0.1,
+          "output": 0.5,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125
+        },
+        "claude-haiku-5.5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125
+        },
+        "kimi-k3": {
+          "input": 3,
+          "output": 15,
+          "cacheRead": 0.3,
+          "cacheWrite": 3
+        },
+        "mimo-v2.6-flash": {
+          "input": 0.14,
+          "output": 0.28,
+          "cacheRead": 0.0028,
+          "cacheWrite": null
+        },
+        "mimo-v2.6-pro": {
+          "input": 0.435,
+          "output": 0.87,
+          "cacheRead": 0.003625,
+          "cacheWrite": null
+        },
+        "minimax-m3": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.06,
+          "cacheWrite": null
+        },
+        "minimax-m3.1-flash": {
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.015,
+          "cacheWrite": null
+        },
+        "qwen3.8-max": {
+          "input": 2,
+          "output": 6,
+          "cacheRead": 0.25,
+          "cacheWrite": 2.5
+        },
+        "qwen3.8-flash": {
+          "input": 0.15,
+          "output": 0.47,
+          "cacheRead": 0.016,
+          "cacheWrite": 0.2
+        },
+        "qwen3.7-plus": {
+          "input": 0.4,
+          "output": 1.6,
+          "cacheRead": 0.04,
+          "cacheWrite": 0.5
+        },
+        "kimi-k3.1-pro": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.2,
+          "cacheWrite": 2
+        },
+        "gemini-4-argon": {
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "cacheWrite": null
+        },
+        "hy4": {
+          "input": 0.834,
+          "output": 2.501,
+          "cacheRead": 0.042,
+          "cacheWrite": null
+        },
+        "qwen4-max": {
+          "input": 1.5,
+          "output": 4.5,
+          "cacheRead": 0.075,
+          "cacheWrite": 1.875
+        },
+        "longcat-2.5": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.006,
+          "cacheWrite": 0
+        },
+        "step-5": {
+          "input": 1,
+          "output": 2.7,
+          "cacheRead": 0.1,
+          "cacheWrite": null
+        },
+        "hy4-flash": {
+          "input": 0.07,
+          "output": 0.281,
+          "cacheRead": 0.003,
+          "cacheWrite": null
+        },
+        "glm-5.4": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": null
+        },
+        "minimax-m4": {
+          "input": 0.8,
+          "output": 3.1,
+          "cacheRead": 0.05,
+          "cacheWrite": null
+        },
+        "iceman-contributor-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        },
+        "beam-contributor": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        },
+        "subq-savant-1.4-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        }
+      },
+      "notes": "Per-seat price $20."
+    },
+    {
+      "name": "Zen PAYG",
+      "monthlyPrice": 0,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [
+        {
+          "modelId": "iceman-contributor-free",
+          "modelName": "Iceman Contributor Free",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "beam-contributor",
+          "modelName": "Beam Contributor",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "subq-savant-1.4-free",
+          "modelName": "SubQ Savant 1.4 Free",
+          "dailyRequestCap": null,
+          "training": false,
+          "zdr": false,
+          "temporary": true
+        }
+      ],
+      "models": [
+        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4 Pro",
+        "GLM-5.3",
+        "Grok 4.7",
+        "Muse Spark 1.2 Contributor",
+        "Muse Spark 1.3 Contributor",
+        "GLM-5.3-Flash",
+        "GPT-5.6 Luna",
+        "GPT-6 Luna",
+        "Claude Haiku 5.5",
+        "Kimi K3",
+        "MiMo-V2.6-Flash",
+        "MiMo-V2.6-Pro",
+        "MiniMax-M3",
+        "MiniMax M3.1 Flash",
+        "Qwen3.8 Max",
+        "Qwen3.8 Flash",
+        "Qwen3.7 Plus",
+        "Kimi K3.1 Pro",
+        "Gemini 4 Argon",
+        "Hy4",
+        "Qwen4 Max",
+        "LongCat-2.5",
+        "Step 5",
+        "Hy4 flash",
+        "GLM-5.4",
+        "MiniMax M4"
+      ],
+      "peakSchedules": {
+        "deepseek-v4.1-flash-1017": {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "utcWindows": [
+            {
+              "start": "01:00",
+              "end": "04:00"
+            },
+            {
+              "start": "06:00",
+              "end": "10:00"
+            }
+          ],
+          "multiplier": 2
+        },
+        "deepseek-v4-pro": {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "utcWindows": [
+            {
+              "start": "01:00",
+              "end": "04:00"
+            },
+            {
+              "start": "06:00",
+              "end": "10:00"
+            }
+          ],
+          "multiplier": 2
+        }
+      },
+      "modelPricing": {
+        "deepseek-v4.1-flash-1017": {
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.003,
+          "cacheWrite": null
+        },
+        "deepseek-v4-pro": {
+          "input": 0.66,
+          "output": 1.98,
+          "cacheRead": 0.022,
+          "cacheWrite": null
+        },
+        "glm-5.3": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": null
+        },
+        "grok-4.7": {
+          "input": 2,
+          "output": 6,
+          "cacheRead": 0.5,
+          "cacheWrite": null
+        },
+        "muse-spark-1.2-contributor": {
+          "input": 0.1,
+          "output": 0.2,
+          "cacheRead": 0.002,
+          "cacheWrite": null
+        },
+        "muse-spark-1.3-contributor": {
+          "input": 0.1,
+          "output": 0.2,
+          "cacheRead": 0.002,
+          "cacheWrite": null
+        },
+        "glm-5.3-flash": {
+          "input": 0.15,
+          "output": 0.5,
+          "cacheRead": 0.03,
+          "cacheWrite": null
+        },
+        "gpt-5.6-luna": {
+          "input": 0.2,
+          "output": 1.2,
+          "cacheRead": 0.02,
+          "cacheWrite": 0.25
+        },
+        "gpt-6-luna": {
+          "input": 0.1,
+          "output": 0.5,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125
+        },
+        "claude-haiku-5.5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125
+        },
+        "kimi-k3": {
+          "input": 3,
+          "output": 15,
+          "cacheRead": 0.3,
+          "cacheWrite": 3
+        },
+        "mimo-v2.6-flash": {
+          "input": 0.14,
+          "output": 0.28,
+          "cacheRead": 0.0028,
+          "cacheWrite": null
+        },
+        "mimo-v2.6-pro": {
+          "input": 0.435,
+          "output": 0.87,
+          "cacheRead": 0.003625,
+          "cacheWrite": null
+        },
+        "minimax-m3": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.06,
+          "cacheWrite": null
+        },
+        "minimax-m3.1-flash": {
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.015,
+          "cacheWrite": null
+        },
+        "qwen3.8-max": {
+          "input": 2,
+          "output": 6,
+          "cacheRead": 0.25,
+          "cacheWrite": 2.5
+        },
+        "qwen3.8-flash": {
+          "input": 0.15,
+          "output": 0.47,
+          "cacheRead": 0.016,
+          "cacheWrite": 0.2
+        },
+        "qwen3.7-plus": {
+          "input": 0.4,
+          "output": 1.6,
+          "cacheRead": 0.04,
+          "cacheWrite": 0.5
+        },
+        "kimi-k3.1-pro": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.2,
+          "cacheWrite": 2
+        },
+        "gemini-4-argon": {
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "cacheWrite": null
+        },
+        "hy4": {
+          "input": 0.834,
+          "output": 2.501,
+          "cacheRead": 0.042,
+          "cacheWrite": null
+        },
+        "qwen4-max": {
+          "input": 1.5,
+          "output": 4.5,
+          "cacheRead": 0.075,
+          "cacheWrite": 1.875
+        },
+        "longcat-2.5": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.006,
+          "cacheWrite": 0
+        },
+        "step-5": {
+          "input": 1,
+          "output": 2.7,
+          "cacheRead": 0.1,
+          "cacheWrite": null
+        },
+        "hy4-flash": {
+          "input": 0.07,
+          "output": 0.281,
+          "cacheRead": 0.003,
+          "cacheWrite": null
+        },
+        "glm-5.4": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": null
+        },
+        "minimax-m4": {
+          "input": 0.8,
+          "output": 3.1,
+          "cacheRead": 0.05,
+          "cacheWrite": null
+        },
+        "iceman-contributor-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        },
+        "beam-contributor": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        },
+        "subq-savant-1.4-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        }
+      },
+      "notes": "Pay-as-you-go at list prices; $0 base."
+    }
+  ]
+}

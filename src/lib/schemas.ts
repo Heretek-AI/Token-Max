@@ -71,6 +71,8 @@ export const PlanTierV2Schema = z.object({
   }).optional(),
   freeModels: z.array(FreeModelRuleSchema).default([]),
   models: z.array(z.string()).default([]),
+  peakSchedules: z.record(PeakScheduleSchema).optional(),
+  modelPricing: z.record(z.object({ input: z.number(), output: z.number(), cacheRead: z.number().nullable(), cacheWrite: z.number().nullable() })).optional(),
   notes: z.string().optional(),
 });
 export type PlanTierV2 = z.infer<typeof PlanTierV2Schema>;
