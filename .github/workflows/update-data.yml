@@ -52,7 +52,7 @@ jobs:
 
           BRANCH="data-refresh/$(date +%Y-%m-%d)"
           git checkout -b "$BRANCH"
-          git add public/data/
+          git add data/providers/ public/data/
 
           if git diff --cached --quiet; then
             echo "No data changes to propose."
@@ -69,12 +69,18 @@ jobs:
             exit 0
           fi
 
+          {
+            echo "Automated daily data refresh (OpenRouter, OpenCode Go API, Command Code scraper, Artificial Analysis when keyed)."
+            echo ""
+            echo "- \`validate-data\` passed (Zod schema + sanity bounds + >30% swing gate)."
+            echo "- Review the \`data/providers/\` + \`public/data/\` diff before merging."
+            echo "- Merging this PR triggers the Pages deploy."
+            echo ""
+            cat .scratch/diff-summary.md 2>/dev/null || echo "No diff summary generated."
+          } > /tmp/pr-body.md
+
           gh pr create \
             --title "chore(data): scheduled model & benchmark refresh ($(date +%Y-%m-%d))" \
-            --body "Automated daily data refresh from OpenRouter and Artificial Analysis.
-
-            - \`validate-data\` passed (schema + price sanity bounds).
-            - Review the \`public/data/\` diff before merging; price anomalies are flagged by the validation bounds but cannot be fully ruled out.
-            - Merging this PR triggers the Pages deploy." \
+            --body-file /tmp/pr-body.md \
             --base main \
             --head "$BRANCH"
