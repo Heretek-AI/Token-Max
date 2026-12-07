@@ -1,28 +1,33 @@
 {
   "name": "token-max",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
+  "engines": { "node": ">=22.12.0" },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "fetch-models": "node scripts/fetch-models.mjs",
-    "fetch-benchmarks": "node scripts/fetch-benchmarks.mjs",
-    "build-data": "node scripts/build-data.mjs",
-    "update-data": "node scripts/fetch-models.mjs && node scripts/fetch-benchmarks.mjs && node scripts/build-data.mjs",
-    "validate-data": "node scripts/validate-data.mjs",
-    "lint": "oxlint",
     "preview": "vite preview",
+    "lint": "oxlint",
     "test": "vitest run",
-    "audit-sources": "node scripts/audit-external-sources.mjs"
+    "fetch:openrouter": "tsx scripts/fetch-openrouter.ts",
+    "fetch:opencode": "tsx scripts/fetch-opencode.ts",
+    "scrape:commandcode": "tsx scripts/scrape-commandcode.ts",
+    "fetch:benchmarks": "tsx scripts/fetch-benchmarks.ts",
+    "build-data": "tsx scripts/build-data.ts",
+    "validate-data": "tsx scripts/validate-data.ts",
+    "update-data": "npm run fetch:openrouter && npm run fetch:opencode && npm run scrape:commandcode && npm run fetch:benchmarks && npm run build-data",
+    "audit-sources": "tsx scripts/audit-sources.ts"
   },
   "dependencies": {
+    "cheerio": "^1.0.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.47.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.4",
-    "recharts": "^3.10.1"
+    "recharts": "^3.10.1",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -32,6 +37,7 @@
     "@vitejs/plugin-react": "^6.1.1",
     "oxlint": "^1.81.0",
     "tailwindcss": "^4.3.3",
+    "tsx": "^4.19.2",
     "typescript": "~6.0.2",
     "vite": "^8.3.0",
     "vitest": "^5.0.1"
