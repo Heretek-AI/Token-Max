@@ -13,6 +13,10 @@ import { CostBars } from './components/results/CostBars.js';
 import { ParetoChart } from './components/results/ParetoChart.js';
 import { RankMatrix } from './components/results/RankMatrix.js';
 import { LeaderboardTable } from './components/results/LeaderboardTable.js';
+import { OptimizerTab } from './components/optimizer/OptimizerTab.js';
+import { BurstSimulatorV2 } from './components/limits/BurstSimulatorV2.js';
+import { ToolsHub } from './components/tools/ToolsHub.js';
+import { MethodAndFaq } from './components/method/MethodAndFaq.js';
 
 const SUBTABS = ['Overall', 'Performance', 'Cost', 'Pareto', 'Ranks', 'Leaderboard'] as const;
 type SubTab = (typeof SUBTABS)[number];
@@ -56,9 +60,6 @@ function ResultsTab() {
   );
 }
 
-function PlaceholderTab({ title, body }: { title: string; body: string }) {
-  return <div className="px-4 py-8"><h2 className="text-xl font-bold">{title}</h2><p className="tm-muted mt-2 text-sm">{body}</p></div>;
-}
 
 function Shell() {
   const [tab, setTab] = useQueryState<string>('tab', 'Results');
@@ -70,10 +71,10 @@ function Shell() {
       <TabNav active={active} onChange={(t) => setTab(t)} />
       <main className="mx-auto max-w-7xl py-2">
         {active === 'Results' && <ResultsTab />}
-        {active === 'Optimizer' && <PlaceholderTab title="Optimizer" body="Hybrid Stacker + MOAT Calculator land in Milestone 10." />}
-        {active === 'Limits & Burst' && <PlaceholderTab title="Limits & Burst" body="5h/weekly/overflow simulator lands in Milestone 10." />}
-        {active === 'Tools' && <PlaceholderTab title="Tools" body="Ported calculators land in Milestone 10." />}
-        {active === 'Method & FAQ' && <PlaceholderTab title="Method & FAQ" body="Methodology and freshness audit land in Milestone 10." />}
+        {active === 'Optimizer' && (catalog ? <OptimizerTab catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
+        {active === 'Limits & Burst' && (catalog ? <BurstSimulatorV2 catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
+        {active === 'Tools' && <ToolsHub />}
+        {active === 'Method & FAQ' && (catalog ? <MethodAndFaq catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
       </main>
       <footer className="border-t px-4 py-4 text-center text-xs tm-muted" style={{ borderColor: 'var(--tm-line)' }}>
         Token-Max v2 · data/providers + Zod schema are the single source of truth · verify prices at source before subscribing.
