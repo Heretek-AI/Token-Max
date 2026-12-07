@@ -1,0 +1,123 @@
+{
+  "id": "ollama-cloud",
+  "name": "Ollama Cloud",
+  "category": "api-provider",
+  "url": "https://ollama.com",
+  "sourceUrls": [
+    "https://ollama.com"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "prohibited",
+  "dataTraining": "No",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Unused included usage does not roll over",
+    "Peak pricing applies 12:00-18:00 UTC Monday-Friday",
+    "One account per person: multiple Ollama accounts are not permitted"
+  ],
+  "tosHighlights": [
+    "No training on cloud inference data",
+    "Complete open-source local runtime"
+  ],
+  "tiers": [
+    {
+      "name": "Free",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Llama 3.2",
+        "Qwen 2.5 Coder 7B"
+      ],
+      "notes": "Free tier for running local and small cloud models Est: Free cloud tier (~1M tokens/mo) Limits: cloudModels=Community hosted models; concurrency=1 stream; localUse=Unlimited local execution"
+    },
+    {
+      "name": "Pro",
+      "monthlyPrice": 20,
+      "annualMonthlyPrice": 16.6667,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "DeepSeek V4.1 Flash",
+        "DeepSeek V4-Pro",
+        "MiniMax M3",
+        "GLM-5",
+        "Kimi K3"
+      ],
+      "notes": "Pro: $60 credits/mo, 3 concurrent. 3x compute value. Est: $60 compute credits (~60M tokens/mo) Limits: credits=$60 cloud compute credits/mo; concurrency=3 concurrent streams; peakSurcharge=12:00-18:00 UTC peak rates, Mon-Fri"
+    },
+    {
+      "name": "Max",
+      "monthlyPrice": 100,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "DeepSeek V4.1 Flash",
+        "DeepSeek V4-Pro",
+        "MiniMax M3",
+        "GLM-5",
+        "Kimi K3"
+      ],
+      "notes": "Max: $300, 10 concurrent. Priority routing. Est: $300 compute credits (~300M tokens/mo) Limits: credits=$300 cloud compute credits/mo; concurrency=10 concurrent streams; peakSurcharge=Standard rates"
+    },
+    {
+      "name": "Team",
+      "monthlyPrice": 500,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "DeepSeek V4.1 Flash",
+        "DeepSeek V4-Pro",
+        "MiniMax M3",
+        "GLM-5",
+        "Kimi K3"
+      ],
+      "notes": "Dedicated private pods for software development teams Est: $1,000 compute credits (~1B tokens/mo) Limits: credits=$1,000 cloud compute credits/mo; concurrency=10 concurrent streams; privateEndpoints=Dedicated pods"
+    }
+  ],
+  "stackingPolicyNote": "Pricing FAQ: \"Can I have multiple Ollama accounts? No. Ollama is one account per person.\""
+}

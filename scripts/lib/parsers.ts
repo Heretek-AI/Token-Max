@@ -231,7 +231,9 @@ export function normalizeOpenRouter(raw: any): NormalizedModelV2[] {
     const toNum = (v: unknown): number | null => {
       if (v == null) return null;
       const n = Number(v);
-      return Number.isFinite(n) ? n * 1_000_000 : null;
+      if (!Number.isFinite(n)) return null;
+      // OpenRouter routers use -1 sentinel for variable pricing; clamp to 0.
+      return Math.max(0, n) * 1_000_000;
     };
     const input = toNum(pricingRaw.prompt) ?? 0;
     const output = toNum(pricingRaw.completion) ?? 0;

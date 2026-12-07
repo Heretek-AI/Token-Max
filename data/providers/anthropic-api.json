@@ -1,0 +1,51 @@
+{
+  "id": "anthropic-api",
+  "name": "Anthropic API",
+  "category": "api-provider",
+  "url": "https://console.anthropic.com",
+  "sourceUrls": [
+    "https://console.anthropic.com",
+    "https://docs.claude.com/en/docs/about-claude/pricing"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "No (Commercial API zero retention)",
+  "ipIndemnity": true,
+  "gotchas": [
+    "Rate limits and spend caps are tiered by cumulative spend (Start $500, Build $1,000, Scale $200,000+/mo); new accounts hit 429s on large codebases",
+    "Thinking/reasoning tokens are billed at standard output token rates",
+    "Cache write operations cost 25% more than base input tokens"
+  ],
+  "tosHighlights": [
+    "Anthropic does not train models on API inputs or outputs",
+    "Commercial IP indemnity provided under commercial terms of service"
+  ],
+  "tiers": [
+    {
+      "name": "PAYG",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Fable 5.1",
+        "Claude Opus 5",
+        "Claude Sonnet 5",
+        "Claude Haiku 4.5"
+      ],
+      "notes": "Cache reads 90% off. Batch 50% off. Est: Direct API PAYG ($20 buys ~10M conservative / ~18M cached-agent Sonnet 5 tokens) Limits: spendTiers=Start $500/mo, Build $1,000/mo, Scale $200,000/mo (official 2026 tiers); cacheReadDiscount=90% off cached input; cacheWritePremium=25% premium on cache writes; batchDiscount=50% off"
+    }
+  ],
+  "stackingPolicyNote": "Consumer/commercial terms ban sharing account credentials and API keys but do not address one person holding multiple paid accounts."
+}

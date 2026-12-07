@@ -1,0 +1,164 @@
+{
+  "id": "google-antigravity",
+  "name": "Google Antigravity",
+  "category": "coding-ide",
+  "url": "https://antigravity.google/pricing",
+  "sourceUrls": [
+    "https://antigravity.google/pricing",
+    "https://one.google.com/about/google-ai-plans/"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "Interactions used for ML improvement with in-settings opt-out; deletion on request via antigravity-support@google.com",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Quotas are NOT token- or task-metered: rate limits are 'correlated with the amount of work done by the agent', so harder tasks consume allowance faster",
+    "No official task or token counts are published; estimatedTokenBudget figures are research estimates and low confidence",
+    "Pro/Ultra use a 5-hour refresh until the weekly cap is hit; free tier refreshes weekly only",
+    "AI-credit overage is billed at standard Gemini Enterprise Agent Platform consumption pricing once baseline quota is exhausted",
+    "Using third-party software/tools against Antigravity OAuth (e.g. OpenClaw) breaches the ToS and can lead to account suspension",
+    "No BYOK or bring-your-own-endpoint support, even on paid tiers",
+    "Google Cloud/Enterprise usage is governed by Google Cloud terms instead of the consumer terms"
+  ],
+  "tosHighlights": [
+    "Interactions are recorded and used to evaluate and improve Google/Alphabet ML; in-settings opt-out available, deletion via antigravity-support@google.com",
+    "Selecting Claude models binds you to Anthropic commercial terms in addition to Google's",
+    "You are solely responsible for AI Agent actions, access grants, and production supervision"
+  ],
+  "tiers": [
+    {
+      "name": "Individual",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Gemini 3.8 Flash",
+        "Gemini 3.7 Flash",
+        "Gemini 3.6 Flash",
+        "Gemini 3.1 Pro",
+        "Claude Sonnet 4.6",
+        "Claude Opus 4.6",
+        "gpt-oss-120b"
+      ],
+      "notes": "Free tier; no purchased AI-credit overage Est: Weekly-refresh baseline quota (~6.3M tokens/mo) Limits: quota=Meaningful weekly quota, refreshed weekly (no 5-hour refresh); rateLimit=Basic weekly rate limits per model; tabCompletions=Unlimited; commandRequests=Unlimited; creditOverage=Not available (Pro/Ultra only)"
+    },
+    {
+      "name": "Google AI Pro",
+      "monthlyPrice": 19.99,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Gemini 3.8 Flash",
+        "Gemini 3.7 Flash",
+        "Gemini 3.6 Flash",
+        "Gemini 3.1 Pro",
+        "Claude Sonnet 4.6",
+        "Claude Opus 4.6",
+        "gpt-oss-120b"
+      ],
+      "notes": "Includes purchased AI-credit overage above baseline quota Est: 5-hour refresh quota with weekly caps (~75M tokens/mo) Limits: quota=High quota, refreshed every 5 hours until weekly limit reached; rateLimit=Higher weekly rate limit per model; tabCompletions=Unlimited; creditOverage=AI credits consumed at standard Gemini Enterprise Agent Platform pricing ('Never' or 'Always' toggle)"
+    },
+    {
+      "name": "Google AI Ultra 5x",
+      "monthlyPrice": 99.99,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Gemini 3.8 Flash",
+        "Gemini 3.7 Flash",
+        "Gemini 3.6 Flash",
+        "Gemini 3.1 Pro",
+        "Claude Sonnet 4.6",
+        "Claude Opus 4.6",
+        "gpt-oss-120b"
+      ],
+      "notes": "Daily-driver tier; docs note access to third-party models (also available on non-Enterprise tiers) Est: Official 5x Google AI Pro limits (~375M tokens/mo) Limits: quota=Highest quota, refreshed every 5 hours until weekly limit reached; rateLimit=Highest weekly rate limit per model; tabCompletions=Unlimited; creditOverage=AI credits consumed at standard GEAP consumption pricing"
+    },
+    {
+      "name": "Google AI Ultra 20x",
+      "monthlyPrice": 199.99,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Gemini 3.8 Flash",
+        "Gemini 3.7 Flash",
+        "Gemini 3.6 Flash",
+        "Gemini 3.1 Pro",
+        "Claude Sonnet 4.6",
+        "Claude Opus 4.6",
+        "gpt-oss-120b"
+      ],
+      "notes": "Highest individual tier; supersedes the former $249.99 Ultra listing Est: Official 20x Google AI Pro limits (~1.5B tokens/mo) Limits: quota=Highest quota, refreshed every 5 hours until weekly limit reached; rateLimit=Highest weekly rate limit per model; tabCompletions=Unlimited; creditOverage=AI credits consumed at standard GEAP consumption pricing"
+    },
+    {
+      "name": "Organization (Google Cloud)",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Gemini 3.8 Flash",
+        "Gemini 3.7 Flash",
+        "Gemini 3.6 Flash",
+        "Gemini 3.1 Pro"
+      ],
+      "notes": "Included in select Gemini Enterprise app subscriptions (rolling out) Est: Pay-per-use at actual GEAP consumption rates - no fixed monthly token bundle Limits: billing=Consumption-based pricing via Gemini Enterprise Agent Platform; governance=Google Cloud Terms of Service; Cloud project integration; exclusion=Claude and GPT-OSS reasoning models not available"
+    }
+  ],
+  "stackingPolicyNote": "Google consumer terms and Generative AI Additional Terms reviewed; no multi-account or account-sharing clause found. Third-party tooling against Antigravity OAuth is banned."
+}

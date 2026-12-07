@@ -1,0 +1,114 @@
+{
+  "id": "google-ai-studio",
+  "name": "Google AI Studio",
+  "category": "api-provider",
+  "url": "https://aistudio.google.com",
+  "sourceUrls": [
+    "https://ai.google.dev/gemini-api/docs/pricing",
+    "https://aistudio.google.com"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "unknown",
+  "dataTraining": "Yes on Free tier; No on Paid tiers",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Free tier data IS logged and used for model training and human review",
+    "Promotional credits expire after 1 year and are non-refundable",
+    "Context caching incurs continuous storage fees per hour"
+  ],
+  "tosHighlights": [
+    "Free tier permits Google to review and train on prompts",
+    "Paid tiers do not train and offer Google Cloud enterprise compliance"
+  ],
+  "tiers": [
+    {
+      "name": "Free",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Gemini 3.8 Flash",
+        "Gemini 3.1 Pro"
+      ],
+      "notes": "Free tier with generous TPM limits Est: 1,500 requests/day (~15M tokens/mo) Limits: RPM=15 requests/min; TPM=1,000,000 tokens/min; RPD=1,500 requests/day"
+    },
+    {
+      "name": "Tier1",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Gemini 3.8 Flash",
+        "Gemini 3.1 Pro"
+      ],
+      "notes": "Pay-as-you-go billing with $250 credit threshold Est: PAYG up to $250/mo spend cap (~67M conservative / ~130M cached-agent tokens @ $100) Limits: spendCap=$250/mo spend limit; RPM=1,000 requests/min; TPM=4,000,000 tokens/min"
+    },
+    {
+      "name": "Tier2",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Gemini 3.8 Flash",
+        "Gemini 3.1 Pro"
+      ],
+      "notes": "Higher throughput tier unlocked after spend verification Est: PAYG up to $2,000/mo limit (~500M tokens) Limits: spendCap=$2,000/mo spend limit; RPM=2,000 requests/min; TPM=8,000,000 tokens/min"
+    },
+    {
+      "name": "Tier3",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Gemini 3.8 Flash",
+        "Gemini 3.1 Pro"
+      ],
+      "notes": "Enterprise capacity with custom quota allocations Est: Enterprise scale PAYG (~2B tokens) Limits: spendCap=$20,000-$100,000/mo spend limit; RPM=5,000+ requests/min; TPM=20,000,000+ tokens/min"
+    }
+  ]
+}

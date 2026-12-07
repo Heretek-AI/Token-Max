@@ -1,0 +1,72 @@
+{
+  "id": "groq-api",
+  "name": "Groq API",
+  "category": "api-provider",
+  "url": "https://console.groq.com",
+  "sourceUrls": [
+    "https://console.groq.com"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "unknown",
+  "dataTraining": "No",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Llama chat/vision models are GONE from Groq's catalog (only Llama Prompt-Guard safety models remain); lineup is now GPT-OSS/Qwen/Whisper/Compound",
+    "Free-plan limits are per-model, not a single global quota; console tables show Developer-plan base limits unless stated otherwise",
+    "Set manual spend caps to prevent runaway loops on ultra-fast inference"
+  ],
+  "tosHighlights": [
+    "Zero data retention by default for paid accounts",
+    "No customer data used for model training"
+  ],
+  "tiers": [
+    {
+      "name": "Free",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "GPT-OSS-120B",
+        "Qwen3.8",
+        "Kimi K3"
+      ],
+      "notes": "Free plan for testing on LPUs Est: Per-model rate caps (~2-10M tokens/mo depending on model) Limits: limits=Developer-plan base limits (Free is lower): per-model RPM 10-30, RPD 100-1,000, TPM 1.2K-70K, TPD up to ~500K"
+    },
+    {
+      "name": "PAYG",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "GPT-OSS-120B",
+        "Qwen3.8",
+        "Kimi K3",
+        "Compound models"
+      ],
+      "notes": "LPUs achieve 400-800 tokens/sec on served models Est: Direct PAYG ($20 buys ~40M tokens) Limits: batchDiscount=50% batch/caching discount; throughput=400-800 tokens/sec on LPU hardware"
+    }
+  ]
+}

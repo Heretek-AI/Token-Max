@@ -1,0 +1,87 @@
+{
+  "id": "kilo-code",
+  "name": "Kilo Code",
+  "category": "coding-router",
+  "url": "https://kilo.ai/pricing",
+  "sourceUrls": [
+    "https://kilo.ai/pricing"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "No training on your code (official)",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Rebranded kilocode.ai -> kilo.ai; pricing restructured to platform fee + inference + cloud compute",
+    "Kilo Pass converts dollars 1:1 into paid credits, then adds bonus credits (50% month one; streak bonuses on monthly, 50% every month on annual)",
+    "Bonus credits expire monthly; paid credits apply across IDE/CLI/Cloud Agents/Gateway",
+    "Cloud agents billed per second (Gas Town $1.20/hr, Code Review $0.33/hr, Cloud Agent $0.60-1.20/hr)"
+  ],
+  "tosHighlights": [],
+  "tiers": [
+    {
+      "name": "Individual",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Kilo Gateway (500+ models)"
+      ],
+      "notes": "Free for individuals; cloud compute billed separately per-hour Est: PAYG at provider list rates + 5% gateway fee Limits: models=Access to 500+ models via Kilo Gateway or BYOK; gatewayFee=5% on all plans (no markup vs list price)"
+    },
+    {
+      "name": "Teams",
+      "monthlyPrice": 15,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Kilo Gateway (500+ models)"
+      ],
+      "notes": "Security/governance features included Est: Platform fee; ~15M fee-equivalent tokens at open-model rates Limits: seats=$15/user/mo collaboration platform; inference=Billed at provider rates; EU inference available; markup=Inference passed through at provider rates with no markup; credit top-ups carry a 5% fee; kiloPass=Kilo Pass Starter $19 / Pro $49 / Expert $199; up to 50% bonus credits (annual: 50% every month)"
+    },
+    {
+      "name": "Enterprise",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Kilo Gateway (500+ models)"
+      ],
+      "notes": "Enterprise support and controls Est: Custom agree - quote-based Limits: volume=Quote-based; support=Dedicated"
+    }
+  ],
+  "stackingPolicyNote": "Per-seat Teams licensing; terms ban credential sharing but no multiple-account clause was found."
+}

@@ -1,0 +1,111 @@
+{
+  "id": "minimax",
+  "name": "MiniMax Token Plan",
+  "category": "api-provider",
+  "url": "https://platform.minimax.io/docs/guides/pricing-token-plan",
+  "sourceUrls": [
+    "https://platform.minimax.io/docs/guides/pricing-token-plan"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "Not published on pricing page",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Sold as 'Token Plan' subscription rather than a separate coding plan",
+    "Exact credits inside 5h/weekly windows are not officially published - token estimates are research-derived",
+    "MiniMax H3, voice design and rapid voice cloning not included",
+    "Prepaid credits: 1,000 credits = $1, valid 365 days"
+  ],
+  "tosHighlights": [],
+  "tiers": [
+    {
+      "name": "Plus",
+      "monthlyPrice": 22,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "MiniMax M3",
+        "M2.7"
+      ],
+      "notes": "Personal projects and prototyping Est: 5h + weekly windows (~20M tokens/mo est.) Limits: quota=5-hour rolling + weekly windows; agents=3-4 concurrent agents"
+    },
+    {
+      "name": "Max",
+      "monthlyPrice": 55,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "MiniMax M3",
+        "M2.7"
+      ],
+      "notes": "Daily coding with agents and multimodal work Est: Higher windows (~65M tokens/mo est.) Limits: quota=5-hour rolling + weekly windows; agents=4-5 concurrent agents"
+    },
+    {
+      "name": "Ultra",
+      "monthlyPrice": 132,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "MiniMax M3",
+        "M2.7"
+      ],
+      "notes": "Heavy agent workflows and extended sessions Est: Highest windows (~160M tokens/mo est.) Limits: quota=5-hour rolling + weekly windows, extended sessions; agents=6-7 concurrent agents"
+    },
+    {
+      "name": "Prepaid Credits",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "All MiniMax models"
+      ],
+      "notes": "Prepaid overflow packages Est: $1 per 1,000 credits Limits: credits=$5 = 5,000 / $25 = 25,000 / $100 = 100,000 credits (1,000 credits = $1); validity=365 days"
+    }
+  ],
+  "stackingPolicyNote": "App terms: \"your account is personal to you... not to provide any other person with access\"; platform terms: \"the Account should be used solely by you\". Multiple paid accounts are not addressed."
+}

@@ -1,0 +1,72 @@
+{
+  "id": "together-ai",
+  "name": "Together.ai",
+  "category": "api-provider",
+  "url": "https://www.together.ai/pricing",
+  "sourceUrls": [
+    "https://www.together.ai/pricing"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "No",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Sudden traffic spikes hit 429 rate limits until account tier auto-upgrades",
+    "Cold start delays on infrequently accessed open-weights models",
+    "Dedicated endpoints incur minimum hourly billing"
+  ],
+  "tosHighlights": [
+    "Zero data retention by default for paid endpoints",
+    "SOC2 Type II certified"
+  ],
+  "tiers": [
+    {
+      "name": "Free",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Llama 3.3 70B",
+        "DeepSeek V3",
+        "Qwen 2.5 Coder"
+      ],
+      "notes": "Trial credit package for open source model testing Est: Signup credit (~5M tokens; amount not listed on the official pricing page) Limits: rateLimits=Dynamic rate limits - no fixed per-model RPM/TPM published; scales with account history; creditTrial=$5 free credits"
+    },
+    {
+      "name": "PAYG",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Llama 3.3 70B",
+        "DeepSeek V3",
+        "Qwen 2.5 Coder 32B"
+      ],
+      "notes": "Tiered limits at $25/$50/$100/$250 spend. Batch 50% off. Est: PAYG ($20 buys ~30M tokens) Limits: tierLimits=Dynamic limits scale with spend history ($25/$50/$100/$250 milestones historically); batchDiscount=50% off Batch inference"
+    }
+  ],
+  "stackingPolicyNote": "Terms of Service reviewed; no multiple-account, sharing or seat clause found."
+}

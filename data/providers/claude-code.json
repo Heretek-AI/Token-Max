@@ -1,0 +1,98 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "category": "coding-ide",
+  "url": "https://claude.com/pricing",
+  "sourceUrls": [
+    "https://claude.com/pricing"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "Model training opt-out available on individual plans",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Usage is quota-based per rolling 5-hour session plus weekly caps, deliberately NOT token- or message-metered",
+    "While Max 20x provides 20x headroom within 5-hour burst windows, empirical telemetry (Faros AI / Morph) confirms the overall weekly ceiling scales to only ~6x of the Pro tier, causing high-velocity developers to hit weekly account lockouts prematurely",
+    "In May 2026, Anthropic doubled 5-hour rate limits for Pro/Max/Team and eliminated peak-hour throttling; weekly hard caps still enforce account ceilings",
+    "Claude Code capacity is pooled across CLI sessions, Claude.ai web/desktop apps, and Claude Cowork",
+    "After limits, work continues only if you opt into usage credits billed at standard API rates (with optional monthly spend cap)",
+    "On Pro, Claude Fable 5.1 runs via usage credits only; on Max it consumes 50% of weekly limits",
+    "Cache TTL is 1 hour on subscriptions but drops to 5 minutes while drawing usage credits"
+  ],
+  "tosHighlights": [],
+  "tiers": [
+    {
+      "name": "Pro",
+      "monthlyPrice": 20,
+      "annualMonthlyPrice": 16.6667,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Opus 5",
+        "Claude Sonnet 5",
+        "Claude Haiku 4.5"
+      ],
+      "notes": "Annual Pro is $17/mo ($200 billed up front). Claude Code shares one pool with Claude.ai chat Est: Shared 5h rolling cap (~12M agentic tokens/mo) Limits: rollingCap=Shared 5-hour rolling session limit (>=5x Free tier); weeklyAllocation=Weekly caps on top of the 5-hour window; overage=Opt-in usage credits billed at standard API rates, with optional monthly spend cap"
+    },
+    {
+      "name": "Max5x",
+      "monthlyPrice": 100,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Opus 5",
+        "Claude Fable 5.1",
+        "Claude Sonnet 5",
+        "Claude Haiku 4.5"
+      ],
+      "notes": "Higher output limits and priority access at peak times Est: 5x Pro rolling limit (~60M agentic tokens/mo) Limits: rollingCap=5x Pro usage per 5-hour session; weeklyAllocation=Weekly sliding window scales with 5x multiplier; overage=Usage credits at API rates (Fable draws weekly limits at 50%)"
+    },
+    {
+      "name": "Max20x",
+      "monthlyPrice": 200,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Opus 5",
+        "Claude Fable 5.1",
+        "Claude Sonnet 5",
+        "Claude Haiku 4.5"
+      ],
+      "notes": "Maximum plan for full-time agent workflows; billed monthly Est: Weekly-capped steady state (~72M agentic tokens/mo, 20x burst) Limits: rollingCap=20x Pro usage per 5-hour session; weeklyAllocation=Weekly sliding window (~6x Pro empirical ceiling, not 20x); overage=Usage credits at API rates"
+    }
+  ],
+  "stackingPolicyNote": "Consumer terms: \"You may not share your Account login information... or make your Account available to anyone else\"; multiple paid accounts are not addressed."
+}

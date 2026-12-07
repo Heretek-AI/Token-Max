@@ -1,0 +1,66 @@
+{
+  "id": "amazon-q",
+  "name": "Amazon Q Developer",
+  "category": "coding-ide",
+  "url": "https://aws.amazon.com/q/developer/pricing/",
+  "sourceUrls": [
+    "https://aws.amazon.com/q/developer/pricing/"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "unknown",
+  "dataTraining": "Opt-out available (Free); automatic opt-out (Pro)",
+  "ipIndemnity": true,
+  "gotchas": [
+    "Pro request cap is not numerically published - token estimate is research-derived",
+    "AWS announced April 30, 2027 end-of-support for Amazon Q Developer IDE plugins; transitioning to Kiro as the successor agentic environment",
+    "Subscription activates only on first agentic action or code completion",
+    "Transformation overage billed at $0.003/LOC at payer-account level",
+    "Data collection: opt-out available on Free; automatically opted out on Pro"
+  ],
+  "tosHighlights": [],
+  "tiers": [
+    {
+      "name": "Free Tier",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Latest Claude models via AWS"
+      ],
+      "notes": "Agentic request = any Q&A chat or coding interaction Est: 50 agentic requests/mo (~1.1M tokens on the standard request basis) Limits: agenticRequests=50 agentic requests/mo (chat + agentic coding); transformation=Java/.NET transformation 1,000 LOC/mo per user"
+    },
+    {
+      "name": "Pro",
+      "monthlyPrice": 19,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Latest Claude models via AWS"
+      ],
+      "notes": "Identity Center/IAM; IP indemnity included Est: Higher request pool (~21M floor / ~105M midpoint / ~210M ceiling scenarios) Limits: billing=$19/user/mo, activates on first agentic usage (pro-rata); requests=Higher agentic request limits (not numerically published); transformation=4,000 LOC/mo pooled with $0.003/LOC overage"
+    }
+  ]
+}

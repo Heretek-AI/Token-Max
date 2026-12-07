@@ -1,0 +1,78 @@
+{
+  "id": "byteplus",
+  "name": "BytePlus ModelArk Coding Plan",
+  "category": "api-provider",
+  "url": "https://www.byteplus.com/en/activity/arkcodingplan",
+  "sourceUrls": [
+    "https://docs.byteplus.com/en/docs/ModelArk/1925114",
+    "https://www.byteplus.com/en/activity/arkcodingplan"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "No training on Customer Data under BytePlus AI Services terms (except volunteered feedback)",
+  "ipIndemnity": false,
+  "gotchas": [
+    "2026 refresh renamed models from Bytedance-Seed naming to Dola-Seed-2.0 pro/lite",
+    "Quota is marketed as a multiplier of Claude Pro/Max plans, not absolute credits",
+    "Non-coding use of the plan may be treated as abuse and can lead to subscription deactivation or account suspension",
+    "Model availability varies by region"
+  ],
+  "tosHighlights": [],
+  "tiers": [
+    {
+      "name": "Lite",
+      "monthlyPrice": 10,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Dola-Seed-2.0-Pro",
+        "Dola-Seed-2.0-Lite",
+        "GLM-5.3-Flash",
+        "Dola-Seed-2.0-Code",
+        "DeepSeek-V4-Flash",
+        "Kimi K2.5",
+        "GPT-OSS-120b"
+      ],
+      "notes": "Flexible model selection or Auto mode Est: 3x Claude Pro usage (~36M tokens/mo, anchored to our Claude Pro estimate) Limits: usage=3x the usage of the Claude Pro plan; requests=\u22481,900 requests/5h, 12,000/week, 24,000/month (official docs; older FAQ quoted 1,200/9,000/18,000); tools=Claude Code, Cursor, Cline, Kilo Code, Roo Code, OpenCode"
+    },
+    {
+      "name": "Pro",
+      "monthlyPrice": 50,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Dola-Seed-2.0-Pro",
+        "Dola-Seed-2.0-Lite",
+        "GLM-5.3-Flash",
+        "DeepSeek-V4-Pro",
+        "Kimi K2.5",
+        "GPT-OSS-120b"
+      ],
+      "notes": "Model availability varies by country/region Est: 5x Lite (~180M tokens/mo) Limits: usage=5x Lite usage (also marketed as 3x Claude Max usage); requests=5x Lite quotas (\u22489,500/5h, 60,000/week, 120,000/month); bonus=ArkClaw included during subscription"
+    }
+  ],
+  "stackingPolicyNote": "BytePlus AI terms cover data training but contain no multi-account clause; plans are \"primarily intended for individual developers\" and non-coding use may be treated as abuse."
+}

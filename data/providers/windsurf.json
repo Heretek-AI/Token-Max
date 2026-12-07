@@ -1,0 +1,127 @@
+{
+  "id": "windsurf",
+  "name": "Windsurf (Cognition)",
+  "category": "coding-ide",
+  "url": "https://windsurf.com/pricing",
+  "sourceUrls": [
+    "https://windsurf.com/pricing"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "Not published on pricing page",
+  "ipIndemnity": false,
+  "gotchas": [
+    "After Cognition's acquisition, windsurf.com/pricing serves the Devin-branded plan sheet; there is no separate Windsurf editor pricing",
+    "On March 19, 2026, Windsurf replaced credit blocks with auto-refreshing daily and weekly quotas integrated with Devin",
+    "Quotas are undisclosed 'usage allowances' that refresh daily and weekly; overage is consumed at API pricing",
+    "SWE-2 is included free in Devin Desktop and CLI only through Oct 10, 2026",
+    "Message cost varies by model, task size and complexity - not a fixed token count",
+    "Old 'Cascade prompts' / 'Fast prompts' terminology is retired from pricing"
+  ],
+  "tosHighlights": [
+    "Concurrent sessions: up to 10 on Free/Pro, unlimited on Max/Teams"
+  ],
+  "tiers": [
+    {
+      "name": "Free",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "SWE-2",
+        "Kimi K2.5",
+        "GPT 5.2 Mini",
+        "Claude Haiku 4.5"
+      ],
+      "notes": "Unlimited inline edits and Tab completions Est: Light agent quota (~3.3M tokens/mo) Limits: quota=Light auto-refreshing usage allowance (daily + weekly); models=Limited model availability; concurrency=Up to 10 concurrent sessions"
+    },
+    {
+      "name": "Pro",
+      "monthlyPrice": 20,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "SWE-2",
+        "Claude Sonnet 5",
+        "Claude Haiku 4.5",
+        "GPT-5.2",
+        "Kimi K2.5"
+      ],
+      "notes": "Frontier OpenAI/Claude/Gemini access + open-source models; Devin Cloud included Est: Pro daily+weekly quota (~75M tokens/mo) Limits: quota=Increased auto-refreshing daily + weekly allowance (size not published); overage=Extra usage purchased at API pricing; concurrency=Up to 10 concurrent sessions"
+    },
+    {
+      "name": "Max",
+      "monthlyPrice": 200,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": 0.5,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "SWE-2",
+        "Claude Sonnet 5",
+        "Claude Haiku 4.5",
+        "GPT-5.2",
+        "Kimi K2.5"
+      ],
+      "notes": "Power tier for daily-driver agent workflows Est: Max daily+weekly quota (~375M tokens/mo) Limits: quota=Significantly higher daily + weekly allowance (size not published); overage=Extra usage at API pricing; concurrency=Unlimited concurrent sessions"
+    },
+    {
+      "name": "Teams",
+      "monthlyPrice": 80,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "SWE-2",
+        "Claude Sonnet 5",
+        "Claude Haiku 4.5",
+        "GPT-5.2",
+        "Kimi K2.5"
+      ],
+      "notes": "Includes Devin Desktop, sharing, centralized billing, admin analytics Est: Pro-level quota per full user seat (~75M tokens/mo/seat) Limits: quota=Pro-level quota per full dev seat; billing=$80/mo team base + $40/mo per full user seat; concurrency=Unlimited concurrent sessions"
+    }
+  ],
+  "stackingPolicyNote": "Acceptable Use Policy bans \"sharing credentials\"; multiple paid accounts are not addressed."
+}

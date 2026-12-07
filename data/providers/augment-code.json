@@ -1,0 +1,97 @@
+{
+  "id": "augment-code",
+  "name": "Augment Code",
+  "category": "coding-ide",
+  "url": "https://www.augmentcode.com/pricing",
+  "sourceUrls": [
+    "https://www.augmentcode.com/pricing"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "No AI training on any plan",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Restructured from seat-based message plans to flat team pricing with dollar usage pools",
+    "LLM usage billed at provider list price + 40% service fee; compute at cost (no fee)",
+    "Top-up tokens valid 12 months"
+  ],
+  "tosHighlights": [
+    "No AI training allowed under Commercial Terms"
+  ],
+  "tiers": [
+    {
+      "name": "Standard",
+      "monthlyPrice": 20,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Opus 5",
+        "GPT-5.6 Sol",
+        "DeepSeek V4-Pro",
+        "Gemini 3.8 Flash",
+        "Cosmos"
+      ],
+      "notes": "Restructured from per-seat message plans to pooled usage Est: $20 usage pool with 40% LLM fee (~7.1M tokens) Limits: billing=$20/mo flat per team (no per-seat charge), up to 50 seats; usage=$20 of usage included/mo (LLM + Context Engine + compute); llmFee=Provider list price + flat 40% service fee on LLM usage; topUps=PAYG top-ups valid 12 months"
+    },
+    {
+      "name": "Business",
+      "monthlyPrice": 100,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Opus 5",
+        "GPT-5.6 Sol",
+        "DeepSeek V4-Pro",
+        "Gemini 3.8 Flash",
+        "Cosmos"
+      ],
+      "notes": "Same 40% LLM service fee structure Est: $100 usage pool (~35.7M tokens) Limits: billing=$100/mo flat per team, up to 50 seats; usage=$100 of usage included/mo"
+    },
+    {
+      "name": "Enterprise",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Cosmos",
+        "API models"
+      ],
+      "notes": "Volume-based Est: Custom usage contract Limits: billing=Custom usage + top-ups; unlimited seats; security=SSO/OIDC/SCIM"
+    }
+  ],
+  "stackingPolicyNote": "Terms ban sharing credentials across users (\"unique usernames and passwords cannot be shared or used by more than one individual Authorized User\") but do not address multiple paid accounts."
+}

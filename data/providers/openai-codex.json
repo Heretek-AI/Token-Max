@@ -1,0 +1,136 @@
+{
+  "id": "openai-codex",
+  "name": "OpenAI Codex (ChatGPT)",
+  "category": "coding-ide",
+  "url": "https://openai.com/chatgpt/pricing/",
+  "sourceUrls": [
+    "https://openai.com/chatgpt/pricing/"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "Used for training; opt-out available",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Codex ships inside ChatGPT plans, not a separate product",
+    "Codex access is Limited on Free/Go, Expanded on Plus, Maximum on Pro",
+    "GPT-5.3-Codex appears in other registries (GitHub Copilot) but is not marketed on ChatGPT pricing",
+    "Content is used to train OpenAI models; opt-out available on all tiers"
+  ],
+  "tosHighlights": [
+    "Training opt-out available on all tiers"
+  ],
+  "tiers": [
+    {
+      "name": "Free",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "GPT-5.6 Luna"
+      ],
+      "notes": "Unlimited GPT-5.6 Luna text chats included Est: Limited Codex (~0.75M tokens/mo) Limits: codex=Limited Codex access"
+    },
+    {
+      "name": "Go",
+      "monthlyPrice": 8,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "GPT-5.6 Luna",
+        "GPT-5.6 Terra"
+      ],
+      "notes": "Entry tier; ads possible Est: Light coding assistance (~4.3M tokens/mo) Limits: codex=Limited Codex access; limited GPT-5.6 Terra; bonus=More uploads/voice/deep research, longer memory; may include ads"
+    },
+    {
+      "name": "Plus",
+      "monthlyPrice": 20,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "GPT-6 Astra",
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra"
+      ],
+      "notes": "More uploads/projects Est: Expanded Codex (~20M tokens/mo) Limits: codex=Expanded Codex usage; context=GPT Reasoning 256K"
+    },
+    {
+      "name": "Pro (5x)",
+      "monthlyPrice": 100,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "GPT-6 Astra",
+        "GPT-5.6 Sol"
+      ],
+      "notes": "Intermediate tier; price unconfirmed (JS-hidden on page) Est: 5x Plus (~100M tokens/mo) Limits: codex=5x Plus usage; high-volume Codex"
+    },
+    {
+      "name": "Pro (maximum)",
+      "monthlyPrice": 200,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "GPT-6 Astra",
+        "GPT-5.6 Sol Pro"
+      ],
+      "notes": "Pro tier per official page; USD not rendered in scrape (commonly cited $200) Est: Maximum Codex (~400M tokens/mo) Limits: codex=Maximum Codex tasks; context=GPT Reasoning 400K context"
+    }
+  ],
+  "stackingPolicyNote": "Terms ban sharing account credentials; multiple paid accounts are not addressed."
+}

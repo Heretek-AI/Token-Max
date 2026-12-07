@@ -1,0 +1,49 @@
+{
+  "id": "aider",
+  "name": "Aider",
+  "category": "coding-ide",
+  "url": "https://aider.chat",
+  "sourceUrls": [
+    "https://aider.chat"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "unknown",
+  "dataTraining": "Depends on API provider chosen",
+  "ipIndemnity": false,
+  "gotchas": [
+    "No hosted cloud backend \u2014 you pay the LLM API provider directly",
+    "Large repo git-map indexing consumes significant context on startup",
+    "Requires local Python environment and git repo"
+  ],
+  "tosHighlights": [
+    "Aider never sees or stores your code or API keys",
+    "TOS and privacy governed solely by your LLM API provider"
+  ],
+  "tiers": [
+    {
+      "name": "Free / BYOK",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Sonnet 5",
+        "GPT-6 Astra",
+        "DeepSeek V4.1 Flash",
+        "All OpenRouter models"
+      ],
+      "notes": "Open-source CLI pair programmer. Bring your own API key Est: Direct BYOK API billing (0% tool markup) Limits: toolCost=100% Free Open Source Software; rateLimits=Determined by your chosen API provider; byok=Bring Your Own Key"
+    }
+  ]
+}
