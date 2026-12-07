@@ -332,3 +332,31 @@ h1, h2, h3 {
   font-family: var(--font-display);
   letter-spacing: 0.04em;
 }
+
+/* ==== Token-Max v2 Harness editorial theme (M9) ==== */
+:root {
+  --tm-paper: #fafaf8;
+  --tm-ink: #14151a;
+  --tm-muted: #5b6068;
+  --tm-accent: #b3122e;
+  --tm-line: #e3e1da;
+  --tm-card: #ffffff;
+  --tm-best: #eef7ee;
+}
+.dark {
+  --tm-paper: #101114;
+  --tm-ink: #eceef2;
+  --tm-muted: #9aa0aa;
+  --tm-accent: #ff5c72;
+  --tm-line: #2a2c33;
+  --tm-card: #17181d;
+  --tm-best: #1d2b1f;
+}
+body { background-color: var(--tm-paper); color: var(--tm-ink); }
+.tnum, table, .tabular { font-variant-numeric: tabular-nums; }
+.tm-card { background: var(--tm-card); border: 1px solid var(--tm-line); border-radius: 10px; }
+.tm-best { background: var(--tm-best); font-weight: 600; }
+.tm-muted { color: var(--tm-muted); }
+.tm-accent { color: var(--tm-accent); }
+.tm-pill { border: 1px solid var(--tm-line); border-radius: 999px; padding: 4px 12px; font-size: 12px; background: var(--tm-card); color: var(--tm-ink); cursor: pointer; }
+.tm-pill[aria-pressed='true'] { background: var(--tm-ink); color: var(--tm-paper); border-color: var(--tm-ink); }
