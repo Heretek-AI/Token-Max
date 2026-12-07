@@ -1,59 +1,92 @@
-import { lazy, Suspense } from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
-import { Header } from './components/layout/Header';
-import { Footer } from './components/layout/Footer';
-import { LoadingSpinner } from './components/shared/LoadingSpinner';
+import { useMemo, useState } from 'react';
+import { HashRouter } from 'react-router-dom';
+import { useCatalog } from './hooks/useCatalog.js';
+import { useQueryState } from './hooks/useQueryState.js';
+import { TopBar } from './components/layout/TopBar.js';
+import { TabNav } from './components/layout/TabNav.js';
+import type { MainTab } from './lib/main-tabs.js';
+import { FilterPills, type FilterState } from './components/layout/FilterPills.js';
+import { FLAGSHIP_MODELS, buildTierRows } from './lib/rankings.js';
+import { OverallBars } from './components/results/OverallBars.js';
+import { PerformanceBars } from './components/results/PerformanceBars.js';
+import { CostBars } from './components/results/CostBars.js';
+import { ParetoChart } from './components/results/ParetoChart.js';
+import { RankMatrix } from './components/results/RankMatrix.js';
+import { LeaderboardTable } from './components/results/LeaderboardTable.js';
+import { OptimizerTab } from './components/optimizer/OptimizerTab.js';
+import { BurstSimulatorV2 } from './components/limits/BurstSimulatorV2.js';
+import { ToolsHub } from './components/tools/ToolsHub.js';
+import { MethodAndFaq } from './components/method/MethodAndFaq.js';
 
-/* Route-level code splitting: each page is its own chunk (Phase 5). */
-const Dashboard = lazy(() => import('./pages/Dashboard'));
-const ModelsExplorer = lazy(() => import('./pages/ModelsExplorer'));
-const PlansCompare = lazy(() => import('./pages/PlansCompare'));
-const BenchmarksPage = lazy(() => import('./pages/BenchmarksPage'));
-const TosAudit = lazy(() => import('./pages/TosAudit'));
-const MixOptimizer = lazy(() => import('./pages/MixOptimizer'));
-const BurstSimulator = lazy(() => import('./pages/BurstSimulator'));
-const ConfigExporter = lazy(() => import('./pages/ConfigExporter'));
-const ReasoningExploder = lazy(() => import('./pages/ReasoningExploder'));
-const TeamEconomics = lazy(() => import('./pages/TeamEconomics'));
-const SessionReceipt = lazy(() => import('./pages/SessionReceipt'));
-const HardwareBreakeven = lazy(() => import('./pages/HardwareBreakeven'));
+const SUBTABS = ['Overall', 'Performance', 'Cost', 'Pareto', 'Ranks', 'Leaderboard'] as const;
+type SubTab = (typeof SUBTABS)[number];
+
+function ResultsTab() {
+  const { catalog, loading, error } = useCatalog();
+  const [subtab, setSubtab] = useQueryState<SubTab>('sub', 'Overall');
+  const [model, setModel] = useQueryState<string>('model', 'DeepSeek V4.1 Flash');
+  const [budget, setBudget] = useQueryState<number>('budget', 200);
+  const [cacheHit, setCacheHit] = useQueryState<number>('cache', 0.75);
+  const [peak, setPeak] = useQueryState<string>('peak', 'auto');
+  const [tosSafe, setTosSafe] = useQueryState<boolean>('tos', false);
+  const [localSub, setLocalSub] = useState<SubTab | null>(null);
+  const activeSub = localSub ?? subtab;
+  const filters: FilterState = { model, budget, cacheHit, peak: (peak === 'off-peak' || peak === 'peak' ? peak : 'auto'), tosSafe };
+  const onFilters = (f: FilterState) => { setModel(f.model); setBudget(f.budget); setCacheHit(f.cacheHit); setPeak(f.peak); setTosSafe(f.tosSafe); };
+  const rows = useMemo(() => {
+    if (!catalog) return [];
+    return buildTierRows(catalog, filters.model, { cacheHitRate: filters.cacheHit, peakMode: filters.peak, budget: filters.budget, tosSafeOnly: filters.tosSafe });
+  }, [catalog, filters.model, filters.cacheHit, filters.peak, filters.budget, filters.tosSafe]);
+  if (loading) return <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>;
+  if (error || !catalog) return <p className="px-4 py-8 text-sm text-red-600">Failed to load catalog: {error}</p>;
+  return (
+    <div>
+      <FilterPills filters={filters} onChange={onFilters} models={[...FLAGSHIP_MODELS]} />
+      <div className="flex gap-1 overflow-x-auto px-4" role="tablist" aria-label="Results views">
+        {SUBTABS.map((t) => (
+          <button key={t} type="button" role="tab" aria-selected={activeSub === t} className="tm-pill"
+            onClick={() => { setLocalSub(t); setSubtab(t); }}>{t}</button>
+        ))}
+      </div>
+      <div className="px-4 py-4">
+        {activeSub === 'Overall' && <OverallBars rows={rows} />}
+        {activeSub === 'Performance' && <PerformanceBars rows={rows} />}
+        {activeSub === 'Cost' && <CostBars rows={rows} />}
+        {activeSub === 'Pareto' && <ParetoChart rows={rows} />}
+        {activeSub === 'Ranks' && <RankMatrix catalog={catalog} cacheHitRate={filters.cacheHit} peakMode={filters.peak} />}
+        {activeSub === 'Leaderboard' && <LeaderboardTable catalog={catalog} rows={rows} />}
+      </div>
+    </div>
+  );
+}
+
+
+function Shell() {
+  const [tab, setTab] = useQueryState<string>('tab', 'Results');
+  const { catalog } = useCatalog();
+  const active = (['Results', 'Optimizer', 'Limits & Burst', 'Tools', 'Method & FAQ'] as MainTab[]).includes(tab as MainTab) ? (tab as MainTab) : 'Results';
+  return (
+    <div className="min-h-screen">
+      <TopBar catalog={catalog} />
+      <TabNav active={active} onChange={(t) => setTab(t)} />
+      <main className="mx-auto max-w-7xl py-2">
+        {active === 'Results' && <ResultsTab />}
+        {active === 'Optimizer' && (catalog ? <OptimizerTab catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
+        {active === 'Limits & Burst' && (catalog ? <BurstSimulatorV2 catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
+        {active === 'Tools' && <ToolsHub />}
+        {active === 'Method & FAQ' && (catalog ? <MethodAndFaq catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
+      </main>
+      <footer className="border-t px-4 py-4 text-center text-xs tm-muted" style={{ borderColor: 'var(--tm-line)' }}>
+        Token-Max v2 · data/providers + Zod schema are the single source of truth · verify prices at source before subscribing.
+      </footer>
+    </div>
+  );
+}
 
 export default function App() {
   return (
     <HashRouter>
-      <div className="relative min-h-screen flex flex-col void-gradient">
-        <div className="pointer-events-none fixed inset-0 bg-grid-dark opacity-60 z-0" aria-hidden="true" />
-        <div
-          className="pointer-events-none fixed left-0 right-0 top-0 h-[120px] bg-gradient-to-b from-primary/10 to-transparent animate-scan-line z-0"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 flex flex-col min-h-screen flex-1">
-          <Header />
-          <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-6">
-            <Suspense fallback={<SuspenseFallback />}>
-              <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/optimizer" element={<MixOptimizer />} />
-                <Route path="/simulator" element={<BurstSimulator />} />
-                <Route path="/exporter" element={<ConfigExporter />} />
-                <Route path="/reasoning" element={<ReasoningExploder />} />
-                <Route path="/teams" element={<TeamEconomics />} />
-                <Route path="/receipt" element={<SessionReceipt />} />
-                <Route path="/hardware" element={<HardwareBreakeven />} />
-                <Route path="/models" element={<ModelsExplorer />} />
-                <Route path="/plans" element={<PlansCompare />} />
-                <Route path="/benchmarks" element={<BenchmarksPage />} />
-                <Route path="/tos" element={<TosAudit />} />
-              </Routes>
-            </Suspense>
-          </main>
-          <Footer />
-        </div>
-      </div>
+      <Shell />
     </HashRouter>
   );
-}
-
-export function SuspenseFallback() {
-  return <LoadingSpinner />;
 }

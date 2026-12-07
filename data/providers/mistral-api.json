@@ -1,0 +1,74 @@
+{
+  "id": "mistral-api",
+  "name": "Mistral API",
+  "category": "api-provider",
+  "url": "https://mistral.ai/pricing",
+  "sourceUrls": [
+    "https://mistral.ai/pricing"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "unknown",
+  "dataTraining": "Opt-out available",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Model lifecycle folded Magistral into Mistral Medium 3.5; Small is now 'Mistral Small 4'",
+    "Training is opt-out rather than off by default; verify your workspace privacy settings",
+    "Exceeding the context window triggers hard 400 Bad Request rather than truncation",
+    "Codestral license restricts certain commercial reuse outside paid API"
+  ],
+  "tosHighlights": [
+    "GDPR compliant and European data residency guarantees",
+    "Training opt-out available; zero-retention options on paid plans"
+  ],
+  "tiers": [
+    {
+      "name": "Free (Le Plan Studio)",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Mistral Medium 3.5",
+        "Codestral"
+      ],
+      "notes": "Free experiment tier replaced by Studio signup credits Est: $10/mo credits (~10M tokens on select models) Limits: credits=Signup credits + $10/mo included credits"
+    },
+    {
+      "name": "PAYG",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Mistral Medium 3.5",
+        "Mistral Small 4",
+        "Mistral Large 3",
+        "Codestral 25.08",
+        "Codestral Embed",
+        "Voxtral"
+      ],
+      "notes": "Magistral models folded into Medium 3.5 by lifecycle policy Est: Direct PAYG ($20 buys ~20M Codestral tokens) Limits: batchDiscount=50% off Batch API; cacheDiscount=90% off prefix caching; hardContextCap=Enforced context limit (400 rather than truncation)"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "deepseek-api",
+  "name": "DeepSeek API",
+  "category": "api-provider",
+  "url": "https://api-docs.deepseek.com/quick_start/pricing",
+  "sourceUrls": [
+    "https://api-docs.deepseek.com/quick_start/pricing"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "unknown",
+  "dataTraining": "No",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Peak hours are Mon-Fri 01:00-04:00 and 06:00-10:00 UTC (Asiapost-hours); other times 50% off",
+    "Cache-hit tokens are nearly free but require identical prompt prefixes and are ephemeral",
+    "$0.27-1.68/M price brackets quoted in older docs are stale; rely on current api-docs pricing"
+  ],
+  "tosHighlights": [
+    "No training on API traffic",
+    "Servers located in PRC and international cloud regions"
+  ],
+  "tiers": [
+    {
+      "name": "PAYG (Flash)",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "DeepSeek V4.1 Flash"
+      ],
+      "notes": "Cache-hit tokens ~$0.003-$0.006/M (up to 98% off) Est: PAYG ($20 buys ~75M Flash tokens off-peak) Limits: concurrency=2,500 connections (official limit); contextWindow=1M tokens context window, 384K maximum output; offPeakDiscount=50% off (off-peak input $0.15/M, output $0.60/M); peakHours=Mon-Fri 01:00-04:00 and 06:00-10:00 UTC"
+    },
+    {
+      "name": "PAYG (V4-Pro)",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "DeepSeek V4-Pro"
+      ],
+      "notes": "Frontier reasoning tier Est: PAYG ($20 buys ~8M Pro tokens off-peak) Limits: concurrency=500 connections (official limit); contextWindow=1M tokens context window, 384K maximum output; offPeakDiscount=50% off off-peak vs peak"
+    }
+  ]
+}

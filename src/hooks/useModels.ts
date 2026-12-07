@@ -1,5 +1,44 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { NormalizedModel } from '../lib/types';
+import { CatalogV2Schema, type NormalizedModelV2 } from '../lib/schemas.js';
+import { computeTimeBlendedRate } from '../lib/pricing-v2.js';
+
+/** v2 adapter: catalog.json models -> legacy NormalizedModel shape consumed by ported tools. */
+export function adaptV2Model(m: NormalizedModelV2): NormalizedModel {
+  const blendedCost = (3 * m.pricing.input + m.pricing.output) / 4;
+  const agentBlendedCost = computeTimeBlendedRate(m.pricing.input, m.pricing.output, m.pricing.cacheRead, null, 0, 0.75);
+  return {
+    id: m.id,
+    name: m.name,
+    provider: m.provider ?? 'unknown',
+    series: 'other',
+    releasedAt: null,
+    createdUnix: null,
+    unbenchmarked: m.codingIndex == null && m.intelligenceIndex == null,
+    modality: 'text',
+    contextWindow: m.contextLength ?? 0,
+    maxOutput: m.maxOutput ?? 0,
+    pricing: {
+      input: m.pricing.input,
+      output: m.pricing.output,
+      cachedInput: m.pricing.cacheRead,
+      cachedInputWrite: m.pricing.cacheWrite,
+      reasoning: null,
+      webSearch: null,
+    },
+    blendedCost,
+    agentBlendedCost,
+    costPer1kRequests: agentBlendedCost * 21,
+    benchmarks: {
+      intelligenceIndex: m.intelligenceIndex ?? null,
+      codingIndex: m.codingIndex ?? null,
+      agenticIndex: null,
+      valueScore: null,
+    },
+    reasoning: null,
+    isFree: m.pricing.input === 0 && m.pricing.output === 0,
+  } as NormalizedModel;
+}
 
 export function useModels() {
   const [models, setModels] = useState<NormalizedModel[]>([]);
@@ -7,10 +46,18 @@ export function useModels() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/models.json`)
-      .then(r => r.ok ? r.json() : Promise.reject('Failed to load models'))
-      .then(data => { setModels(Array.isArray(data) ? data : data.models || []); setLoading(false); })
-      .catch(e => { setError(String(e)); setLoading(false); });
+    let cancelled = false;
+    fetch(`${import.meta.env.BASE_URL}data/catalog.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`catalog HTTP ${r.status}`))))
+      .then((data) => {
+        if (cancelled) return;
+        const parsed = CatalogV2Schema.safeParse(data);
+        const raw: NormalizedModelV2[] = parsed.success ? parsed.data.models : (data?.models ?? []);
+        setModels(raw.map(adaptV2Model));
+        setLoading(false);
+      })
+      .catch((e) => { if (!cancelled) { setError(String(e)); setLoading(false); } });
+    return () => { cancelled = true; };
   }, []);
 
   return { models, loading, error };

@@ -1,0 +1,51 @@
+{
+  "id": "openai-api",
+  "name": "OpenAI API",
+  "category": "api-provider",
+  "url": "https://platform.openai.com",
+  "sourceUrls": [
+    "https://platform.openai.com",
+    "https://platform.openai.com/docs/pricing"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "No (API data not used for training by default; 30-day default retention, ZDR on request)",
+  "ipIndemnity": true,
+  "gotchas": [
+    "Long-context pricing doubles on requests exceeding 272K tokens in context window",
+    "Rate limits (TPM/RPM) are strictly tiered based on total historical account spend",
+    "Reasoning tokens count towards output token billing"
+  ],
+  "tosHighlights": [
+    "API data is not used for training by default; 30-day retention default with ZDR on request for eligible endpoints",
+    "Enterprise IP indemnity included for standard outputs"
+  ],
+  "tiers": [
+    {
+      "name": "PAYG",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "GPT-6 Astra",
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "GPT-5.6 Luna"
+      ],
+      "notes": "Batch 50% off. Pay-as-you-go direct API with tiered rate limits Est: Direct API PAYG ($20 buys ~10M mixed-frontier / ~18M Sol-class cached-agent / ~100M Luna-class) Limits: spendTiers=$100 / $500 / $1,000 / $5,000 / $200,000 mo spend caps (official); retention=30-day default retention; ZDR available on request for eligible endpoints; batchDiscount=50% off Batch API"
+    }
+  ],
+  "stackingPolicyNote": "Terms ban sharing account credentials; multiple paid accounts are not addressed."
+}

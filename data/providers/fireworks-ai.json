@@ -1,0 +1,70 @@
+{
+  "id": "fireworks-ai",
+  "name": "Fireworks.ai",
+  "category": "api-provider",
+  "url": "https://fireworks.ai/pricing",
+  "sourceUrls": [
+    "https://fireworks.ai/pricing"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "unknown",
+  "dataTraining": "No",
+  "ipIndemnity": false,
+  "gotchas": [
+    "503 load shedding errors occur during saturated cluster load events",
+    "Card required on file to unlock 6,000 RPM high throughput",
+    "Fine-tuning deployment incurs hourly standby charges"
+  ],
+  "tosHighlights": [
+    "No training on customer API inputs",
+    "HIPAA and SOC2 compliance available on enterprise plans"
+  ],
+  "tiers": [
+    {
+      "name": "Free",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Llama 3.3 70B",
+        "DeepSeek V3"
+      ],
+      "notes": "Trial tier for function-calling evaluation Est: $1 free trial (~2M tokens) Limits: trial=$1 free credits (official); freeRpm=Exact free-tier RPM unpublished; account-wide 6,000 RPM ceiling applies once a card is on file"
+    },
+    {
+      "name": "PAYG",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Llama 4 Maverick",
+        "DeepSeek V4",
+        "Kimi K3"
+      ],
+      "notes": "Serverless PAYG. 6000 RPM with card. Batch 50% off. Est: Serverless PAYG ($20 buys ~35M tokens) Limits: RPM=6,000 requests/min with valid card; batchDiscount=50% off Batch API; latency=Sub-100ms TTFT"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "category": "coding-router",
+  "url": "https://openrouter.ai",
+  "sourceUrls": [
+    "https://openrouter.ai"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "prohibited",
+  "dataTraining": "No (OpenRouter does not train; providers vary)",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Free tier restricted to 50 requests/day unless account has payment history",
+    "5.5% platform fee charged on crypto and card balance reloads",
+    "Provider fallback order may route to higher-cost endpoints if not pinned"
+  ],
+  "tosHighlights": [
+    "Model-specific data policies clearly exposed in API response headers",
+    "Zero data retention options filterable in catalog"
+  ],
+  "tiers": [
+    {
+      "name": "Free",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "free-stealth",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Free tier models (:free tag)"
+      ],
+      "notes": "Free community models with rate limiting Est: 50-1,000 requests/day on free models (~2M tokens/mo) Limits: rateLimit=20 RPM; dailyCap=50-1,000 RPD (50 RPD without payment history)"
+    },
+    {
+      "name": "PAYG",
+      "monthlyPrice": null,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Over 400+ models from 30+ providers"
+      ],
+      "notes": "Universal API aggregator with unified billing and automatic failover Est: Wholesale PAYG ($10 buys ~5M\u201366M tokens depending on model) Limits: platformFee=5.5% on top-ups; rateLimit=Provider-native limits; concurrency=Provider-dependent"
+    }
+  ],
+  "stackingPolicyNote": "Terms: \"create multiple accounts as a single user, for purposes of bypassing or circumventing use limits... or for any other reason\" is prohibited."
+}

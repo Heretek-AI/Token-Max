@@ -1,0 +1,92 @@
+{
+  "id": "meta-muse-code",
+  "name": "Meta Muse Code",
+  "category": "coding-ide",
+  "url": "https://developer.meta.com/ai/products/muse-code",
+  "sourceUrls": [
+    "https://developer.meta.com/ai/products/muse-code"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "unknown",
+  "dataTraining": "Depends on the selected models and API tier; Muse Code keys are limited to Muse Code and training terms are not uniform across models",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Muse Code subscription keys work only with Muse Code, not the general Model API",
+    "Training terms depend on which models you select; the Contributor/Standard choice changes them",
+    "Regional availability restrictions apply"
+  ],
+  "tosHighlights": [
+    "Contributor tier grants Meta royalty-free training rights on inputs/outputs",
+    "Standard tier guarantees zero data retention and no model training"
+  ],
+  "tiers": [
+    {
+      "name": "Everyday",
+      "monthlyPrice": 5,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": 0.2,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "rolling-from-first-use",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Muse Spark 1.3",
+        "Llama 4 Scout"
+      ],
+      "notes": "Affordable entry-level coding assistance Est: Light usage tier (~5M tokens/mo) Limits: prompts=10-50 prompts / 5h (official)"
+    },
+    {
+      "name": "High",
+      "monthlyPrice": 15,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Muse Spark 1.3",
+        "Llama 4 Scout",
+        "Llama 4 Maverick"
+      ],
+      "notes": "Standard developer tier with generous limits Est: 5x Everyday usage (~25M tokens/mo, official multiplier) Limits: prompts=5x Everyday usage (official)"
+    },
+    {
+      "name": "Power",
+      "monthlyPrice": 50,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Muse Spark 1.3",
+        "Llama 4 Maverick"
+      ],
+      "notes": "Maximum rate limits and concurrent workflows Est: 20x Everyday usage (~100M tokens/mo, official multiplier) Limits: prompts=20x Everyday usage (official)"
+    }
+  ]
+}

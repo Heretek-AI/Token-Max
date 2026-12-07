@@ -1,0 +1,203 @@
+{
+  "id": "alibaba-cloud",
+  "name": "Alibaba Cloud",
+  "category": "api-provider",
+  "url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview",
+  "sourceUrls": [
+    "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-overview",
+    "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-personal-overview",
+    "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "prohibited",
+  "dataTraining": "Personal: governed by the service agreement with cross-border transfer, no no-training commitment; Team: conversation data not used for model training",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Token Plan and Coding Plan are separate products: Coding Plan (request-metered, Pro $50, 6,000 req/5h + 45,000/week + 90,000/month) is being phased out and is no longer available once sold out",
+    "Credits are deducted with per-model coefficients that Alibaba does not publish; estimates are derived from the official qwen3.6-plus worked example",
+    "Personal tier quotas run on a fixed 7-day window from first use and unused quota expires; calls block when exhausted (no pay-as-you-go)",
+    "Personal plans offer no guarantee against data training and use cross-border (Singapore) processing; Team plans commit to no training on conversation data",
+    "Team seats are bound to one member and one API key and cannot be shared",
+    "Personal Edition is only available in the Singapore region"
+  ],
+  "tosHighlights": [
+    "Team plans: conversation data is not used for model training (official commitment)",
+    "Team plans include multi-seat management and usage analytics"
+  ],
+  "tiers": [
+    {
+      "name": "Personal Lite",
+      "monthlyPrice": 6,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Qwen 3.7 Plus",
+        "Qwen 3.6 Plus",
+        "Kimi K2.5",
+        "GLM-5",
+        "MiniMax M2.5"
+      ],
+      "notes": "Entry-level individual plan; credits reset every 7 days from first use Est: 2,500 credits/7d; ~45M conservative (qwen3.6-plus basis, derived) Limits: quota=2,500 credits per 7-day window (official; original price $8/mo); window=7-day timer starts at first call; unused quota expires, service pauses when exhausted; concurrency=1-2 concurrent agents; extraBundle=$15 = 20,000 credits, requires active subscription (max 5), not subject to the 7-day window; region=Singapore region only"
+    },
+    {
+      "name": "Essential",
+      "monthlyPrice": 10,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Qwen 3.7 Plus",
+        "Qwen 3.6 Plus",
+        "Kimi K2.5",
+        "GLM-5",
+        "MiniMax M2.5"
+      ],
+      "notes": "Mid-entry individual tier added in the 2026 Token Plan refresh Est: 5,625 credits/7d; ~101M conservative (qwen3.6-plus basis, derived) Limits: quota=5,625 credits per 7-day window (official; original price $16/mo); window=7-day timer starts at first call; unused quota expires; concurrency=2-3 concurrent agents; extraBundle=$15 = 20,000 credits, requires active subscription (max 5); region=Singapore region only"
+    },
+    {
+      "name": "Standard",
+      "monthlyPrice": 18,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Qwen 3.7 Plus",
+        "Qwen 3.6 Plus",
+        "Kimi K2.5",
+        "GLM-5",
+        "MiniMax M2.5"
+      ],
+      "notes": "Mainstream plan for active coders; no pay-as-you-go overage (calls block) Est: 10,000 credits/7d; ~180M conservative (qwen3.6-plus basis, derived) Limits: quota=10,000 credits per 7-day window (official; original price $25/mo); window=7-day timer starts at first call; unused quota expires; concurrency=3-4 concurrent agents; extraBundle=$15 = 20,000 credits, requires active subscription (max 5); region=Singapore region only"
+    },
+    {
+      "name": "Pro",
+      "monthlyPrice": 68,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Qwen 3.7 Plus",
+        "Qwen 3.6 Plus",
+        "Kimi K2.5",
+        "GLM-5",
+        "MiniMax M2.5"
+      ],
+      "notes": "Power developer tier with highest concurrency Est: 40,000 credits/7d; ~719M conservative (qwen3.6-plus basis, derived) Limits: quota=40,000 credits per 7-day window (official; original price $80/mo); window=7-day timer starts at first call; unused quota expires; concurrency=6-8 concurrent agents; extraBundle=$15 = 20,000 credits, requires active subscription (max 5); region=Singapore region only"
+    },
+    {
+      "name": "Team Standard",
+      "monthlyPrice": 20,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Qwen 3.7 Plus",
+        "Qwen 3.6 Plus",
+        "Kimi K2.5",
+        "GLM-5"
+      ],
+      "notes": "Team plan guarantees conversation data is not used for training Est: 25,000 credits/seat/mo; ~105M conservative/seat (derived) Limits: quota=25,000 credits/seat/month (official; original price $30/seat); window=Monthly batch granted at subscription start; no 7-day window; unused expires; concurrency=Shared workspace; each seat bound to one member and one API key; extraPack=$700 = 625,000 shared credits (soonest-expiring first)"
+    },
+    {
+      "name": "Team Pro",
+      "monthlyPrice": 75,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Qwen 3.7 Plus",
+        "Qwen 3.6 Plus",
+        "Kimi K2.5",
+        "GLM-5"
+      ],
+      "notes": "Higher team seat allowance Est: 100,000 credits/seat/mo; ~419M conservative/seat (derived) Limits: quota=100,000 credits/seat/month (official; original price $100/seat); window=Monthly batch; unused expires; concurrency=Shared workspace; one API key per seat; extraPack=$700 = 625,000 shared credits"
+    },
+    {
+      "name": "Team Max",
+      "monthlyPrice": 200,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Qwen 3.7 Plus",
+        "Qwen 3.6 Plus",
+        "Kimi K2.5",
+        "GLM-5"
+      ],
+      "notes": "Maximum team capacity tier with dedicated capacity options Est: 250,000 credits/seat/mo; ~1.05B conservative/seat (derived) Limits: quota=250,000 credits/seat/month (official); window=Monthly batch; unused expires; concurrency=Shared workspace; one API key per seat; extraPack=$700 = 625,000 shared credits"
+    }
+  ],
+  "stackingPolicyNote": "Token Plan FAQ: \"Can multiple people share one account? No... sharing the same account or API Key among multiple people is not allowed\"; Team seats are bound to one member and one API key."
+}

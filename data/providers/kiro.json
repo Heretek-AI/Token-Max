@@ -1,0 +1,148 @@
+{
+  "id": "kiro",
+  "name": "Kiro",
+  "category": "coding-ide",
+  "url": "https://kiro.dev/pricing/",
+  "sourceUrls": [
+    "https://kiro.dev/pricing/"
+  ],
+  "syncMode": "manual",
+  "lastVerified": "2026-09-19",
+  "stackingPolicy": "silent",
+  "dataTraining": "Not published on pricing page",
+  "ipIndemnity": false,
+  "gotchas": [
+    "Credits reset monthly at billing-cycle start, not rolling 5-hour windows",
+    "Credits are consumed fractionally per request; complex spec-driven tasks burn many credits",
+    "Not all premium models are available in every country/region",
+    "AWS owns Kiro - usage governed under AWS terms"
+  ],
+  "tosHighlights": [],
+  "tiers": [
+    {
+      "name": "Free",
+      "monthlyPrice": 0,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "payg",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Sonnet 4.5",
+        "Qwen3 Coder Next",
+        "DeepSeek V3.2",
+        "MiniMax M2.1"
+      ],
+      "notes": "Usage cap renews at start of next billing cycle Est: 50 credits/mo (~1M tokens) Limits: credits=50 credits/mo; models=Rate-limited Sonnet-class + open-weight models"
+    },
+    {
+      "name": "Pro",
+      "monthlyPrice": 20,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Sonnet 5",
+        "Claude Opus 5",
+        "Auto mode",
+        "Qwen3 Coder Next",
+        "DeepSeek V3.2",
+        "MiniMax M2.1"
+      ],
+      "notes": "Premium models + open-weight pool; monthly billing cycle Est: 1,000 credits/mo (~20M tokens on Sonnet 5) Limits: credits=1,000 credits/mo; overage=Add-on credit packs available"
+    },
+    {
+      "name": "Pro+",
+      "monthlyPrice": 40,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Sonnet 5",
+        "Claude Opus 5",
+        "Auto mode",
+        "Qwen3 Coder Next",
+        "DeepSeek V3.2",
+        "MiniMax M2.1"
+      ],
+      "notes": "Double Pro capacity Est: 2,000 credits/mo (~40M tokens on Sonnet 5) Limits: credits=2,000 credits/mo; overage=Add-on credit packs available"
+    },
+    {
+      "name": "Pro Max",
+      "monthlyPrice": 100,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Sonnet 5",
+        "Claude Opus 5",
+        "Auto mode",
+        "Open-weight models"
+      ],
+      "notes": "Heavier agentic usage Est: 5,000 credits/mo (~100M tokens on Sonnet 5) Limits: credits=5,000 credits/mo; overage=Add-on credit packs available"
+    },
+    {
+      "name": "Power",
+      "monthlyPrice": 200,
+      "annualMonthlyPrice": null,
+      "poolArchitecture": "flat-credit",
+      "monthlyCreditsUsd": null,
+      "modelAllowances": {},
+      "rollingWindows": {
+        "fiveHourFraction": null,
+        "fiveHourUsd": null,
+        "weeklyFraction": null,
+        "weeklyUsd": null,
+        "resetMode": "none",
+        "paygOverflowExempt": true
+      },
+      "freeModels": [],
+      "models": [
+        "Claude Sonnet 5",
+        "Claude Opus 5",
+        "Auto mode",
+        "Open-weight models"
+      ],
+      "notes": "Maximum capacity tier added Aug 2026 Est: 10,000 credits/mo (~200M tokens on Sonnet 5) Limits: credits=10,000 credits/mo; overage=Add-on credit packs available"
+    }
+  ],
+  "stackingPolicyNote": "FAQ: \"subscriptions and usage limits are calculated per individual user\"; sharing is not permitted, multiple paid accounts are not addressed."
+}
