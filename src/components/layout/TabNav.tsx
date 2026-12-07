@@ -1,7 +1,7 @@
 import { MAIN_TABS, type MainTab } from '../../lib/main-tabs.js';
 export type { MainTab };
 
-export function TabNav({ active, onChange }: { active: MainTab; onChange: (t: MainTab) => void }) {
+export function TabNav({ active, onChange }: Readonly<{ active: MainTab; onChange: (t: MainTab) => void }>) {
   return (
     <nav className="border-b" style={{ borderColor: 'var(--tm-line)' }} aria-label="Primary">
       <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4">

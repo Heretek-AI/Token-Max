@@ -7,7 +7,11 @@ import { FreshnessBadge } from '../shared/FreshnessBadge.js';
 
 type SortKey = 'effectiveRate' | 'monthlyTokensM' | 'codingIndex' | 'monthlyCost';
 
-function KpiStrip({ rows, catalog }: { rows: TierModelRow[]; catalog: CatalogV2 }) {
+function sortArrow(asc: boolean): string {
+  return asc ? ' ↑' : ' ↓';
+}
+
+function KpiStrip({ rows, catalog }: Readonly<{ rows: TierModelRow[]; catalog: CatalogV2 }>) {
   const withRate = rows.filter((r) => r.effectiveRate != null && r.effectiveRate > 0);
   const cheapest = withRate.length ? Math.min(...withRate.map((r) => r.effectiveRate ?? Infinity)) : null;
   const largestPool = Math.max(0, ...rows.map((r) => r.allowanceUsd ?? 0));
@@ -35,7 +39,7 @@ function KpiStrip({ rows, catalog }: { rows: TierModelRow[]; catalog: CatalogV2 
   );
 }
 
-export function LeaderboardTable({ catalog, rows }: { catalog: CatalogV2; rows: TierModelRow[] }) {
+export function LeaderboardTable({ catalog, rows }: Readonly<{ catalog: CatalogV2; rows: TierModelRow[] }>) {
   const [sortKey, setSortKey] = useState<SortKey>('effectiveRate');
   const [asc, setAsc] = useState(true);
   const pareto = useMemo(() => {
@@ -52,7 +56,7 @@ export function LeaderboardTable({ catalog, rows }: { catalog: CatalogV2; rows: 
   });
   const th = (label: string, key: SortKey) => (
     <th className="cursor-pointer py-2 pr-3 text-left" aria-sort={sortKey === key ? (asc ? 'ascending' : 'descending') : undefined}
-      onClick={() => { if (sortKey === key) setAsc(!asc); else { setSortKey(key); setAsc(key === 'effectiveRate' || key === 'monthlyCost'); } }}>{label}{sortKey === key ? (asc ? ' ↑' : ' ↓') : ''}</th>
+      onClick={() => { if (sortKey === key) setAsc(!asc); else { setSortKey(key); setAsc(key === 'effectiveRate' || key === 'monthlyCost'); } }}>{label}{sortKey === key ? sortArrow(asc) : ''}</th>
   );
   return (
     <section>

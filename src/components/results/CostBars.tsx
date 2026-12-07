@@ -1,8 +1,8 @@
 import type { TierModelRow } from '../../lib/rankings.js';
 
-export function CostBars({ rows }: { rows: TierModelRow[] }) {
+export function CostBars({ rows }: Readonly<{ rows: TierModelRow[] }>) {
   const sorted = [...rows].filter((r) => r.effectiveRate != null).sort((a, b) => (a.effectiveRate ?? 0) - (b.effectiveRate ?? 0)).slice(0, 25);
-  const max = sorted[sorted.length - 1]?.effectiveRate ?? 1;
+  const max = sorted.at(-1)?.effectiveRate ?? 1;
   return (
     <section>
       {sorted.length === 0 && <p className="tm-muted text-sm">No pricing for this model.</p>}

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { CatalogV2 } from '../../lib/schemas.js';
 import { evaluateWholesaleOverlay } from '../../lib/pricing-v2.js';
 
-export function MoatCalculator({ catalog }: { catalog: CatalogV2 }) {
+export function MoatCalculator({ catalog }: Readonly<{ catalog: CatalogV2 }>) {
   const [spend, setSpend] = useState(50);
   const [annual, setAnnual] = useState(true);
   const fee = annual ? 5 : 10;

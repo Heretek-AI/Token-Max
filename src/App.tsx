@@ -44,7 +44,7 @@ function ResultsTab() {
       <FilterPills filters={filters} onChange={onFilters} models={[...FLAGSHIP_MODELS]} />
       <div className="flex gap-1 overflow-x-auto px-4" role="tablist" aria-label="Results views">
         {SUBTABS.map((t) => (
-          <button key={t} type="button" role="tab" aria-selected={activeSub === t} className="tm-pill" aria-pressed={activeSub === t}
+          <button key={t} type="button" role="tab" aria-selected={activeSub === t} className="tm-pill"
             onClick={() => { setLocalSub(t); setSubtab(t); }}>{t}</button>
         ))}
       </div>

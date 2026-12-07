@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T23:45:32.515Z",
+  "generatedAt": "2026-12-07T23:52:26.197Z",
   "sources": {
     "providers": {
       "status": "ok",
-      "updatedAt": "2026-12-07T23:45:32.515Z",
+      "updatedAt": "2026-12-07T23:52:26.197Z",
       "itemCount": 34
     },
     "openrouter": {
       "status": "ok",
-      "updatedAt": "2026-12-07T23:45:32.515Z",
+      "updatedAt": "2026-12-07T23:52:26.197Z",
       "itemCount": 470
     },
     "benchmarks": {
       "status": "skipped",
-      "updatedAt": "2026-12-07T23:45:32.515Z",
+      "updatedAt": "2026-12-07T23:52:26.197Z",
       "itemCount": 36
     }
   },
@@ -8098,7 +8098,7 @@
         "cacheWrite": null
       },
       "codingIndex": null,
-      "intelligenceIndex": null
+      "intelligenceIndex": 39.5
     },
     {
       "id": "openai/gpt-6-astra",
@@ -8129,8 +8129,8 @@
         "cacheRead": 0.5,
         "cacheWrite": 6.25
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 75.7,
+      "intelligenceIndex": 45.8
     },
     {
       "id": "openai/gpt-6-astra-pro",
@@ -8257,8 +8257,8 @@
         "cacheRead": 0.0375,
         "cacheWrite": 0.0416666666666667
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 73.5,
+      "intelligenceIndex": 33.5
     },
     {
       "id": "anthropic/claude-fable-5.1",
@@ -8289,8 +8289,8 @@
         "cacheRead": 0.125,
         "cacheWrite": 6.25
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 81.6,
+      "intelligenceIndex": 53.4
     },
     {
       "id": "ibm-granite/granite-4.2-8b",
@@ -8401,8 +8401,8 @@
         "cacheRead": 0.009,
         "cacheWrite": null
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 71.5,
+      "intelligenceIndex": 41.8
     },
     {
       "id": "z-ai/glm-5.3-flash:tee",
@@ -8417,8 +8417,8 @@
         "cacheRead": 0.012,
         "cacheWrite": null
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 71.5,
+      "intelligenceIndex": 41.8
     },
     {
       "id": "meta/muse-spark-1.2-contributor",
@@ -8545,8 +8545,8 @@
         "cacheRead": 0.061000000000000006,
         "cacheWrite": null
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 74.8,
+      "intelligenceIndex": 44.8
     },
     {
       "id": "qwen/qwen3.8-27b",
@@ -8577,8 +8577,8 @@
         "cacheRead": 0.04,
         "cacheWrite": null
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 44.6,
+      "intelligenceIndex": 22.4
     },
     {
       "id": "google/gemini-3.7-flash",
@@ -8689,8 +8689,8 @@
         "cacheRead": 0.39999999999999997,
         "cacheWrite": null
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 76.8,
+      "intelligenceIndex": 44.3
     },
     {
       "id": "nvidia/nemotron-3.5-lightning",
@@ -9057,8 +9057,8 @@
         "cacheRead": 0.228,
         "cacheWrite": null
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 76.2,
+      "intelligenceIndex": 43.6
     },
     {
       "id": "meta/muse-spark-1.1",
@@ -9857,8 +9857,8 @@
         "cacheRead": null,
         "cacheWrite": null
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 46.9,
+      "intelligenceIndex": 14.2
     },
     {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -10545,8 +10545,8 @@
         "cacheRead": 0.0075,
         "cacheWrite": null
       },
-      "codingIndex": null,
-      "intelligenceIndex": null
+      "codingIndex": 26.6,
+      "intelligenceIndex": 11.3
     },
     {
       "id": "z-ai/glm-5-turbo",

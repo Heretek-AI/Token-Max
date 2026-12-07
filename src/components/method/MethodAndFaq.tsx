@@ -1,7 +1,7 @@
 import type { CatalogV2 } from '../../lib/schemas.js';
 import { FreshnessBadge } from '../shared/FreshnessBadge.js';
 
-export function MethodAndFaq({ catalog }: { catalog: CatalogV2 }) {
+export function MethodAndFaq({ catalog }: Readonly<{ catalog: CatalogV2 }>) {
   return (
     <div className="px-4 py-4">
       <h2 className="text-xl font-bold">Method &amp; FAQ</h2>

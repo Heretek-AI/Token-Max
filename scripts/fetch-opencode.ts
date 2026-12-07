@@ -103,7 +103,7 @@ const provider: ProviderV2 = ProviderV2Schema.parse({
   dataTraining: typeof meta.dataTraining === 'string' ? meta.dataTraining : 'Per-model go.training / go.zdr flags from live API; free contributor models train on data.',
   ipIndemnity: meta.ipIndemnity ?? false,
   gotchas: Array.isArray(meta.gotchas) ? meta.gotchas : [],
-  tosHighlights: Array.isArray(meta.tosHighlights) ? meta.tosHighlights : Array.isArray(meta.gotchas) ? [] : [],
+  tosHighlights: Array.isArray(meta.tosHighlights) ? meta.tosHighlights : [],
   tiers,
 });
 

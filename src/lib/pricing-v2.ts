@@ -98,11 +98,9 @@ export interface DualPoolResult {
 /** Partitioned dual pools (Command Code Max): standard and premium drain independently. */
 export function simulateDualPool(
   items: Array<{ modelId: string; listCostUsd: number; monthlyAllowanceUsd: number; pool: 'standard' | 'premium' }>,
-  standardUsd: number,
-  premiumUsd: number,
+  _standardUsd: number,
+  _premiumUsd: number,
 ): DualPoolResult {
-  void standardUsd;
-  void premiumUsd;
   const std = simulateSharedPool(items.filter((i) => i.pool === 'standard').map(({ modelId, listCostUsd, monthlyAllowanceUsd }) => ({ modelId, listCostUsd, monthlyAllowanceUsd })));
   const prem = simulateSharedPool(items.filter((i) => i.pool === 'premium').map(({ modelId, listCostUsd, monthlyAllowanceUsd }) => ({ modelId, listCostUsd, monthlyAllowanceUsd })));
   return {

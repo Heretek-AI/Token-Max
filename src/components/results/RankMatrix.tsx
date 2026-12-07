@@ -1,7 +1,7 @@
 import type { CatalogV2 } from '../../lib/schemas.js';
 import { FLAGSHIP_MODELS, buildTierRows, type PeakMode } from '../../lib/rankings.js';
 
-export function RankMatrix({ catalog, cacheHitRate, peakMode }: { catalog: CatalogV2; cacheHitRate: number; peakMode: PeakMode }) {
+export function RankMatrix({ catalog, cacheHitRate, peakMode }: Readonly<{ catalog: CatalogV2; cacheHitRate: number; peakMode: PeakMode }>) {
   // Per flagship model, rank tiers by allowance value (tokens) — show best tier per provider? Show all tiers pooled.
   const perModel = FLAGSHIP_MODELS.map((model) => {
     const rows = buildTierRows(catalog, model, { cacheHitRate, peakMode });

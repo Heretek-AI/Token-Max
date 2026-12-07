@@ -1,3 +1,15 @@
+function extractPageData(json: any): any[] {
+  if (Array.isArray(json?.data)) return json.data;
+  if (Array.isArray(json)) return json;
+  return [];
+}
+
+function extractTotalPages(json: any): number | null {
+  if (typeof json?.total_pages === 'number') return json.total_pages;
+  if (typeof json?.pagination?.total_pages === 'number') return json.pagination.total_pages;
+  return null;
+}
+
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const KEY = process.env.AA_API_KEY ?? '';
@@ -14,10 +26,10 @@ for (;;) {
   const res = await fetch(url, { headers: { 'x-api-key': KEY, 'User-Agent': 'Token-Max-Pipeline/2.0 (+https://github.com/Heretek-AI/Token-Max)' }, signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`AA HTTP ${res.status} page ${page}`);
   const json: any = await res.json();
-  const data: any[] = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
+  const data: any[] = extractPageData(json);
   if (!data.length) break;
   out.push(...data);
-  const totalPages = typeof json?.total_pages === 'number' ? json.total_pages : typeof json?.pagination?.total_pages === 'number' ? json.pagination.total_pages : null;
+  const totalPages = extractTotalPages(json);
   if (totalPages != null && page >= totalPages) break;
   if (data.length < 10 && totalPages == null) break;
   page++;

@@ -66,20 +66,22 @@ const tiers: PlanTierV2[] = [
 
 const u10 = usageByPlan.get('max 10×') ?? usageByPlan.get('max 10x');
 const u20 = usageByPlan.get('max 20×') ?? usageByPlan.get('max 20x');
-tiers.push({
-  name: 'Max 10×', monthlyPrice: u10?.monthlyPrice ?? 100, poolArchitecture: 'partitioned-dual-pool',
-  monthlyCreditsUsd: u10?.monthlyCredits ?? 150, dualPools: max10Dual,
-  modelAllowances: max10Allow, rollingWindows: rollingFromCaps(u10?.fiveHourCap ?? 45, u10?.weeklyCap ?? 90, u10?.monthlyCredits ?? 150),
-  freeModels: maxFree, models: maxModels,
-  notes: 'Partitioned dual pool: $150 standard + $100 premium (Claude Opus/Fable class). Monthly credits headline is standard pool.',
-});
-tiers.push({
-  name: 'Max 20×', monthlyPrice: u20?.monthlyPrice ?? 200, poolArchitecture: 'partitioned-dual-pool',
-  monthlyCreditsUsd: u20?.monthlyCredits ?? 300, dualPools: max20Dual,
-  modelAllowances: max20Allow, rollingWindows: rollingFromCaps(u20?.fiveHourCap ?? 90, u20?.weeklyCap ?? 180, u20?.monthlyCredits ?? 300),
-  freeModels: maxFree, models: maxModels,
-  notes: 'Partitioned dual pool: $300 standard + $200 premium.',
-});
+tiers.push(
+  {
+    name: 'Max 10×', monthlyPrice: u10?.monthlyPrice ?? 100, poolArchitecture: 'partitioned-dual-pool',
+    monthlyCreditsUsd: u10?.monthlyCredits ?? 150, dualPools: max10Dual,
+    modelAllowances: max10Allow, rollingWindows: rollingFromCaps(u10?.fiveHourCap ?? 45, u10?.weeklyCap ?? 90, u10?.monthlyCredits ?? 150),
+    freeModels: maxFree, models: maxModels,
+    notes: 'Partitioned dual pool: $150 standard + $100 premium (Claude Opus/Fable class). Monthly credits headline is standard pool.',
+  },
+  {
+    name: 'Max 20×', monthlyPrice: u20?.monthlyPrice ?? 200, poolArchitecture: 'partitioned-dual-pool',
+    monthlyCreditsUsd: u20?.monthlyCredits ?? 300, dualPools: max20Dual,
+    modelAllowances: max20Allow, rollingWindows: rollingFromCaps(u20?.fiveHourCap ?? 90, u20?.weeklyCap ?? 180, u20?.monthlyCredits ?? 300),
+    freeModels: maxFree, models: maxModels,
+    notes: 'Partitioned dual pool: $300 standard + $200 premium.',
+  },
+);
 
 const teamPro = usageByPlan.get('team pro');
 if (teamPro) {

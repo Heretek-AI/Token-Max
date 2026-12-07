@@ -1,30 +1,30 @@
 export const USER_AGENT = 'Token-Max-Pipeline/2.0 (+https://github.com/Heretek-AI/Token-Max)';
 
-export async function fetchText(url: string, opts: { timeoutMs?: number; retries?: number } = {}): Promise<string> {
-  const timeoutMs = opts.timeoutMs ?? 15000;
-  const retries = opts.retries ?? 2;
-  let lastErr: unknown;
-  for (let attempt = 0; attempt <= retries; attempt++) {
-    try {
-      const res = await fetch(url, {
-        headers: { 'User-Agent': USER_AGENT },
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-      if (res.status === 429 || res.status >= 500) {
-        if (attempt < retries) {
-          await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
-          continue;
-        }
-      }
-      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-      return await res.text();
-    } catch (e) {
-      lastErr = e;
-      if (attempt >= retries) break;
-      await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+function sleep(ms: number): Promise<void> {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+async function fetchTextAttempt(url: string, timeoutMs: number, retries: number, attempt: number): Promise<string> {
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': USER_AGENT },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if ((res.status === 429 || res.status >= 500) && attempt < retries) {
+      await sleep(500 * 2 ** attempt);
+      return fetchTextAttempt(url, timeoutMs, retries, attempt + 1);
     }
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + url);
+    return await res.text();
+  } catch (e) {
+    if (attempt >= retries) throw e instanceof Error ? e : new Error(String(e));
+    await sleep(500 * 2 ** attempt);
+    return fetchTextAttempt(url, timeoutMs, retries, attempt + 1);
   }
-  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
+}
+
+export async function fetchText(url: string, opts: { timeoutMs?: number; retries?: number } = {}): Promise<string> {
+  return fetchTextAttempt(url, opts.timeoutMs ?? 15000, opts.retries ?? 2, 0);
 }
 
 export async function fetchJson<T = unknown>(url: string, opts: { timeoutMs?: number; retries?: number } = {}): Promise<T> {

@@ -5,7 +5,7 @@ import { buildThrottleProfiles, simulateThrottle } from '../../lib/throttle-v2.j
 import { FLAGSHIP_MODELS } from '../../lib/rankings.js';
 import { slugifyModelV2, lookupAllowance } from '../../lib/optimizer-v2.js';
 
-export function BurstSimulatorV2({ catalog }: { catalog: CatalogV2 }) {
+export function BurstSimulatorV2({ catalog }: Readonly<{ catalog: CatalogV2 }>) {
   const profiles = useMemo(() => buildThrottleProfiles(catalog.providers).filter((p) => p.monthlyUsd != null || p.fiveHourFraction != null || p.poolArchitecture === 'wholesale-membership'), [catalog]);
   const [idx, setIdx] = useState(0);
   const [model, setModel] = useState<string>('DeepSeek V4.1 Flash');
@@ -37,12 +37,12 @@ export function BurstSimulatorV2({ catalog }: { catalog: CatalogV2 }) {
       <h2 className="text-xl font-bold">Limits &amp; Burst — 7-day rolling simulator</h2>
       <p className="tm-muted mt-1 text-sm">5-hour and weekly rolling windows pace included credits only; PAYG/MOAT overflow is never blocked and does not consume the monthly pool. Sprint hours concentrate work into daily bursts (modelled as sustained rate × concurrency).</p>
       <div className="mt-3 flex flex-wrap items-end gap-4 text-sm">
-        <label>Plan
+        <label><span>Plan</span>{' '}
           <select className="tm-pill ml-2" value={idx} onChange={(e) => setIdx(Number(e.target.value))} aria-label="Plan">
             {profiles.map((p, i) => <option key={`${p.providerId}:${p.tierName}`} value={i}>{p.providerName} · {p.tierName}</option>)}
           </select>
         </label>
-        <label>Model
+        <label><span>Model</span>{' '}
           <select className="tm-pill ml-2" value={model} onChange={(e) => setModel(e.target.value)} aria-label="Model">
             {FLAGSHIP_MODELS.map((m) => <option key={m} value={m}>{m}</option>)}
           </select>

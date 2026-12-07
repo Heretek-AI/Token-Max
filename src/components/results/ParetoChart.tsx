@@ -3,7 +3,7 @@ import { ResponsiveContainer, ScatterChart, Scatter, XAxis, YAxis, Tooltip, Cart
 import type { TierModelRow } from '../../lib/rankings.js';
 import { computeParetoFrontier } from '../../lib/optimizer-v2.js';
 
-export function ParetoChart({ rows }: { rows: TierModelRow[] }) {
+export function ParetoChart({ rows }: Readonly<{ rows: TierModelRow[] }>) {
   const [yKey, setYKey] = useState<'monthlyTokensM' | 'codingIndex'>('monthlyTokensM');
   const { points, frontier } = useMemo(() => {
     const pts = rows.filter((r) => r.effectiveRate != null && r.effectiveRate > 0 && r[yKey] != null)

@@ -301,8 +301,8 @@ html {
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: var(--color-surface);
-  color: var(--color-text);
+  background-color: var(--tm-paper, var(--color-surface));
+  color: var(--tm-ink, var(--color-text));
 }
 
 ::selection {
@@ -352,7 +352,6 @@ h1, h2, h3 {
   --tm-card: #17181d;
   --tm-best: #1d2b1f;
 }
-body { background-color: var(--tm-paper); color: var(--tm-ink); }
 .tnum, table, .tabular { font-variant-numeric: tabular-nums; }
 .tm-card { background: var(--tm-card); border: 1px solid var(--tm-line); border-radius: 10px; }
 .tm-best { background: var(--tm-best); font-weight: 600; }

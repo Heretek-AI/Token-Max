@@ -2,7 +2,7 @@ import type { CatalogV2 } from '../../lib/schemas.js';
 import { HybridStacker } from './HybridStacker.js';
 import { MoatCalculator } from './MoatCalculator.js';
 
-export function OptimizerTab({ catalog }: { catalog: CatalogV2 }) {
+export function OptimizerTab({ catalog }: Readonly<{ catalog: CatalogV2 }>) {
   return (
     <div className="px-4 py-4">
       <h2 className="text-xl font-bold">Hybrid Stacker</h2>

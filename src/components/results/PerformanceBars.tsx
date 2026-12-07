@@ -1,6 +1,6 @@
 import type { TierModelRow } from '../../lib/rankings.js';
 
-export function PerformanceBars({ rows }: { rows: TierModelRow[] }) {
+export function PerformanceBars({ rows }: Readonly<{ rows: TierModelRow[] }>) {
   const sorted = [...rows].filter((r) => r.monthlyTokensM != null).sort((a, b) => (b.monthlyTokensM ?? 0) - (a.monthlyTokensM ?? 0)).slice(0, 25);
   const max = sorted[0]?.monthlyTokensM ?? 1;
   return (

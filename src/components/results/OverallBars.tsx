@@ -3,7 +3,7 @@ import type { TierModelRow } from '../../lib/rankings.js';
 import { computeCompositeScore } from '../../lib/optimizer-v2.js';
 
 /** Quality vs Value slider: default 70% Value / 30% Coding Score. Ties within 2% are bracketed. */
-export function OverallBars({ rows }: { rows: TierModelRow[] }) {
+export function OverallBars({ rows }: Readonly<{ rows: TierModelRow[] }>) {
   const [valueWeight, setValueWeight] = useState(70); // % value
   const scored = useMemo(() => {
     const withCoding = rows.filter((r) => r.codingIndex != null && r.effectiveRate != null && r.effectiveRate > 0);

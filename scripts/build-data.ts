@@ -5,8 +5,14 @@ import { normalizeOpenRouter } from './lib/parsers.js';
 
 function readJson(p: string): any { return JSON.parse(readFileSync(p, 'utf8')); }
 
+function stripEffortSuffix(s: string): string {
+  const open = s.lastIndexOf(' (');
+  if (open > 0 && s.endsWith(')')) return s.slice(0, open);
+  return s;
+}
+
 function normalizeStr(s: string): string {
-  return s.toLowerCase().replace(/\s*\((?:low|medium|high|max|xhigh|max effort|reasoning.*|non-reasoning|adaptive reasoning.*)\)\s*$/i, '').replace(/[^a-z0-9]/g, '');
+  return stripEffortSuffix(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
 function legacyModelsToV2(raw: any[]): NormalizedModelV2[] {
@@ -107,8 +113,8 @@ for (const m of models) {
   }
   if (hit) {
     matched++;
-    if (m.codingIndex == null) m.codingIndex = hit.codingIndex;
-    if (m.intelligenceIndex == null) m.intelligenceIndex = hit.intelligenceIndex;
+    m.codingIndex ??= hit.codingIndex;
+    m.intelligenceIndex ??= hit.intelligenceIndex;
   } else if (m.codingIndex == null) {
     unmatched.push(m.id);
   }
@@ -117,7 +123,8 @@ console.log(`benchmark matched: ${matched}/${models.length}; unmatched(no benchm
 if (unmatched.length) console.log(`unmatched frontier sample: ${unmatched.slice(0, 10).join(', ')}`);
 
 const now = new Date().toISOString();
-const benchStatus = benchSource === 'aa-live' ? 'ok' : process.env.AA_API_KEY ? 'ok' : 'skipped';
+let benchStatus: 'ok' | 'stale' | 'skipped' = 'skipped';
+if (benchSource === 'aa-live' || process.env.AA_API_KEY) benchStatus = 'ok';
 const catalog: CatalogV2 = CatalogV2Schema.parse({
   schemaVersion: 2,
   generatedAt: now,

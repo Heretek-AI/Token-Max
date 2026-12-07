@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { CatalogV2 } from '../../lib/schemas.js';
 
-export function TopBar({ catalog }: { catalog: CatalogV2 | null }) {
+export function TopBar({ catalog }: Readonly<{ catalog: CatalogV2 | null }>) {
   const [showChanges, setShowChanges] = useState(false);
   const [dark, setDark] = useState(false);
   const generated = catalog?.generatedAt ? new Date(catalog.generatedAt) : null;

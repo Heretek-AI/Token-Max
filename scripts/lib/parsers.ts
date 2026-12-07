@@ -2,15 +2,16 @@ import * as cheerio from 'cheerio/slim';
 import type { WholesaleDiscount, FreeModelRule, PeakSchedule, NormalizedModelV2, RollingWindow } from '../../src/lib/schemas.js';
 
 export function slugifyModel(name: string): string {
-  return name.toLowerCase().replace(/\(latest\)/g, '').trim().replace(/\s+/g, '-').replace(/[^a-z0-9.-]/g, '');
+  return name.toLowerCase().replaceAll('(latest)', '').trim().replace(/\s+/g, '-').replace(/[^a-z0-9.-]/g, '');
 }
 
 export function parseMoney(s: string): number | null {
-  const t = s.replace(/,/g, '').trim();
+  const t = s.replaceAll(',', '').trim();
   if (/^free$/i.test(t) || t === '—' || t === '-' || t === '') return null;
-  const m = t.match(/\$?\s*([\d]+(?:\.\d+)?)/);
+  const numRe = /\d+(?:\.\d+)?/;
+  const m = numRe.exec(t);
   if (!m) return null;
-  const v = Number(m[1]);
+  const v = Number(m[0]);
   return Number.isFinite(v) ? v : null;
 }
 
@@ -94,7 +95,7 @@ export function parseFreeCatalogModels(html: string): FreeModelRule[] {
   const $ = cheerio.load(html);
   const out: FreeModelRule[] = [];
   const table = $('table').first();
-  const headers = table.find('tr').first().find('th, td').map((_, c) => $(c).text().trim().replace(/↕/g, '')).get();
+  const headers = table.find('tr').first().find('th, td').map((_, c) => $(c).text().trim().replaceAll('↕', '')).get();
   const inputIdx = headers.findIndex((h) => /input/i.test(h));
   if (inputIdx < 0) return out;
   table.find('tr').slice(1).each((_i, tr) => {
@@ -107,6 +108,26 @@ export function parseFreeCatalogModels(html: string): FreeModelRule[] {
     out.push({ modelId: slugifyModel(name), modelName: name, dailyRequestCap: null, training: true, zdr: false, temporary: true });
   });
   return out;
+}
+
+export function isBadgeText(t: string): boolean {
+  if (/^[A-Z][a-z]$/.test(t)) return true;
+  return isContextSize(t);
+}
+
+export function isContextSize(t: string): boolean {
+  if (!/[KM]$/.test(t)) return false;
+  const prefix = t.slice(0, -1);
+  return prefix.length > 0 && prefix.split('').every((c) => (c >= '0' && c <= '9') || c === '.');
+}
+
+export function stripTrailingContext(s: string): string {
+  // Strip a trailing context size glued to the name (e.g. "GLM-5.3 Flash1.05M" -> "GLM-5.3 Flash").
+  for (let i = s.length - 1; i > 0; i--) {
+    if (isContextSize(s.slice(i))) return s.slice(0, i).trim();
+    if (!/[0-9.]/.test(s[i])) break;
+  }
+  return s;
 }
 
 export function parseMoat(html: string): { discounts: WholesaleDiscount[]; allModels: string[] } {
@@ -125,18 +146,18 @@ export function parseMoat(html: string): { discounts: WholesaleDiscount[]; allMo
       const c = modelCell.clone();
       c.find('span').each((_j, s) => {
         const t = $(s).text().trim();
-        if (/^(?:\d+(?:\.\d+)?[KM]|[A-Z][a-z])$/.test(t)) $(s).remove();
+        if (isBadgeText(t)) $(s).remove();
       });
       model = c.text().trim();
     }
-    model = model.replace(/\s+/g, ' ').replace(/\d+(?:\.\d+)?[KM]$/, '').trim();
+    model = stripTrailingContext(model.replace(/\s+/g, ' ')).trim();
     if (!model) return;
     allModels.push(model);
-    const discMatch = discText.match(/(\d+(?:\.\d+)?)%/);
+    const discMatch = /(\d+(?:\.\d+)?)%/.exec(discText);
     if (!discMatch) return;
     const discountPct = Number(discMatch[1]);
     const parsePair = (txt: string): [number, number] => {
-      const nums = txt.match(/\$?([\d]+(?:\.\d+)?)/g)?.map((x) => Number(x.replace('$', ''))) ?? [];
+      const nums = [...txt.matchAll(/\d+(?:\.\d+)?/g)].map((x) => Number(x[0]));
       return [nums[0] ?? 0, nums[1] ?? 0];
     };
     const [memberInput, memberOutput] = parsePair(cells.eq(2).text());
@@ -171,28 +192,39 @@ export function rollingFromCaps(fiveHourUsd: number | null, weeklyUsd: number | 
 
 // ---------- OpenCode Go ----------
 
+function windowFromConditions(all: any[]): { start: string; end: string } | null {
+  let start: string | null = null;
+  let end: string | null = null;
+  for (const cond of all) {
+    const h = cond?.utc_hours;
+    if (!h) continue;
+    if (h.gte) start = h.gte;
+    if (h.lt) end = h.lt;
+    if (h.gt && !start) start = h.gt;
+    if (h.lte && !end) end = h.lte;
+  }
+  return start && end ? { start, end } : null;
+}
+
+function scheduleFromMultiplier(m: any): PeakSchedule | null {
+  const days: string[] = Array.isArray(m?.when?.utc_days?.in) ? m.when.utc_days.in : [];
+  const factor = typeof m?.factor === 'number' ? m.factor : 1;
+  const windows: Array<{ start: string; end: string }> = [];
+  const anyArr: any[] = Array.isArray(m?.when?.any) ? m.when.any : [];
+  for (const a of anyArr) {
+    const all: any[] = Array.isArray(a?.all) ? a.all : [];
+    const w = windowFromConditions(all);
+    if (w) windows.push(w);
+  }
+  return windows.length ? { days, utcWindows: windows, multiplier: factor } : null;
+}
+
 export function extractPeakSchedules(model: any): PeakSchedule[] {
   const out: PeakSchedule[] = [];
   const mults: any[] = Array.isArray(model?.cost?.multipliers) ? model.cost.multipliers : [];
   for (const m of mults) {
-    const days: string[] = Array.isArray(m?.when?.utc_days?.in) ? m.when.utc_days.in : [];
-    const factor = typeof m?.factor === 'number' ? m.factor : 1;
-    const windows: Array<{ start: string; end: string }> = [];
-    const anyArr: any[] = Array.isArray(m?.when?.any) ? m.when.any : [];
-    for (const a of anyArr) {
-      const all: any[] = Array.isArray(a?.all) ? a.all : [];
-      let start: string | null = null;
-      let end: string | null = null;
-      for (const cond of all) {
-        const h = cond?.utc_hours;
-        if (h?.gte) start = h.gte;
-        if (h?.lt) end = h.lt;
-        if (h?.gt && !start) start = h.gt;
-        if (h?.lte && !end) end = h.lte;
-      }
-      if (start && end) windows.push({ start, end });
-    }
-    if (windows.length) out.push({ days, utcWindows: windows, multiplier: factor });
+    const s = scheduleFromMultiplier(m);
+    if (s) out.push(s);
   }
   return out;
 }
@@ -218,7 +250,7 @@ export function goTextPricing(model: any): { input: number; output: number; cach
 export function isFreeGoModel(model: any): boolean {
   if (model?.go?.monthly_usage == null) return true;
   const p = goTextPricing(model);
-  return p != null && p.input === 0 && p.output === 0;
+  return p?.input === 0 && p?.output === 0;
 }
 
 // ---------- OpenRouter ----------

@@ -4,44 +4,99 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { ProviderV2Schema, CatalogV2Schema, type ProviderV2, type CatalogV2 } from '../src/lib/schemas.js';
 
+function collectNonFinite(value: unknown, path: string, errors: string[]): void {
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value)) errors.push(path + ': non-finite number');
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((x, i) => collectNonFinite(x, path + '[' + i + ']', errors));
+    return;
+  }
+  if (value && typeof value === 'object') {
+    for (const [k, x] of Object.entries(value as Record<string, unknown>)) collectNonFinite(x, path + '.' + k, errors);
+  }
+}
+
+function validateWholesale(base: string, discounts: Array<{ discountPct: number; memberInput: number; memberOutput: number; modelId: string }>, errors: string[]): void {
+  for (const d of discounts) {
+    if (!(d.discountPct > 0 && d.discountPct <= 95)) errors.push(base + ': discountPct out of (0,95] for ' + d.modelId + ': ' + d.discountPct);
+    if (d.memberInput < 0 || d.memberOutput < 0) errors.push(base + ': negative MOAT price ' + d.modelId);
+  }
+}
+
+function validateTier(providerId: string, t: ProviderV2['tiers'][number], errors: string[]): void {
+  const base = providerId + '/' + t.name;
+  if (t.monthlyPrice != null && t.monthlyPrice < 0) errors.push(base + ': negative monthlyPrice ' + t.monthlyPrice);
+  if (t.monthlyCreditsUsd != null && t.monthlyCreditsUsd < 0) errors.push(base + ': negative monthlyCreditsUsd');
+  for (const [k, v] of Object.entries(t.modelAllowances)) {
+    if (v < 0) errors.push(base + ': negative allowance ' + k + '=' + v);
+  }
+  const rw = t.rollingWindows;
+  if (rw.fiveHourUsd != null && rw.weeklyUsd != null && rw.fiveHourUsd > rw.weeklyUsd) errors.push(base + ': fiveHourUsd > weeklyUsd');
+  if (rw.weeklyUsd != null && t.monthlyCreditsUsd != null && rw.weeklyUsd > t.monthlyCreditsUsd) errors.push(base + ': weeklyUsd > monthlyCreditsUsd');
+  if (t.wholesaleOverlay) validateWholesale(base, t.wholesaleOverlay.discounts, errors);
+}
+
 export function collectValidationErrors(providers: ProviderV2[], catalog?: CatalogV2 | null): string[] {
   const errors: string[] = [];
-  const checkNum = (v: unknown, path: string) => {
-    if (typeof v === 'number' && !Number.isFinite(v)) errors.push(`${path}: non-finite number`);
-  };
-  const walk = (v: unknown, path: string) => {
-    if (typeof v === 'number') checkNum(v, path);
-    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`));
-    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v as Record<string, unknown>)) walk(x, `${path}.${k}`);
-  };
-  walk(providers, 'providers');
-  if (catalog) walk(catalog, 'catalog');
-
-  for (const p of providers) {
-    for (const t of p.tiers) {
-      const base = `${p.id}/${t.name}`;
-      if (t.monthlyPrice != null && t.monthlyPrice < 0) errors.push(`${base}: negative monthlyPrice ${t.monthlyPrice}`);
-      if (t.monthlyCreditsUsd != null && t.monthlyCreditsUsd < 0) errors.push(`${base}: negative monthlyCreditsUsd`);
-      for (const [k, v] of Object.entries(t.modelAllowances)) {
-        if (v < 0) errors.push(`${base}: negative allowance ${k}=${v}`);
-      }
-      const rw = t.rollingWindows;
-      if (rw.fiveHourUsd != null && rw.weeklyUsd != null && rw.fiveHourUsd > rw.weeklyUsd) errors.push(`${base}: fiveHourUsd > weeklyUsd`);
-      if (rw.weeklyUsd != null && t.monthlyCreditsUsd != null && rw.weeklyUsd > t.monthlyCreditsUsd) errors.push(`${base}: weeklyUsd > monthlyCreditsUsd`);
-      if (t.wholesaleOverlay) {
-        for (const d of t.wholesaleOverlay.discounts) {
-          if (!(d.discountPct > 0 && d.discountPct <= 95)) errors.push(`${base}: discountPct out of (0,95] for ${d.modelId}: ${d.discountPct}`);
-          if (d.memberInput < 0 || d.memberOutput < 0) errors.push(`${base}: negative MOAT price ${d.modelId}`);
-        }
-      }
-    }
-  }
+  collectNonFinite(providers, 'providers', errors);
+  if (catalog) collectNonFinite(catalog, 'catalog', errors);
+  for (const p of providers) for (const t of p.tiers) validateTier(p.id, t, errors);
   if (catalog) {
     for (const m of catalog.models) {
-      if (m.pricing.input < 0 || m.pricing.output < 0) errors.push(`model ${m.id}: negative pricing`);
+      if (m.pricing.input < 0 || m.pricing.output < 0) errors.push('model ' + m.id + ': negative pricing');
     }
   }
   return errors;
+}
+
+function priceSwing(prev: number, cur: number): number {
+  if (prev !== 0) return Math.abs(cur - prev) / prev;
+  return cur === 0 ? 0 : Infinity;
+}
+
+function modelCount(p: ProviderV2): number {
+  return p.tiers.reduce((a, t) => a + (t.models?.length ?? 0), 0);
+}
+
+function diffProvider(p: ProviderV2, prev: ProviderV2, errors: string[], rows: string[]): number {
+  let changed = 0;
+  const prevCount = modelCount(prev);
+  const curCount = modelCount(p);
+  if (prevCount > 0 && curCount > 0 && curCount < prevCount * 0.6) {
+    errors.push(p.id + ': model count drop >40% (' + prevCount + ' -> ' + curCount + ')');
+  }
+  const prevTier = new Map(prev.tiers.map((t) => [t.name, t]));
+  for (const t of p.tiers) {
+    const pt = prevTier.get(t.name);
+    if (!pt) continue;
+    changed += diffTierPrices(p.id, pt, t, errors, rows);
+  }
+  return changed;
+}
+
+function diffTierPrices(providerId: string, pt: ProviderV2['tiers'][number], t: ProviderV2['tiers'][number], errors: string[], rows: string[]): number {
+  let changed = 0;
+  if (pt.monthlyPrice != null && t.monthlyPrice != null && pt.monthlyPrice >= 0) {
+    if (priceSwing(pt.monthlyPrice, t.monthlyPrice) > 0.3) {
+      errors.push(providerId + '/' + t.name + ': price swing >30% (' + pt.monthlyPrice + ' -> ' + t.monthlyPrice + ')');
+      rows.push('| ' + providerId + ' | ' + t.name + ' | monthlyPrice | ' + pt.monthlyPrice + ' | ' + t.monthlyPrice + ' |');
+      changed++;
+    } else if (pt.monthlyPrice !== t.monthlyPrice) {
+      rows.push('| ' + providerId + ' | ' + t.name + ' | monthlyPrice | ' + pt.monthlyPrice + ' | ' + t.monthlyPrice + ' |');
+      changed++;
+    }
+  }
+  if (pt.monthlyCreditsUsd != null && t.monthlyCreditsUsd != null && pt.monthlyCreditsUsd > 0) {
+    const swing = Math.abs(t.monthlyCreditsUsd - pt.monthlyCreditsUsd) / pt.monthlyCreditsUsd;
+    if (swing > 0.3) {
+      errors.push(providerId + '/' + t.name + ': credits swing >30% (' + pt.monthlyCreditsUsd + ' -> ' + t.monthlyCreditsUsd + ')');
+      rows.push('| ' + providerId + ' | ' + t.name + ' | monthlyCreditsUsd | ' + pt.monthlyCreditsUsd + ' | ' + t.monthlyCreditsUsd + ' |');
+      changed++;
+    }
+  }
+  return changed;
 }
 
 export function diffAgainstPrevious(current: ProviderV2[], previous: ProviderV2[]): { errors: string[]; rows: string[] } {
@@ -51,43 +106,22 @@ export function diffAgainstPrevious(current: ProviderV2[], previous: ProviderV2[
   let changed = 0;
   for (const p of current) {
     const prev = prevById.get(p.id);
-    if (!prev) { rows.push(`| ${p.id} | (new provider) | - | - | present |`); continue; }
-    const prevModelCount = prev.tiers.reduce((a, t) => a + (t.models?.length ?? 0), 0);
-    const curModelCount = p.tiers.reduce((a, t) => a + (t.models?.length ?? 0), 0);
-    if (prevModelCount > 0 && curModelCount > 0 && curModelCount < prevModelCount * 0.6) {
-      errors.push(`${p.id}: model count drop >40% (${prevModelCount} -> ${curModelCount})`);
-    }
-    const prevTier = new Map(prev.tiers.map((t) => [t.name, t]));
-    for (const t of p.tiers) {
-      const pt = prevTier.get(t.name);
-      if (!pt) continue;
-      if (pt.monthlyPrice != null && t.monthlyPrice != null && pt.monthlyPrice >= 0) {
-        const swing = pt.monthlyPrice === 0 ? (t.monthlyPrice === 0 ? 0 : Infinity) : Math.abs(t.monthlyPrice - pt.monthlyPrice) / pt.monthlyPrice;
-        if (swing > 0.3) {
-          errors.push(`${p.id}/${t.name}: price swing >30% (${pt.monthlyPrice} -> ${t.monthlyPrice})`);
-          rows.push(`| ${p.id} | ${t.name} | monthlyPrice | ${pt.monthlyPrice} | ${t.monthlyPrice} |`); changed++;
-        } else if (pt.monthlyPrice !== t.monthlyPrice) {
-          rows.push(`| ${p.id} | ${t.name} | monthlyPrice | ${pt.monthlyPrice} | ${t.monthlyPrice} |`); changed++;
-        }
-      }
-      if (pt.monthlyCreditsUsd != null && t.monthlyCreditsUsd != null && pt.monthlyCreditsUsd > 0) {
-        const swing = Math.abs(t.monthlyCreditsUsd - pt.monthlyCreditsUsd) / pt.monthlyCreditsUsd;
-        if (swing > 0.3) {
-          errors.push(`${p.id}/${t.name}: credits swing >30% (${pt.monthlyCreditsUsd} -> ${t.monthlyCreditsUsd})`);
-          rows.push(`| ${p.id} | ${t.name} | monthlyCreditsUsd | ${pt.monthlyCreditsUsd} | ${t.monthlyCreditsUsd} |`); changed++;
-        }
-      }
-    }
+    if (!prev) { rows.push('| ' + p.id + ' | (new provider) | - | - | present |'); continue; }
+    changed += diffProvider(p, prev, errors, rows);
   }
   if (!changed && !errors.length) rows.push('| - | (no changes vs HEAD) | - | - | - |');
   return { errors, rows };
+}
+
+function formatIssues(issues: Array<{ path: Array<string | number>; message: string }>): string {
+  return issues.map((x) => x.path.join('.') + ': ' + x.message).join('; ');
 }
 
 export function validateProviderList(rawList: unknown[]): string[] {
   const errors: string[] = [];
   rawList.forEach((raw, i) => {
     const r = ProviderV2Schema.safeParse(raw);
-    if (!r.success) errors.push(`provider[${i}]: ${r.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ')}`);
+    if (!r.success) errors.push('provider[' + i + ']: ' + formatIssues(r.error.issues));
   });
   return errors;
 }
@@ -103,7 +137,7 @@ function main() {
   if (existsSync('public/data/catalog.json')) {
     const rawCat = JSON.parse(readFileSync('public/data/catalog.json', 'utf8'));
     const parsed = CatalogV2Schema.safeParse(rawCat);
-    if (!parsed.success) errors.push(`catalog: ${parsed.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ')}`);
+    if (!parsed.success) errors.push('catalog: ' + formatIssues(parsed.error.issues));
     else catalog = parsed.data;
   } else {
     errors.push('catalog: public/data/catalog.json missing (run build-data)');
@@ -115,7 +149,8 @@ function main() {
   let prevProviders: ProviderV2[] = [];
   let diffRows: string[] = ['| Provider | Tier | Field | Previous | Current |', '| --- | --- | --- | --- | --- |', '| - | (no previous catalog in git) | - | - | - |'];
   try {
-    const prevCatText = execFileSync('git', ['show', 'HEAD:public/data/catalog.json'], { encoding: 'utf8', stdio: ['ignore','pipe','pipe'] });
+    const gitBin = existsSync('/usr/bin/git') ? '/usr/bin/git' : 'git';
+    const prevCatText = execFileSync(gitBin, ['show', 'HEAD:public/data/catalog.json'], { encoding: 'utf8', stdio: ['ignore','pipe','pipe'] });
     const prevCat = JSON.parse(prevCatText);
     const parsedPrev = CatalogV2Schema.safeParse(prevCat);
     if (parsedPrev.success) {

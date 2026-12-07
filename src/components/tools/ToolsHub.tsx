@@ -25,7 +25,7 @@ export function ToolsHub() {
       <h2 className="text-xl font-bold">Tools</h2>
       <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Tools">
         {TOOLS.map((t) => (
-          <button key={t.id} type="button" role="tab" aria-selected={active === t.id} aria-pressed={active === t.id} className="tm-pill" onClick={() => setActive(t.id)}>{t.label}</button>
+          <button key={t.id} type="button" role="tab" aria-selected={active === t.id} className="tm-pill" onClick={() => setActive(t.id)}>{t.label}</button>
         ))}
       </div>
       <div className="mt-4">

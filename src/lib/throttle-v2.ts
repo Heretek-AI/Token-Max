@@ -88,85 +88,109 @@ function resolveCaps(profile: ThrottleProfileV2, modelAllowanceUsd?: number): { 
  * Overflow (when exempt + enabled): excess spend routes to PAYG, never blocked,
  * and does NOT consume monthly pool or window budget (preserved for reset).
  */
+interface SimState {
+  monthlyRemaining: number | null;
+  fiveSpend: number;
+  fiveStart: number | null;
+  weeklySpend: number;
+  weeklyStart: number | null;
+  throttledHours: number;
+  overflowHours: number;
+  coveredHours: number;
+  coveredUsd: number;
+  overflowUsd: number;
+  uninterrupted: number;
+  firstThrottleSeen: boolean;
+  timeline: ThrottleHour[];
+}
+
+interface Caps {
+  monthly: number | null;
+  five: number | null;
+  weekly: number | null;
+}
+
+function resetWindows(s: SimState, h: number): void {
+  if (s.fiveStart != null && h - s.fiveStart >= 5) { s.fiveStart = null; s.fiveSpend = 0; }
+  if (s.weeklyStart != null && h - s.weeklyStart >= 168) { s.weeklyStart = null; s.weeklySpend = 0; }
+}
+
+function isBlocked(s: SimState, caps: Caps, spend: number): boolean {
+  const hasWindows = caps.five != null || caps.weekly != null;
+  if (!hasWindows) return false;
+  if (caps.five != null && s.fiveSpend + spend > caps.five + 1e-9) return true;
+  if (caps.weekly != null && s.weeklySpend + spend > caps.weekly + 1e-9) return true;
+  return caps.monthly != null && s.monthlyRemaining != null && spend > s.monthlyRemaining + 1e-9;
+}
+
+function applyCovered(s: SimState, h: number, spend: number): void {
+  s.coveredHours++;
+  s.coveredUsd += spend;
+  if (s.monthlyRemaining != null) s.monthlyRemaining = Math.max(0, s.monthlyRemaining - spend);
+  s.fiveStart ??= h;
+  s.fiveSpend += spend;
+  s.weeklyStart ??= h;
+  s.weeklySpend += spend;
+}
+
+function stepHour(s: SimState, profile: ThrottleProfileV2, caps: Caps, h: number, spend: number, overflowEnabled: boolean): ThrottleHour['status'] {
+  const hasWindows = caps.five != null || caps.weekly != null;
+  let status: ThrottleHour['status'];
+  if (!hasWindows && caps.monthly == null) {
+    status = 'overflow';
+    s.overflowHours++;
+    s.overflowUsd += spend;
+  } else if (isBlocked(s, caps, spend)) {
+    if (overflowEnabled && profile.paygOverflowExempt) {
+      status = 'overflow';
+      s.overflowHours++;
+      s.overflowUsd += spend;
+    } else {
+      status = 'throttled';
+      s.throttledHours++;
+    }
+  } else {
+    status = 'covered';
+    applyCovered(s, h, spend);
+  }
+  if (!s.firstThrottleSeen) {
+    if (status === 'covered') s.uninterrupted++;
+    else s.firstThrottleSeen = true;
+  }
+  s.timeline.push({ hour: h, status, spendUsd: spend, monthlyRemainingUsd: s.monthlyRemaining, fiveHourSpendUsd: s.fiveSpend, weeklySpendUsd: s.weeklySpend });
+  return status;
+}
+
+/**
+ * 7-day (168h default) hourly simulation.
+ * 5h window: opens on first covered spend, resets 5h later.
+ * Weekly window: opens on first covered spend, resets 168h later.
+ * Overflow (when exempt + enabled): excess spend routes to PAYG, never blocked,
+ * and does NOT consume monthly pool or window budget (preserved for reset).
+ */
 export function simulateThrottle(profile: ThrottleProfileV2, opts: ThrottleSimOptions): ThrottleSimResult {
   const duration = opts.durationHours ?? 168;
   const spend = opts.hourlySpendUsd;
   const overflowEnabled = opts.paygOverflowEnabled ?? false;
   const caps = resolveCaps(profile, opts.modelAllowanceUsd);
-  const hasWindows = caps.five != null || caps.weekly != null;
-
-  let monthlyRemaining: number | null = caps.monthly;
-  let fiveSpend = 0;
-  let fiveStart: number | null = null;
-  let weeklySpend = 0;
-  let weeklyStart: number | null = null;
-
-  let throttledHours = 0;
-  let overflowHours = 0;
-  let coveredHours = 0;
-  let coveredUsd = 0;
-  let overflowUsd = 0;
-  let uninterrupted = 0;
-  let firstThrottleSeen = false;
-  const timeline: ThrottleHour[] = [];
-
+  const s: SimState = {
+    monthlyRemaining: caps.monthly,
+    fiveSpend: 0, fiveStart: null, weeklySpend: 0, weeklyStart: null,
+    throttledHours: 0, overflowHours: 0, coveredHours: 0, coveredUsd: 0, overflowUsd: 0,
+    uninterrupted: 0, firstThrottleSeen: false, timeline: [],
+  };
   for (let h = 0; h < duration; h++) {
-    if (fiveStart != null && h - fiveStart >= 5) { fiveStart = null; fiveSpend = 0; }
-    if (weeklyStart != null && h - weeklyStart >= 168) { weeklyStart = null; weeklySpend = 0; }
-
-    const exceedsFive = hasWindows && caps.five != null && fiveSpend + spend > caps.five + 1e-9;
-    const exceedsWeekly = hasWindows && caps.weekly != null && weeklySpend + spend > caps.weekly + 1e-9;
-    const exceedsMonthly = monthlyRemaining != null && spend > monthlyRemaining + 1e-9;
-    const blocked = exceedsFive || exceedsWeekly || exceedsMonthly;
-
-    let status: ThrottleHour['status'];
-    if (!hasWindows && monthlyRemaining == null) {
-      // No windows and no pool (e.g. MOAT wholesale / pure PAYG): never throttled, spend is overflow/PAYG.
-      status = 'overflow';
-      overflowHours++;
-      overflowUsd += spend;
-    } else if (blocked) {
-      if (overflowEnabled && profile.paygOverflowExempt) {
-        status = 'overflow';
-        overflowHours++;
-        overflowUsd += spend;
-      } else {
-        status = 'throttled';
-        throttledHours++;
-      }
-    } else {
-      status = 'covered';
-      coveredHours++;
-      coveredUsd += spend;
-      if (monthlyRemaining != null) monthlyRemaining = Math.max(0, monthlyRemaining - spend);
-      if (fiveStart == null) fiveStart = h;
-      fiveSpend += spend;
-      if (weeklyStart == null) weeklyStart = h;
-      weeklySpend += spend;
-    }
-
-    if (!firstThrottleSeen) {
-      if (status === 'covered') uninterrupted++;
-      else firstThrottleSeen = true;
-    }
-    timeline.push({
-      hour: h,
-      status,
-      spendUsd: spend,
-      monthlyRemainingUsd: monthlyRemaining,
-      fiveHourSpendUsd: fiveSpend,
-      weeklySpendUsd: weeklySpend,
-    });
+    resetWindows(s, h);
+    stepHour(s, profile, caps, h, spend, overflowEnabled);
   }
-
   return {
-    throttledHours,
-    overflowHours,
-    coveredHours,
-    coveredUsd: Number(coveredUsd.toFixed(2)),
-    overflowUsd: Number(overflowUsd.toFixed(2)),
-    remainingMonthlyUsd: monthlyRemaining == null ? null : Number(monthlyRemaining.toFixed(2)),
-    uninterruptedBurstHours: uninterrupted,
-    timeline,
+    throttledHours: s.throttledHours,
+    overflowHours: s.overflowHours,
+    coveredHours: s.coveredHours,
+    coveredUsd: Number(s.coveredUsd.toFixed(2)),
+    overflowUsd: Number(s.overflowUsd.toFixed(2)),
+    remainingMonthlyUsd: s.monthlyRemaining == null ? null : Number(s.monthlyRemaining.toFixed(2)),
+    uninterruptedBurstHours: s.uninterrupted,
+    timeline: s.timeline,
   };
 }

@@ -16,6 +16,7 @@ export function adaptV2Provider(p: ProviderV2): CodingPlan {
     if (t.rollingWindows.fiveHourUsd != null) limits.fiveHourCap = `$${t.rollingWindows.fiveHourUsd} (5h rolling)`;
     if (t.rollingWindows.weeklyUsd != null) limits.weeklyCap = `$${t.rollingWindows.weeklyUsd} (weekly rolling)`;
     if (t.monthlyCreditsUsd != null) limits.monthlyCredits = `$${t.monthlyCreditsUsd}/mo included`;
+    const creditPrefix = t.monthlyCreditsUsd ? '$' + t.monthlyCreditsUsd + ' ' : '';
     return {
       name: t.name,
       monthlyPrice: t.monthlyPrice,
@@ -24,7 +25,7 @@ export function adaptV2Provider(p: ProviderV2): CodingPlan {
       models: t.models,
       modelAllowances: t.modelAllowances,
       estimatedTokenBudget: tokensM > 0 ? {
-        description: `${t.monthlyCreditsUsd ? `$${t.monthlyCreditsUsd} ` : ''}included credits (v2 adapter estimate)`,
+        description: creditPrefix + 'included credits (v2 adapter estimate)',
         estimatedMillionTokens: Math.round(tokensM * 10) / 10,
         assumptions: 'Adapter-derived: monthlyCreditsUsd / blended rate of first priced model at 75% cache.',
         estimateMeta: { sourceUrl: p.sourceUrls[0] ?? p.url, sourceType: 'derived' as const, confidence: 'medium' as const, verifiedAt: p.lastVerified },

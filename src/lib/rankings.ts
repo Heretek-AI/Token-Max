@@ -46,41 +46,67 @@ function pricingFor(tier: PlanTierV2, slug: string, model: any, discount: any) {
   return null;
 }
 
+function scheduleForTier(tier: PlanTierV2, slug: string) {
+  if (!tier.peakSchedules) return null;
+  const direct = tier.peakSchedules[slug];
+  if (direct) return direct;
+  const found = Object.entries(tier.peakSchedules).find(([k]) => k.startsWith(slug) || slug.startsWith(k));
+  return found ? found[1] : null;
+}
+
+function peakShareFor(mode: PeakMode): number | undefined {
+  if (mode === 'off-peak') return 0;
+  if (mode === 'peak') return 1;
+  return undefined;
+}
+
+interface RowContext {
+  slug: string;
+  model: ReturnType<typeof findModel>;
+  cacheHitRate: number;
+  peakMode: PeakMode;
+  budget?: number | null;
+  tosSafeOnly?: boolean;
+}
+
+function buildTierRow(provider: ProviderV2, tier: PlanTierV2, ctx: RowContext): TierModelRow | null {
+  if (ctx.budget != null && tier.monthlyPrice != null && tier.monthlyPrice > ctx.budget) return null;
+  if (ctx.tosSafeOnly && provider.stackingPolicy === 'prohibited') return null;
+  const isMoat = tier.poolArchitecture === 'wholesale-membership';
+  const discount = tier.wholesaleOverlay?.discounts.find((d) => slugifyModelV2(d.modelName) === ctx.slug || d.modelId === ctx.slug || d.modelId.startsWith(ctx.slug));
+  if (isMoat && !discount) return null;
+  const pricing = pricingFor(tier, ctx.slug, ctx.model, discount) as any;
+  if (!pricing) return null;
+  const schedule = scheduleForTier(tier, ctx.slug);
+  const effectiveRate = computeTimeBlendedRate(
+    Number(pricing.input ?? 0), Number(pricing.output ?? 0),
+    pricing.cacheRead ?? null, schedule, peakShareFor(ctx.peakMode), ctx.cacheHitRate,
+  );
+  const allowanceUsd = isMoat ? null : (lookupAllowance(tier, ctx.slug) ?? tier.monthlyCreditsUsd ?? null);
+  const monthlyTokensM = allowanceUsd != null && effectiveRate > 0 ? allowanceUsd / effectiveRate : null;
+  return {
+    providerId: provider.id, providerName: provider.name, tierName: tier.name, category: provider.category,
+    syncMode: provider.syncMode, lastVerified: provider.lastVerified, stackingPolicy: provider.stackingPolicy,
+    monthlyCost: tier.monthlyPrice, poolArchitecture: tier.poolArchitecture,
+    allowanceUsd, effectiveRate, monthlyTokensM,
+    monthlyRequests: monthlyTokensM == null ? null : Math.round((monthlyTokensM * 1e6) / 21000),
+    codingIndex: ctx.model?.codingIndex ?? null,
+    isMoat, discountPct: discount?.discountPct ?? null, modelName: ctx.model?.name ?? ctx.slug,
+  };
+}
+
 export function buildTierRows(
   catalog: CatalogV2,
   modelName: string,
   opts: { cacheHitRate: number; peakMode: PeakMode; budget?: number | null; tosSafeOnly?: boolean },
 ): TierModelRow[] {
   const slug = slugifyModelV2(modelName);
-  const model = findModel(catalog, slug);
+  const ctx: RowContext = { slug, model: findModel(catalog, slug), cacheHitRate: opts.cacheHitRate, peakMode: opts.peakMode, budget: opts.budget, tosSafeOnly: opts.tosSafeOnly };
   const rows: TierModelRow[] = [];
   for (const provider of catalog.providers) {
     for (const tier of provider.tiers) {
-      if (opts.budget != null && tier.monthlyPrice != null && tier.monthlyPrice > opts.budget) continue;
-      if (opts.tosSafeOnly && provider.stackingPolicy === 'prohibited') continue;
-      const isMoat = tier.poolArchitecture === 'wholesale-membership';
-      const discount = tier.wholesaleOverlay?.discounts.find((d) => slugifyModelV2(d.modelName) === slug || d.modelId === slug || d.modelId.startsWith(slug));
-      if (isMoat && !discount) continue;
-      const pricing = pricingFor(tier, slug, model, discount) as any;
-      if (!pricing) continue;
-      const scheduleEntry = tier.peakSchedules ? (tier.peakSchedules[slug] ?? Object.entries(tier.peakSchedules).find(([k]) => k.startsWith(slug) || slug.startsWith(k))?.[1]) : undefined;
-      const schedule = scheduleEntry ?? null;
-      const customPeak = opts.peakMode === 'off-peak' ? 0 : opts.peakMode === 'peak' ? 1 : undefined;
-      const effectiveRate = computeTimeBlendedRate(
-        Number(pricing.input ?? 0), Number(pricing.output ?? 0),
-        pricing.cacheRead ?? null, schedule, customPeak, opts.cacheHitRate,
-      );
-      const allowanceUsd = isMoat ? null : (lookupAllowance(tier, slug) ?? tier.monthlyCreditsUsd ?? null);
-      const monthlyTokensM = allowanceUsd != null && effectiveRate > 0 ? allowanceUsd / effectiveRate : null;
-      rows.push({
-        providerId: provider.id, providerName: provider.name, tierName: tier.name, category: provider.category,
-        syncMode: provider.syncMode, lastVerified: provider.lastVerified, stackingPolicy: provider.stackingPolicy,
-        monthlyCost: tier.monthlyPrice, poolArchitecture: tier.poolArchitecture,
-        allowanceUsd, effectiveRate, monthlyTokensM,
-        monthlyRequests: monthlyTokensM == null ? null : Math.round((monthlyTokensM * 1e6) / 21000),
-        codingIndex: model?.codingIndex ?? null,
-        isMoat, discountPct: discount?.discountPct ?? null, modelName,
-      });
+      const row = buildTierRow(provider, tier, ctx);
+      if (row) rows.push({ ...row, modelName });
     }
   }
   return rows;
