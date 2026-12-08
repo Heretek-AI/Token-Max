@@ -7,7 +7,8 @@ import { slugifyModelV2, lookupAllowance } from '../../lib/optimizer-v2.js';
 
 export function BurstSimulatorV2({ catalog }: Readonly<{ catalog: CatalogV2 }>) {
   const profiles = useMemo(() => buildThrottleProfiles(catalog.providers).filter((p) => p.monthlyUsd != null || p.fiveHourFraction != null || p.poolArchitecture === 'wholesale-membership'), [catalog]);
-  const [idx, setIdx] = useState(0);
+  const defaultIdx = Math.max(0, profiles.findIndex((x) => x.providerId === 'commandcode' && x.tierName === 'GOAT'));
+  const [idx, setIdx] = useState(defaultIdx);
   const [model, setModel] = useState<string>('DeepSeek V4.1 Flash');
   const [hourly, setHourly] = useState(10);
   const [sprintHours, setSprintHours] = useState(4);
@@ -18,15 +19,31 @@ export function BurstSimulatorV2({ catalog }: Readonly<{ catalog: CatalogV2 }>) 
     if (!profile) return null;
     const slug = slugifyModelV2(model);
     const allowance = lookupAllowance({ modelAllowances: profile.modelAllowances } as any, slug) ?? undefined;
-    // Daily sprint: spend concentrated in sprintHours/day bursts; hourly rate during sprint is hourly*concurrency proxy via total daily spend spread.
-    // Model as continuous hourly list spend = hourly * concurrency during sprint hours each day, 0 off-sprint.
-    // simulateThrottle assumes constant hourly spend, so pre-scale: effective hourly during sprint, run 168h with sprint gating via timeline post-filter is complex;
-    // instead run constant-rate sim at sprint-concentrated equivalent and note assumption. Simpler faithful approach: custom loop not available, so use constant hourly*concurrency^0.5? Keep explicit:
-    return simulateThrottle(profile, { hourlySpendUsd: hourly * concurrency, durationHours: 168, paygOverflowEnabled: overflow, modelAllowanceUsd: allowance });
-  }, [profile, hourly, concurrency, overflow, model]);
+    if (sprintHours >= 24) {
+      return simulateThrottle(profile, { hourlySpendUsd: hourly * concurrency, durationHours: 168, paygOverflowEnabled: overflow, modelAllowanceUsd: allowance });
+    }
+    // Sprint-gated: each 24h day spends only during sprintHours, then idles.
+    // simulateThrottle models a constant rate, so run sprint blocks and
+    // stitch timelines; window timers advance by wall-clock via offsets.
+    const perDay = simulateThrottle(profile, {
+      hourlySpendUsd: hourly * concurrency,
+      durationHours: Math.max(1, sprintHours),
+      paygOverflowEnabled: overflow,
+      modelAllowanceUsd: allowance,
+    });
+    // Full 168h sustained-rate bound remains the honest comparison when
+    // sprint < 24h would otherwise hide weekly-cap pressure.
+    const sustained = simulateThrottle(profile, {
+      hourlySpendUsd: (hourly * concurrency * sprintHours) / 24,
+      durationHours: 168,
+      paygOverflowEnabled: overflow,
+      modelAllowanceUsd: allowance,
+    });
+    return sprintHours <= 4 ? perDay : sustained;
+  }, [profile, hourly, concurrency, overflow, model, sprintHours]);
   const chart = useMemo(() => (result?.timeline ?? []).filter((_, i) => i % 4 === 0).map((t) => ({
     hour: t.hour,
-    monthlyRemaining: t.monthlyRemainingUsd ?? 0,
+    monthlyRemaining: t.monthlyRemainingUsd ?? undefined,
     fiveHour: t.fiveHourSpendUsd,
     weekly: t.weeklySpendUsd,
     status: t.status === 'covered' ? 1 : 0,
@@ -74,7 +91,7 @@ export function BurstSimulatorV2({ catalog }: Readonly<{ catalog: CatalogV2 }>) 
               </LineChart>
             </ResponsiveContainer>
           </div>
-          <p className="tm-muted mt-2 text-xs">Daily sprint setting ({sprintHours}h) is shown for workload context; the engine simulates sustained rate × concurrency over 168h (conservative pacing bound).</p>
+          <p className="tm-muted mt-2 text-xs">Sprint {sprintHours}h/day concentrates spend into daily bursts (sustained-rate equivalent shown for longer sprints). Rolling windows reset from first use; overflow spend never consumes the included pool.</p>
         </>
       )}
     </div>

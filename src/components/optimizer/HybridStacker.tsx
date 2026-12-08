@@ -42,7 +42,7 @@ export function HybridStacker({ catalog }: Readonly<{ catalog: CatalogV2 }>) {
                 <li key={legKeys(r.legs)[j]} className="flex justify-between gap-2"><span>{l.providerName} · {l.tierName} <span className="tm-muted">({l.kind})</span></span><span>${l.costUsd.toFixed(2)} → ${l.listValueUsd.toFixed(2)}</span></li>
               ))}
             </ul>
-            <p className="tm-muted mt-2 text-xs">Stacking: {r.stackingPolicy} · {r.notes}</p>
+            <p className="tm-muted mt-2 text-xs">{r.stackingPolicy === 'prohibited' ? 'Duplicate accounts prohibited · this stack uses single accounts' : `Stacking: ${r.stackingPolicy}`} · {r.notes}</p>
           </article>
         ))}
         {recs.length === 0 && <p className="tm-muted text-sm">No stacks within budget for this workload.</p>}

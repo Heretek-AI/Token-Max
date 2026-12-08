@@ -51,6 +51,8 @@ export function LeaderboardTable({ catalog, rows }: Readonly<{ catalog: CatalogV
   const bestTokens = bestInColumn(rows, 'monthlyTokensM', false);
   const codingValues = new Set(rows.map((r) => r.codingIndex).filter((v) => v != null));
   const bestCoding = codingValues.size > 1 ? bestInColumn(rows, 'codingIndex', false) : new Set<string>();
+  const showCoding = rows.some((r) => r.codingIndex != null);
+  const showTokens = rows.some((r) => r.monthlyTokensM != null);
   const sorted = [...rows].sort((a, b) => {
     const av = a[sortKey]; const bv = b[sortKey];
     if (av == null && bv == null) return 0;
@@ -70,7 +72,7 @@ export function LeaderboardTable({ catalog, rows }: Readonly<{ catalog: CatalogV
         <table className="w-full text-sm tnum">
           <thead><tr className="border-b" style={{ borderColor: 'var(--tm-line)' }}>
             <th className="py-2 pr-3 text-left">Rank</th><th className="py-2 pr-3 text-left">Provider · Tier</th>
-            {th('$/1M eff.', 'effectiveRate')}{th('M tokens/mo', 'monthlyTokensM')}{th('Coding', 'codingIndex')}{th('$/mo', 'monthlyCost')}
+            {th('$/1M eff.', 'effectiveRate')}{showTokens ? th('M tokens/mo', 'monthlyTokensM') : null}{showCoding ? th('Coding', 'codingIndex') : null}{th('$/mo', 'monthlyCost')}
             <th className="py-2 pr-3 text-left">Sync</th><th className="py-2 pr-3 text-left">Freshness</th><th className="py-2 pr-3 text-left">Pareto</th>
           </tr></thead>
           <tbody>
@@ -81,8 +83,8 @@ export function LeaderboardTable({ catalog, rows }: Readonly<{ catalog: CatalogV
                   <td className="py-1.5 pr-3">{i + 1}</td>
                   <td className="py-1.5 pr-3 font-medium">{r.providerName} · {r.tierName} {r.isMoat ? <span className="tm-accent font-semibold">MOAT</span> : null}</td>
                   <td className={`py-1.5 pr-3 ${bestRate.has(key) ? 'tm-best' : ''}`}>{r.effectiveRate?.toFixed(3) ?? '—'}</td>
-                  <td className={`py-1.5 pr-3 ${bestTokens.has(key) ? 'tm-best' : ''}`}>{r.monthlyTokensM?.toFixed(1) ?? '—'}</td>
-                  <td className={`py-1.5 pr-3 ${bestCoding.has(key) ? 'tm-best' : ''}`}>{r.codingIndex ?? '—'}</td>
+                  {showTokens ? <td className={`py-1.5 pr-3 ${bestTokens.has(key) ? 'tm-best' : ''}`}>{r.monthlyTokensM?.toFixed(1) ?? '—'}</td> : null}
+                  {showCoding ? <td className={`py-1.5 pr-3 ${bestCoding.has(key) ? 'tm-best' : ''}`}>{r.codingIndex ?? '—'}</td> : null}
                   <td className="py-1.5 pr-3">{r.monthlyCost ?? '—'}</td>
                   <td className="py-1.5 pr-3">{r.syncMode}</td>
                   <td className="py-1.5 pr-3"><FreshnessBadge lastVerified={r.lastVerified} /></td>
