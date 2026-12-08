@@ -45,11 +45,17 @@ jobs:
       - name: Build site
         run: npm run build
 
+      # deploy-pages expects a tarball artifact named `github-pages` (the
+      # format upload-pages-artifact produces); upload it directly since the
+      # org allowlist blocks that composite action's nested upload-artifact.
+      - name: Package artifact tarball
+        run: tar --sort=name --owner=root:0 --group=root:0 --numeric-owner -cf /tmp/artifact.tar -C dist .
+
       - name: Upload artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: github-pages
-          path: dist
+          path: /tmp/artifact.tar
 
   deploy:
     environment:
