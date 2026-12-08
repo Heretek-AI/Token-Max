@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export const ALLOWED_PREFIXES = ['data/providers/', 'public/data/'] as const;
@@ -13,7 +14,8 @@ export function assertBotPaths(changedFiles: string[]): string[] {
 }
 
 export function listChangedFiles(baseRef: string, headSha: string): string[] {
-  const out = execFileSync('git', ['diff', '--name-only', `${baseRef}...${headSha}`], { encoding: 'utf8' });
+  const gitBin = existsSync('/usr/bin/git') ? '/usr/bin/git' : 'git';
+  const out = execFileSync(gitBin, ['diff', '--name-only', baseRef + '...' + headSha, '--'], { encoding: 'utf8' });
   return out.split('\n').map((s) => s.trim()).filter(Boolean);
 }
 
