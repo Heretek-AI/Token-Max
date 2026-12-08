@@ -11,3 +11,5 @@ export function freshnessTier(lastVerifiedIso: string, now: Date = new Date()): 
 export function isStale(lastVerifiedIso: string, now: Date = new Date()): boolean {
   return freshnessTier(lastVerifiedIso, now).tier === 'stale';
 }
+
+// synthetic negative-test touch
