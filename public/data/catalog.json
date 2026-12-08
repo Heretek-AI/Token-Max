@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T03:47:13.730Z",
+  "generatedAt": "2026-12-08T03:49:47.723Z",
   "sources": {
     "providers": {
       "status": "ok",
@@ -9,12 +9,12 @@
     },
     "openrouter": {
       "status": "ok",
-      "updatedAt": "2026-12-08T03:46:14.466Z",
+      "updatedAt": "2026-12-08T03:47:13.740Z",
       "itemCount": 469
     },
     "benchmarks": {
       "status": "skipped",
-      "updatedAt": "2026-12-08T03:46:14.467Z",
+      "updatedAt": "2026-12-08T03:47:13.740Z",
       "itemCount": 36
     }
   },
