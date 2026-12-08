@@ -48,24 +48,19 @@ import { resolve } from 'node:path';
  */
 const SCRATCH_ROOT = resolve('.scratch');
 const MAX_SCRATCH_BYTES = 64 * 1024 * 1024;
-const ALLOWED_SCRATCH_FILES = new Set([
-  '.scratch/openrouter-raw.json',
-  '.scratch/openrouter-normalized.json',
-  '.scratch/benchmarks-raw.json',
-]);
 
 export function writeJsonScratch(relPath: string, value: unknown): void {
-  if (!ALLOWED_SCRATCH_FILES.has(relPath)) {
-    throw new Error('writeJsonScratch: path not allowlisted: ' + relPath);
-  }
+  // Hard-coded literal paths only: the destination is selected from a fixed
+  // literal union, never derived from the (untrusted) payload or arguments.
+  let dest: string;
+  if (relPath === '.scratch/openrouter-raw.json') dest = resolve(SCRATCH_ROOT, 'openrouter-raw.json');
+  else if (relPath === '.scratch/openrouter-normalized.json') dest = resolve(SCRATCH_ROOT, 'openrouter-normalized.json');
+  else if (relPath === '.scratch/benchmarks-raw.json') dest = resolve(SCRATCH_ROOT, 'benchmarks-raw.json');
+  else throw new Error('writeJsonScratch: path not allowlisted: ' + relPath);
   const serialized = JSON.stringify(value, null, 2);
   if (serialized.length > MAX_SCRATCH_BYTES) {
     throw new Error('writeJsonScratch: payload exceeds cap (' + serialized.length + ' bytes)');
   }
-  const abs = resolve(relPath);
-  if (!abs.startsWith(SCRATCH_ROOT + '/') && abs !== SCRATCH_ROOT) {
-    throw new Error('writeJsonScratch: escapes scratch root: ' + relPath);
-  }
   mkdirSync(SCRATCH_ROOT, { recursive: true });
-  writeFileSync(abs, serialized + '\n');
+  writeFileSync(dest, serialized + '\n');
 }
