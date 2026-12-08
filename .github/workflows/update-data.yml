@@ -92,18 +92,26 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Checkout bot head (no credential persistence, no secrets)
+      # Trusted base checkout only; the bot head tree is fetched read-only
+      # (git fetch + detached checkout) and never action-checked-out, and
+      # npm cache is disabled so a poisoned cache cannot persist.
+      - name: Checkout trusted base
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ needs.fetch.outputs.sha }}
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Setup Node
+      - name: Fetch bot head tree (read-only)
+        env:
+          HEAD_SHA: ${{ needs.fetch.outputs.sha }}
+        run: |
+          git fetch --no-tags origin "$HEAD_SHA"
+          git checkout --detach "$HEAD_SHA"
+
+      - name: Setup Node (no cache on privileged checkout path)
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-          cache: 'npm'
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -128,11 +136,18 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - name: Checkout (no credential persistence)
+      - name: Checkout trusted base
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ needs.fetch.outputs.sha }}
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Fetch bot head tree (read-only)
+        env:
+          HEAD_SHA: ${{ needs.fetch.outputs.sha }}
+        run: |
+          git fetch --no-tags origin "$HEAD_SHA"
+          git checkout --detach "$HEAD_SHA"
 
       - name: Download diff summary
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0

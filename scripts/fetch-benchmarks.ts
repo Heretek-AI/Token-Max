@@ -10,7 +10,7 @@ function extractTotalPages(json: any): number | null {
   return null;
 }
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeBenchmarksScratch } from './lib/http.js';
 
 const KEY = process.env.AA_API_KEY ?? '';
 if (!KEY) {
@@ -35,6 +35,5 @@ for (;;) {
   page++;
   if (page > 50) break;
 }
-mkdirSync('.scratch', { recursive: true });
-writeFileSync('.scratch/benchmarks-raw.json', JSON.stringify(out, null, 2));
+writeBenchmarksScratch(out);
 console.log(`benchmarks fetched: ${out.length}`);

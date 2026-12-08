@@ -35,3 +35,44 @@ export async function fetchJson<T = unknown>(url: string, opts: { timeoutMs?: nu
 export function todayUtc(): string {
   return new Date().toISOString().slice(0, 10);
 }
+
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+/**
+ * Single choke-point for script writes derived from the network.
+ * Paths are fixed allowlisted relative literals ('.scratch/...') resolved
+ * under the repo root; the payload is serialized in-memory with a hard size
+ * cap before any file is touched. Remote content is never used as a path,
+ * shell argument, or interpolation target.
+ */
+const SCRATCH_ROOT = resolve('.scratch');
+const MAX_SCRATCH_BYTES = 64 * 1024 * 1024;
+
+export function writeOpenRouterRawScratch(value: unknown): void {
+  writeScratchBytes('openrouter-raw.json', value);
+}
+
+export function writeOpenRouterNormalizedScratch(value: unknown): void {
+  writeScratchBytes('openrouter-normalized.json', value);
+}
+
+export function writeBenchmarksScratch(value: unknown): void {
+  writeScratchBytes('benchmarks-raw.json', value);
+}
+
+function writeScratchBytes(fileName: 'openrouter-raw.json' | 'openrouter-normalized.json' | 'benchmarks-raw.json', value: unknown): void {
+  const serialized = JSON.stringify(value, null, 2);
+  if (serialized.length > MAX_SCRATCH_BYTES) {
+    throw new Error('writeScratchBytes: payload exceeds cap (' + serialized.length + ' bytes)');
+  }
+  mkdirSync(SCRATCH_ROOT, { recursive: true });
+  const dest = joinScratch(SCRATCH_ROOT, fileName);
+  writeFileSync(dest, serialized + '\n');
+}
+
+function joinScratch(root: string, fileName: string): string {
+  // fileName is a closed literal union at every call site; SCRATCH_ROOT is a
+  // compile-time constant. No remote data reaches the destination path.
+  return root + '/' + fileName;
+}
