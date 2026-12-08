@@ -655,7 +655,7 @@
       "https://commandcode.ai/moat/models"
     ],
     "syncMode": "scraper",
-    "lastVerified": "2026-12-07",
+    "lastVerified": "2026-12-08",
     "stackingPolicy": "prohibited",
     "stackingPolicyNote": "Terms: \"One account per person. You may not register, operate, or control more than one account... Creating, operating, or controlling multiple accounts is a material breach.\"",
     "dataTraining": "No training on your code",
@@ -3938,7 +3938,7 @@
       "https://opencode.ai/go"
     ],
     "syncMode": "api",
-    "lastVerified": "2026-12-07",
+    "lastVerified": "2026-12-08",
     "stackingPolicy": "prohibited",
     "stackingPolicyNote": "Terms of Service: prohibits users who \"create, maintain, or use multiple accounts to circumvent usage limits, access restrictions, billing obligations... or any other restriction or policy.\"",
     "dataTraining": "Zero data retention (0 days) on most models; 30 days on Grok 4.6 & GPT-5.6 Luna; Muse Spark Contributor trains on code",

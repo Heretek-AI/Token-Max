@@ -8,7 +8,7 @@
     "https://opencode.ai/go"
   ],
   "syncMode": "api",
-  "lastVerified": "2026-12-07",
+  "lastVerified": "2026-12-08",
   "stackingPolicy": "prohibited",
   "stackingPolicyNote": "Terms of Service: prohibits users who \"create, maintain, or use multiple accounts to circumvent usage limits, access restrictions, billing obligations... or any other restriction or policy.\"",
   "dataTraining": "Zero data retention (0 days) on most models; 30 days on Grok 4.6 & GPT-5.6 Luna; Muse Spark Contributor trains on code",
