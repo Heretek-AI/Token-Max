@@ -63,7 +63,7 @@ export const PlanTierV2Schema = z.object({
   poolArchitecture: PoolArchitectureSchema,
   monthlyCreditsUsd: z.number().nullable(),
   dualPools: z.object({ standardUsd: z.number(), premiumUsd: z.number() }).optional(),
-  modelAllowances: z.record(z.number()).default({}),
+  modelAllowances: z.record(z.string(), z.number()).default({}),
   rollingWindows: RollingWindowSchema,
   wholesaleOverlay: z.object({
     discounts: z.array(WholesaleDiscountSchema),
@@ -71,8 +71,8 @@ export const PlanTierV2Schema = z.object({
   }).optional(),
   freeModels: z.array(FreeModelRuleSchema).default([]),
   models: z.array(z.string()).default([]),
-  peakSchedules: z.record(PeakScheduleSchema).optional(),
-  modelPricing: z.record(z.object({ input: z.number(), output: z.number(), cacheRead: z.number().nullable(), cacheWrite: z.number().nullable() })).optional(),
+  peakSchedules: z.record(z.string(), PeakScheduleSchema).optional(),
+  modelPricing: z.record(z.string(), z.object({ input: z.number(), output: z.number(), cacheRead: z.number().nullable(), cacheWrite: z.number().nullable() })).optional(),
   notes: z.string().optional(),
 });
 export type PlanTierV2 = z.infer<typeof PlanTierV2Schema>;
@@ -135,7 +135,7 @@ export type CatalogSource = z.infer<typeof CatalogSourceSchema>;
 export const CatalogV2Schema = z.object({
   schemaVersion: z.literal(2),
   generatedAt: z.string(),
-  sources: z.record(CatalogSourceSchema),
+  sources: z.record(z.string(), CatalogSourceSchema),
   providers: z.array(ProviderV2Schema),
   models: z.array(NormalizedModelV2Schema),
   benchmarks: z.array(BenchmarkEntryV2Schema),
@@ -143,7 +143,7 @@ export const CatalogV2Schema = z.object({
 export type CatalogV2 = z.infer<typeof CatalogV2Schema>;
 
 // --- OpenCode Go raw API shapes (verified 2026-12-07) ---
-export const GoCacheWriteSchema = z.union([z.number(), z.record(z.number())]);
+export const GoCacheWriteSchema = z.union([z.number(), z.record(z.string(), z.number())]);
 export type GoCacheWrite = z.infer<typeof GoCacheWriteSchema>;
 
 export const GoCostTextSchema = z.object({
@@ -165,9 +165,9 @@ export const OpenCodeGoModelSchema = z.object({
   open_weights: z.boolean().optional(),
   release_date: z.string().optional(),
   limit: z.object({ context: z.number().optional(), output: z.number().optional() }).passthrough().optional(),
-  cost: z.record(z.unknown()).optional(),
+  cost: z.record(z.string(), z.unknown()).optional(),
   go: z.object({
-    monthly_usage: z.record(z.number()).nullable().optional(),
+    monthly_usage: z.record(z.string(), z.number()).nullable().optional(),
     training: z.boolean().optional(),
     zdr: z.boolean().optional(),
     featured: z.boolean().optional(),

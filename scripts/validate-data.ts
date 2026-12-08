@@ -113,7 +113,7 @@ export function diffAgainstPrevious(current: ProviderV2[], previous: ProviderV2[
   return { errors, rows };
 }
 
-function formatIssues(issues: Array<{ path: Array<string | number>; message: string }>): string {
+function formatIssues(issues: Array<{ path: Array<PropertyKey>; message: string }>): string {
   return issues.map((x) => x.path.join('.') + ': ' + x.message).join('; ');
 }
 
