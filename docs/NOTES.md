@@ -45,3 +45,10 @@ CC plans: go tables: catalog + requests + 2x Monthly credits (17+38=55 models). 
 - ToolsHub calculators consume catalog data through legacy-shape adapters (useModels/usePlans); estimates derived from monthlyCreditsUsd/blended rate are approximate.
 - Ollama/other Tier-2 pool semantics approximated as flat-credit/payg in migration heuristics.
 - public/data/catalog.json embeds generatedAt timestamps, so build-data always churns timestamps on re-run.
+
+## Repo hardening + bot auto-merge (2026-12-07, PR pending)
+Decisions: native auto-merge, 0 approvals (checks+guard gate), job-scoped GITHUB_TOKEN, squash-only.
+- `scripts/data-guard.ts`: fail-closed path allowlist (`data/providers/**`, `public/data/**`); 5 unit tests.
+- `update-data.yml`: split fetch (secrets, contents:write) / guard (no secrets, persist-credentials:false) / open-pr (gh pr merge --auto --squash --delete-branch). Artifact SHAs verified via API (upload-artifact v4.6.2 ea165f8…, download-artifact v4.3.0 d3f86a1…) after two invented SHAs failed to resolve.
+- New `ci.yml`: canonical `data-guard` check on human PRs (path guard only for data-refresh branches) + workflow_run trampoline re-running guard/validate on bot heads (GITHUB_TOKEN PRs do not trigger pull_request workflows).
+- Gate before PR: lint 0, build-data OK (34/470), validate OK, tests 192 passed, build OK.

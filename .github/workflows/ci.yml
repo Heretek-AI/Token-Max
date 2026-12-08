@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_run:
+    workflows: ["Scheduled Data Refresh"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 'ci-${{ github.event.pull_request.number || github.event.workflow_run.head_sha || github.run_id }}'
+  cancel-in-progress: false
+
+jobs:
+  data-guard:
+    name: data-guard
+    if: ${{ github.event_name == 'pull_request' || (github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'data-refresh/')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: read
+    steps:
+      - name: Resolve head SHA and PR number
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "sha=${{ github.event.pull_request.head.sha }}" >> "$GITHUB_OUTPUT"
+            echo "pr=${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
+            echo "branch=${{ github.event.pull_request.head.ref }}" >> "$GITHUB_OUTPUT"
+          else
+            SHA="${{ github.event.workflow_run.head_sha }}"
+            echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+            PR=$(gh pr list --head "data-refresh/$(date +%Y-%m-%d)" --state open --json number --jq '.[0].number // empty' || true)
+            if [ -z "$PR" ]; then
+              PR=$(gh api "repos/${{ github.repository }}/commits/$SHA/pulls" --jq '.[0].number // empty' || true)
+            fi
+            echo "pr=$PR" >> "$GITHUB_OUTPUT"
+            echo "branch=${{ github.event.workflow_run.head_branch }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout bot PR head (no credential persistence)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ steps.resolve.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: 'Path guard (bot PRs: data paths only)'
+        if: ${{ github.event_name == 'workflow_run' || startsWith(steps.resolve.outputs.branch, 'data-refresh/') }}
+        env:
+          BASE_REF: origin/main
+          HEAD_SHA: ${{ steps.resolve.outputs.sha }}
+        run: npx tsx scripts/data-guard.ts "$HEAD_SHA"
+
+      - name: Validate data (fail-closed)
+        run: |
+          npm run build-data
+          npm run validate-data
+
+      - name: Lint
+        if: ${{ github.event_name == 'pull_request' }}
+        run: npm run lint
+
+      - name: Test
+        if: ${{ github.event_name == 'pull_request' }}
+        run: npm test
+
+      - name: Build
+        if: ${{ github.event_name == 'pull_request' }}
+        run: npm run build

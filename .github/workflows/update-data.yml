@@ -5,22 +5,30 @@ on:
     - cron: '0 6 * * *' # Daily at 06:00 UTC
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+# Default-deny: every job re-declares only what it needs (VULN-01).
+permissions: {}
 
 concurrency:
   group: 'data-refresh'
   cancel-in-progress: false
 
 jobs:
-  refresh-data:
+  fetch:
+    name: fetch
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+      branch: ${{ steps.commit.outputs.branch }}
     steps:
       # Actions are pinned by commit SHA (VULN-01): tag refs are mutable and
       # a compromised upstream action would inherit `contents: write`.
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -40,10 +48,8 @@ jobs:
       - name: Validate data invariants
         run: npm run validate-data
 
-      # VULN-01: never auto-push third-party-derived data straight to main.
-      # Refreshes land on a branch as a PR so a human (or required check)
-      # gates anything that reaches the deployed site.
-      - name: Create data refresh pull request
+      - name: Commit data refresh branch
+        id: commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -51,36 +57,116 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           BRANCH="data-refresh/$(date +%Y-%m-%d)"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           git checkout -b "$BRANCH"
           git add data/providers/ public/data/
 
           if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No data changes to propose."
             exit 0
           fi
 
           git commit -m "chore(data): refresh model pricing and benchmarks"
-          git push --force origin "$BRANCH"
+          SHA=$(git rev-parse HEAD)
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
-          # Reuse an open PR for the same branch if one exists.
-          EXISTING=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' || true)
-          if [ -n "$EXISTING" ]; then
-            gh pr comment "$EXISTING" --body "Automated data refresh updated (run ${GITHUB_RUN_ID})."
-            exit 0
-          fi
+          # Push with explicit token (checkout used persist-credentials: false).
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "$BRANCH"
+          cp .scratch/diff-summary.md /tmp/diff-summary.md || true
 
+      - name: Upload diff summary
+        if: ${{ steps.commit.outputs.changed == 'true' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: diff-summary
+          path: /tmp/diff-summary.md
+          if-no-files-found: ignore
+
+  guard:
+    name: guard
+    needs: fetch
+    if: ${{ needs.fetch.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout bot head (no credential persistence, no secrets)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.fetch.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: 'Path guard (data paths only)'
+        env:
+          BASE_REF: origin/main
+          HEAD_SHA: ${{ needs.fetch.outputs.sha }}
+        run: npx tsx scripts/data-guard.ts "$HEAD_SHA"
+
+      - name: Validate data (fail-closed)
+        run: |
+          npm run build-data
+          npm run validate-data
+
+  open-pr:
+    name: open-pr
+    needs: [fetch, guard]
+    if: ${{ needs.fetch.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout (no credential persistence)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.fetch.outputs.sha }}
+          persist-credentials: false
+
+      - name: Download diff summary
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: diff-summary
+          path: /tmp
+
+      - name: Open or reuse PR and enable auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ needs.fetch.outputs.branch }}
+        run: |
+          BODY_FILE=$(mktemp)
           {
             echo "Automated daily data refresh (OpenRouter, OpenCode Go API, Command Code scraper, Artificial Analysis when keyed)."
             echo ""
-            echo "- \`validate-data\` passed (Zod schema + sanity bounds + >30% swing gate)."
-            echo "- Review the \`data/providers/\` + \`public/data/\` diff before merging."
-            echo "- Merging this PR triggers the Pages deploy."
+            echo "- Path guard + \`validate-data\` passed (Zod schema + sanity bounds + >30% swing gate)."
+            echo "- Only \`data/providers/\` and \`public/data/\` changed (enforced by scripts/data-guard.ts)."
+            echo "- Native auto-merge (squash) enabled; merges when required check \`data-guard\` passes."
             echo ""
-            cat .scratch/diff-summary.md 2>/dev/null || echo "No diff summary generated."
-          } > /tmp/pr-body.md
+            cat /tmp/diff-summary.md 2>/dev/null || echo "No diff summary generated."
+          } > "$BODY_FILE"
 
-          gh pr create \
+          EXISTING=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' || true)
+          if [ -n "$EXISTING" ]; then
+            gh pr comment "$EXISTING" --body "Automated data refresh updated (run ${GITHUB_RUN_ID}); auto-merge (re-)enabled."
+            gh pr merge "$EXISTING" --auto --squash --delete-branch
+            exit 0
+          fi
+
+          PR_URL=$(gh pr create \
             --title "chore(data): scheduled model & benchmark refresh ($(date +%Y-%m-%d))" \
-            --body-file /tmp/pr-body.md \
+            --body-file "$BODY_FILE" \
             --base main \
-            --head "$BRANCH"
+            --head "$BRANCH")
+          PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$')
+          gh pr merge "$PR_NUMBER" --auto --squash --delete-branch
