@@ -10,7 +10,7 @@ function extractTotalPages(json: any): number | null {
   return null;
 }
 
-import { writeJsonScratch } from './lib/http.js';
+import { writeBenchmarksScratch } from './lib/http.js';
 
 const KEY = process.env.AA_API_KEY ?? '';
 if (!KEY) {
@@ -35,5 +35,5 @@ for (;;) {
   page++;
   if (page > 50) break;
 }
-writeJsonScratch('.scratch/benchmarks-raw.json', out);
+writeBenchmarksScratch(out);
 console.log(`benchmarks fetched: ${out.length}`);

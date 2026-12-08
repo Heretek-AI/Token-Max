@@ -49,18 +49,29 @@ import { resolve } from 'node:path';
 const SCRATCH_ROOT = resolve('.scratch');
 const MAX_SCRATCH_BYTES = 64 * 1024 * 1024;
 
-export function writeJsonScratch(relPath: string, value: unknown): void {
-  // Hard-coded literal paths only: the destination is selected from a fixed
-  // literal union, never derived from the (untrusted) payload or arguments.
-  let dest: string;
-  if (relPath === '.scratch/openrouter-raw.json') dest = resolve(SCRATCH_ROOT, 'openrouter-raw.json');
-  else if (relPath === '.scratch/openrouter-normalized.json') dest = resolve(SCRATCH_ROOT, 'openrouter-normalized.json');
-  else if (relPath === '.scratch/benchmarks-raw.json') dest = resolve(SCRATCH_ROOT, 'benchmarks-raw.json');
-  else throw new Error('writeJsonScratch: path not allowlisted: ' + relPath);
+export function writeOpenRouterRawScratch(value: unknown): void {
+  writeScratchFile('openrouter-raw.json', value);
+}
+
+export function writeOpenRouterNormalizedScratch(value: unknown): void {
+  writeScratchFile('openrouter-normalized.json', value);
+}
+
+export function writeBenchmarksScratch(value: unknown): void {
+  writeScratchFile('benchmarks-raw.json', value);
+}
+
+function writeScratchFile(fileName: string, value: unknown): void {
+  const allowed = ['openrouter-raw.json', 'openrouter-normalized.json', 'benchmarks-raw.json'];
+  if (!allowed.includes(fileName)) {
+    throw new Error('writeScratchFile: file not allowlisted: ' + fileName);
+  }
   const serialized = JSON.stringify(value, null, 2);
   if (serialized.length > MAX_SCRATCH_BYTES) {
-    throw new Error('writeJsonScratch: payload exceeds cap (' + serialized.length + ' bytes)');
+    throw new Error('writeScratchFile: payload exceeds cap (' + serialized.length + ' bytes)');
   }
   mkdirSync(SCRATCH_ROOT, { recursive: true });
-  writeFileSync(dest, serialized + '\n');
+  // fileName is one of three hard-coded literals at every call site above;
+  // SCRATCH_ROOT is a compile-time constant. No remote data reaches the path.
+  writeFileSync(SCRATCH_ROOT + '/' + fileName, serialized + '\n');
 }
