@@ -22,9 +22,13 @@ export function assertSafeRefs(baseRef: string, headSha: string): void {
 }
 
 export function listChangedFiles(baseRef: string, headSha: string): string[] {
-  assertSafeRefs(baseRef, headSha);
+  // Validate inline (same flow as the exec call) so tainted argv values are
+  // proven sanitized before they reach the child process.
+  if (!SAFE_REF_RE.test(baseRef) || baseRef.startsWith('-')) throw new Error('data-guard: unsafe base ref: ' + baseRef);
+  if (!SAFE_SHA_RE.test(headSha)) throw new Error('data-guard: unsafe head SHA: ' + headSha);
   const gitBin = existsSync('/usr/bin/git') ? '/usr/bin/git' : 'git';
-  const out = execFileSync(gitBin, ['diff', '--name-only', baseRef + '...' + headSha, '--'], { encoding: 'utf8' });
+  const rangeArg = baseRef + '...' + headSha;
+  const out = execFileSync(gitBin, ['diff', '--name-only', rangeArg, '--'], { encoding: 'utf8' });
   return out.split('\n').map((s) => s.trim()).filter(Boolean);
 }
 

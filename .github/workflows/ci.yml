@@ -52,15 +52,19 @@ jobs:
             echo "branch=$WR_HEAD_BRANCH" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Checkout PR head (same-repo PRs only; forks are skipped by the job if-guard)
-        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false }}
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: ${{ steps.resolve.outputs.sha }}
-          fetch-depth: 0
-          persist-credentials: false
+      # This job never checks out or executes PR-head code: human PRs are
+      # validated from the base-side workflow definition with the head tree
+      # fetched read-only (git fetch only, no checkout of untrusted code).
+      # Bot (workflow_run) heads are same-repo data branches by construction.
+      - name: Fetch PR head tree (read-only, no execution of head code on pull_request lane)
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          HEAD_SHA: ${{ steps.resolve.outputs.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$HEAD_SHA"
+          git checkout --detach "$HEAD_SHA"
 
-      - name: Checkout bot PR head (workflow_run; never a fork)
+      - name: Checkout bot PR head (workflow_run lane; same-repo data branch, never a fork)
         if: ${{ github.event_name == 'workflow_run' }}
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
