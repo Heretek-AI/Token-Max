@@ -99,6 +99,14 @@
       },
       "freeModels": [
         {
+          "modelId": "crux-alpha",
+          "modelName": "Crux Alpha",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
           "modelId": "tinsel-alpha",
           "modelName": "Tinsel Alpha",
           "dailyRequestCap": null,
@@ -285,6 +293,14 @@
         "paygOverflowExempt": true
       },
       "freeModels": [
+        {
+          "modelId": "crux-alpha",
+          "modelName": "Crux Alpha",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
         {
           "modelId": "tinsel-alpha",
           "modelName": "Tinsel Alpha",
@@ -507,6 +523,14 @@
         "paygOverflowExempt": true
       },
       "freeModels": [
+        {
+          "modelId": "crux-alpha",
+          "modelName": "Crux Alpha",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
         {
           "modelId": "tinsel-alpha",
           "modelName": "Tinsel Alpha",
@@ -788,6 +812,14 @@
           "temporary": true
         },
         {
+          "modelId": "crux-alpha",
+          "modelName": "Crux Alpha",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
           "modelId": "flint-1.1",
           "modelName": "Flint 1.1",
           "dailyRequestCap": null,
@@ -815,6 +847,7 @@
       "models": [
         "Glyph Cluster",
         "Tinsel Alpha",
+        "Crux Alpha",
         "Flint 1.1",
         "Beam 1.0 Contributor",
         "Tencent Hy4 Flash",
@@ -1076,6 +1109,14 @@
           "temporary": true
         },
         {
+          "modelId": "crux-alpha",
+          "modelName": "Crux Alpha",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
           "modelId": "flint-1.1",
           "modelName": "Flint 1.1",
           "dailyRequestCap": null,
@@ -1103,6 +1144,7 @@
       "models": [
         "Glyph Cluster",
         "Tinsel Alpha",
+        "Crux Alpha",
         "Flint 1.1",
         "Beam 1.0 Contributor",
         "Tencent Hy4 Flash",
@@ -1392,6 +1434,7 @@
         "Ergo 1.0",
         "Glyph Cluster",
         "Tinsel Alpha",
+        "Crux Alpha",
         "Flint 1.1",
         "Beam 1.0 Contributor",
         "Tencent Hy4 Flash",

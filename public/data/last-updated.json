@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T03:49:47.723Z",
-  "timestamp": "2026-12-08T03:49:47.723Z",
+  "generatedAt": "2026-12-08T17:21:46.003Z",
+  "timestamp": "2026-12-08T17:21:46.003Z",
   "sources": {
     "providers": {
       "status": "ok",
@@ -9,12 +9,12 @@
     },
     "openrouter": {
       "status": "ok",
-      "updatedAt": "2026-12-08T03:47:13.740Z",
-      "itemCount": 469
+      "updatedAt": "2026-12-08T17:21:43.544Z",
+      "itemCount": 476
     },
     "benchmarks": {
       "status": "skipped",
-      "updatedAt": "2026-12-08T03:47:13.740Z",
+      "updatedAt": "2026-12-08T17:21:36.837Z",
       "itemCount": 36
     }
   }
