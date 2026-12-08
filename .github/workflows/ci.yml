@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_run:
+    workflows: ["Scheduled Data Refresh"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 'ci-${{ github.event.pull_request.number || github.event.workflow_run.head_sha || github.run_id }}'
+  cancel-in-progress: false
+
+jobs:
+  data-guard:
+    name: data-guard
+    if: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false) || (github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'data-refresh/')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: read
+    steps:
+      - name: Resolve head SHA and PR number
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          WR_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WR_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          REPO_FULL: ${{ github.repository }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            echo "sha=$PR_HEAD_SHA" >> "$GITHUB_OUTPUT"
+            echo "pr=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+            echo "branch=$PR_HEAD_REF" >> "$GITHUB_OUTPUT"
+          else
+            SHA="$WR_HEAD_SHA"
+            echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+            PR=$(gh pr list --head "data-refresh/$(date +%Y-%m-%d)" --state open --json number --jq '.[0].number // empty' || true)
+            if [ -z "$PR" ]; then
+              PR=$(gh api "repos/$REPO_FULL/commits/$SHA/pulls" --jq '.[0].number // empty' || true)
+            fi
+            echo "pr=$PR" >> "$GITHUB_OUTPUT"
+            echo "branch=$WR_HEAD_BRANCH" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Trusted base checkout (no PR-head ref): gives git a repo to fetch into.
+      # Head trees are then fetched read-only and detached-checked-out; this job
+      # never executes PR-head lifecycle scripts (npm ci --ignore-scripts below).
+      - name: Checkout trusted base
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch PR head tree (human PR lane)
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          HEAD_SHA: ${{ steps.resolve.outputs.sha }}
+        run: |
+          git fetch --no-tags origin "$HEAD_SHA"
+          git checkout --detach "$HEAD_SHA"
+
+      - name: Fetch bot PR head (workflow_run lane; same-repo data branch, never a fork)
+        if: ${{ github.event_name == 'workflow_run' }}
+        env:
+          HEAD_SHA: ${{ steps.resolve.outputs.sha }}
+        run: |
+          git fetch --no-tags origin "$HEAD_SHA"
+          git checkout --detach "$HEAD_SHA"
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: 'Path guard (bot PRs: data paths only)'
+        if: ${{ github.event_name == 'workflow_run' || startsWith(steps.resolve.outputs.branch, 'data-refresh/') }}
+        env:
+          BASE_REF: origin/main
+          HEAD_SHA: ${{ steps.resolve.outputs.sha }}
+        run: npx tsx scripts/data-guard.ts "$HEAD_SHA"
+
+      - name: Validate data (fail-closed)
+        run: |
+          npm run build-data
+          npm run validate-data
+
+      - name: Lint
+        if: ${{ github.event_name == 'pull_request' }}
+        run: npm run lint
+
+      - name: Test
+        if: ${{ github.event_name == 'pull_request' }}
+        run: npm test
+
+      - name: Build
+        if: ${{ github.event_name == 'pull_request' }}
+        run: npm run build
