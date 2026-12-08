@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { assertBotPaths } from './data-guard.js';
+import { assertBotPaths, assertSafeRefs } from './data-guard.js';
 
 describe('data-guard path allowlist', () => {
   it('allows data-only changes', () => {
@@ -17,5 +17,17 @@ describe('data-guard path allowlist', () => {
   });
   it('normalizes ./ prefix', () => {
     expect(assertBotPaths(['./public/data/plans.json'])).toEqual([]);
+  });
+});
+
+describe('assertSafeRefs (CLI argument injection guard)', () => {
+  it('accepts normal refs and SHAs', () => {
+    expect(() => assertSafeRefs('origin/main', 'a'.repeat(40))).not.toThrow();
+  });
+  it('rejects flag-like and shell-metachar refs', () => {
+    expect(() => assertSafeRefs('--upload-pack=touch pwned', 'a'.repeat(40))).toThrow();
+    expect(() => assertSafeRefs('origin/main; rm -rf /', 'a'.repeat(40))).toThrow();
+    expect(() => assertSafeRefs('origin/main', 'abc;id')).toThrow();
+    expect(() => assertSafeRefs('-evil', 'a'.repeat(40))).toThrow();
   });
 });

@@ -13,7 +13,16 @@ export function assertBotPaths(changedFiles: string[]): string[] {
   return violations;
 }
 
+const SAFE_REF_RE = /^[A-Za-z0-9._/-]+$/;
+const SAFE_SHA_RE = /^[A-Fa-f0-9]{7,64}$/;
+
+export function assertSafeRefs(baseRef: string, headSha: string): void {
+  if (!SAFE_REF_RE.test(baseRef) || baseRef.startsWith('-')) throw new Error('data-guard: unsafe base ref: ' + baseRef);
+  if (!SAFE_SHA_RE.test(headSha)) throw new Error('data-guard: unsafe head SHA: ' + headSha);
+}
+
 export function listChangedFiles(baseRef: string, headSha: string): string[] {
+  assertSafeRefs(baseRef, headSha);
   const gitBin = existsSync('/usr/bin/git') ? '/usr/bin/git' : 'git';
   const out = execFileSync(gitBin, ['diff', '--name-only', baseRef + '...' + headSha, '--'], { encoding: 'utf8' });
   return out.split('\n').map((s) => s.trim()).filter(Boolean);
