@@ -17,5 +17,6 @@
       "updatedAt": "2026-12-08T00:26:04.550Z",
       "itemCount": 36
     }
-  }
+  },
+  "syntheticTest": "data-guard-smoke"
 }
