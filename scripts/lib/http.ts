@@ -35,3 +35,37 @@ export async function fetchJson<T = unknown>(url: string, opts: { timeoutMs?: nu
 export function todayUtc(): string {
   return new Date().toISOString().slice(0, 10);
 }
+
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+/**
+ * Single choke-point for script writes derived from the network.
+ * Paths are fixed allowlisted relative literals ('.scratch/...') resolved
+ * under the repo root; the payload is serialized in-memory with a hard size
+ * cap before any file is touched. Remote content is never used as a path,
+ * shell argument, or interpolation target.
+ */
+const SCRATCH_ROOT = resolve('.scratch');
+const MAX_SCRATCH_BYTES = 64 * 1024 * 1024;
+const ALLOWED_SCRATCH_FILES = new Set([
+  '.scratch/openrouter-raw.json',
+  '.scratch/openrouter-normalized.json',
+  '.scratch/benchmarks-raw.json',
+]);
+
+export function writeJsonScratch(relPath: string, value: unknown): void {
+  if (!ALLOWED_SCRATCH_FILES.has(relPath)) {
+    throw new Error('writeJsonScratch: path not allowlisted: ' + relPath);
+  }
+  const serialized = JSON.stringify(value, null, 2);
+  if (serialized.length > MAX_SCRATCH_BYTES) {
+    throw new Error('writeJsonScratch: payload exceeds cap (' + serialized.length + ' bytes)');
+  }
+  const abs = resolve(relPath);
+  if (!abs.startsWith(SCRATCH_ROOT + '/') && abs !== SCRATCH_ROOT) {
+    throw new Error('writeJsonScratch: escapes scratch root: ' + relPath);
+  }
+  mkdirSync(SCRATCH_ROOT, { recursive: true });
+  writeFileSync(abs, serialized + '\n');
+}
