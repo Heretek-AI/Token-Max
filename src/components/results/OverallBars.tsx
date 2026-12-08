@@ -30,7 +30,12 @@ export function OverallBars({ rows }: Readonly<{ rows: TierModelRow[] }>) {
       <label className="text-sm font-medium">Quality vs. Value — {100 - valueWeight}% Coding Score / {valueWeight}% Value
         <input type="range" min={0} max={100} value={valueWeight} onChange={(e) => setValueWeight(Number(e.target.value))} className="ml-3 align-middle" aria-label="Value weight percent" />
       </label>
-      {scored.length === 0 && <p className="tm-muted mt-4 text-sm">No benchmarked rows for this model in the catalog yet.</p>}
+      {scored.length === 0 && (
+        <p className="tm-muted mt-4 text-sm">
+          No benchmarked rows for this model yet — its coding index is not in the catalog (benchmark coverage is partial; see Method &amp; FAQ).
+          The <strong>Performance</strong> and <strong>Cost</strong> views below still rank every plan by tokens and price.
+        </p>
+      )}
       <div className="mt-4 space-y-1.5">
         {scored.slice(0, 25).map((s, i) => (
           <div key={`${s.row.providerId}:${s.row.tierName}`} className="flex items-center gap-3 text-sm">

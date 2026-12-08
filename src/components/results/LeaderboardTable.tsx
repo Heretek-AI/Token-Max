@@ -15,20 +15,20 @@ function KpiStrip({ rows, catalog }: Readonly<{ rows: TierModelRow[]; catalog: C
   const withRate = rows.filter((r) => r.effectiveRate != null && r.effectiveRate > 0);
   const cheapest = withRate.length ? Math.min(...withRate.map((r) => r.effectiveRate ?? Infinity)) : null;
   const largestPool = Math.max(0, ...rows.map((r) => r.allowanceUsd ?? 0));
-  const bestMultiplier = rows.reduce((best, r) => {
-    if (r.monthlyCost && r.effectiveRate && cheapest) {
-      // list-value proxy: allowance priced at cheapest direct rate vs tier cost
-      const m = ((r.allowanceUsd ?? 0) / cheapest) / r.monthlyCost;
-      return Math.max(best, m);
-    }
-    return best;
-  }, 0);
+  // Honest KPIs only (no cross-rate proxies): each describes the filtered
+  // rows directly. "Most tokens at $price" is tokens-per-dollar of the best
+  // included tier, which a buyer can verify from the table itself.
+  const priced = rows.filter((r) => r.monthlyCost != null && r.monthlyCost > 0 && r.monthlyTokensM != null);
+  const bestTokensPerDollar = priced.length
+    ? Math.max(...priced.map((r) => (r.monthlyTokensM ?? 0) / (r.monthlyCost as number)))
+    : null;
+  const bestRow = bestTokensPerDollar != null ? priced.find((r) => (r.monthlyTokensM ?? 0) / (r.monthlyCost as number) === bestTokensPerDollar) : undefined;
   const freshCount = catalog.providers.filter((p) => freshnessTier(p.lastVerified).tier === 'fresh').length;
   const cards = [
-    { label: 'Highest Value Multiplier', value: bestMultiplier ? `${bestMultiplier.toFixed(2)}×` : '—' },
+    { label: bestRow ? `Most tokens per $1 (${bestRow.providerName} ${bestRow.tierName})` : 'Most tokens per $1', value: bestTokensPerDollar != null ? `${bestTokensPerDollar.toFixed(1)}M tok/$1` : '—' },
     { label: 'Cheapest $/1M', value: cheapest != null ? `$${cheapest.toFixed(3)}` : '—' },
     { label: 'Largest Single Pool', value: largestPool ? `$${largestPool}` : '—' },
-    { label: 'Freshness Coverage (≤14d)', value: `${freshCount}/${catalog.providers.length}` },
+    { label: `Freshness Coverage (≤14d) · ${freshCount}/${catalog.providers.length} providers fresh`, value: `${freshCount}/${catalog.providers.length}` },
   ];
   return (
     <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
