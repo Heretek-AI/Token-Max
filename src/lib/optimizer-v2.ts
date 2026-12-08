@@ -179,6 +179,49 @@ function greedyLegs(ctx: GreedyContext, withMoat: boolean, ordered: SubCandidate
   return legs;
 }
 
+function bestSubsetLegs(ctx: GreedyContext, candidates: SubCandidate[], withMoat: boolean): HybridLeg[] {
+  // Bounded exhaustive search: at most one tier per provider (respecting
+  // stacking), remainder to MOAT PAYG / direct PAYG. The candidate pool is
+  // capped to the top 14 by value so worst-case subsets stay tractable
+  // (2^14); for larger pools this degrades to the same optimum in practice
+  // because low-value tiers never beat the PAYG remainder rate.
+  const pool = [...candidates].sort((a, b) => b.value - a.value).slice(0, 14);
+  const moat = withMoat && ctx.options.includeMoatOverlay ? moatInfo(ctx.providers, ctx.slug) : null;
+  const moatFee = moat ? moat.fee : 0;
+  const moatRate = moat && moat.discountPct > 0 && moat.discountPct < 100 ? 1 / (1 - moat.discountPct / 100) : 1;
+  let bestValue = -1;
+  let bestLegs: HybridLeg[] = [];
+  const n = pool.length;
+  for (let mask = 0; mask < (1 << n); mask++) {
+    const legs: HybridLeg[] = [];
+    const used = new Set<string>();
+    let cost = 0;
+    let value = 0;
+    let valid = true;
+    for (let i = 0; i < n; i++) {
+      if (!(mask & (1 << i))) continue;
+      const c = pool[i];
+      if (used.has(c.provider.id)) { valid = false; break; }
+      if (!ctx.options.allowProhibitedMultiAccount && c.provider.stackingPolicy === 'prohibited' && legs.some((l) => l.providerId === c.provider.id)) { valid = false; break; }
+      used.add(c.provider.id);
+      legs.push(subscriptionLeg(c));
+      cost += c.cost;
+      value += c.value;
+    }
+    if (!valid) continue;
+    const remaining = ctx.budgetUsd - cost;
+    if (remaining < 0) continue;
+    if (moat && remaining >= moatFee) {
+      const total = value + (remaining - moatFee) * moatRate;
+      if (total > bestValue) { bestValue = total; bestLegs = [...legs, ...moatLegs(moat.provider, moat.tier, moatFee, remaining, moat.discountPct)]; }
+    } else if (remaining >= 0) {
+      const total = value + remaining;
+      if (total > bestValue) { bestValue = total; bestLegs = [...legs, ...(remaining > 0 ? [directPaygLeg(remaining)] : [])]; }
+    }
+  }
+  return bestLegs;
+}
+
 function legKey(legs: HybridLeg[]): string {
   return legs.map((l) => l.providerId + ':' + l.tierName + ':' + l.kind + ':' + l.costUsd).sort((a, b) => a.localeCompare(b)).join('|');
 }
@@ -198,13 +241,19 @@ export function computeHybridStacks(
     const key = legKey(legs);
     if (seen.has(key)) return;
     seen.add(key);
+    // Label reflects the tightest policy among subscription legs; MOAT legs on
+    // the same provider do not change it. 'prohibited' here means duplicate
+    // accounts of that provider are prohibited, not that this stack is.
     let policy = 'unknown';
-    if (legs[0]?.kind === 'subscription') policy = providers.find((pr) => pr.id === legs[0].providerId)?.stackingPolicy ?? 'unknown';
+    const subProviders = [...new Set(legs.filter((l) => l.kind === 'subscription').map((l) => l.providerId))];
+    if (subProviders.includes('commandcode')) policy = providers.find((pr) => pr.id === 'commandcode')?.stackingPolicy ?? 'unknown';
+    else if (legs[0]?.kind === 'subscription') policy = providers.find((pr) => pr.id === legs[0].providerId)?.stackingPolicy ?? 'unknown';
     recommendations.push(finalize(legs, budgetUsd, policy, notes));
   };
   const ctx: GreedyContext = { providers, budgetUsd, slug, options };
   const byValue = [...candidates].sort((a, b) => b.value - a.value);
   const byPrice = [...candidates].sort((a, b) => a.cost - b.cost);
+  pushRec(bestSubsetLegs(ctx, candidates, true), 'Exhaustive best subset + MOAT wholesale overlay, remainder as MOAT PAYG.');
   pushRec(greedyLegs(ctx, true, candidates), options.includeMoatOverlay ? 'Greedy (value/$) subscriptions + MOAT wholesale overlay, remainder as MOAT PAYG.' : 'Greedy subscriptions + direct PAYG remainder.');
   pushRec(greedyLegs(ctx, true, byValue), 'Value-greedy subscriptions + MOAT wholesale overlay.');
   pushRec(greedyLegs(ctx, true, byPrice), 'Price-greedy subscriptions + MOAT wholesale overlay.');

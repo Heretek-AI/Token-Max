@@ -1,11 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { CatalogV2 } from '../../lib/schemas.js';
 
 export function TopBar({ catalog }: Readonly<{ catalog: CatalogV2 | null }>) {
   const [showChanges, setShowChanges] = useState(false);
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState<boolean>(() => {
+    try { return localStorage.getItem('tm-theme') === 'dark'; } catch { return false; }
+  });
   const generated = catalog?.generatedAt ? new Date(catalog.generatedAt) : null;
   const stamp = generated ? `updated ${generated.toISOString().slice(0, 16).replace('T', ' ')} UTC` : 'loading…';
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+  }, [dark]);
+
   const toggleTheme = () => {
     const next = !dark;
     setDark(next);

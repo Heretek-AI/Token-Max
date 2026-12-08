@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { readShellParams } from '../hooks/useQueryState';
 import {
   calculateTeamEconomics,
   SEAT_PROVIDERS,
@@ -60,7 +61,7 @@ export default function TeamEconomics() {
     pow: number,
     prov: string
   ) => {
-    const params = new URLSearchParams();
+    const params = readShellParams();
     params.set('size', size.toString());
     params.set('casual', cas.toString());
     params.set('standard', std.toString());

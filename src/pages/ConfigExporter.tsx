@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { readShellParams } from '../hooks/useQueryState';
 import { useModels } from '../hooks/useModels';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import {
@@ -105,7 +106,7 @@ export default function ConfigExporter() {
 
   // Sync to URL
   const updateUrl = (newArch: string, newEd: string, newProv: GatewayProvider) => {
-    const params = new URLSearchParams();
+    const params = readShellParams();
     params.set('architect', newArch);
     params.set('editor', newEd);
     params.set('provider', newProv);

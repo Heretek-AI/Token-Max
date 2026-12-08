@@ -18,10 +18,12 @@ function collectNonFinite(value: unknown, path: string, errors: string[]): void 
   }
 }
 
-function validateWholesale(base: string, discounts: Array<{ discountPct: number; memberInput: number; memberOutput: number; modelId: string }>, errors: string[]): void {
+function validateWholesale(base: string, discounts: Array<{ discountPct: number; memberInput: number; memberOutput: number; directInput: number; directOutput: number; modelId: string }>, errors: string[]): void {
   for (const d of discounts) {
     if (!(d.discountPct > 0 && d.discountPct <= 95)) errors.push(base + ': discountPct out of (0,95] for ' + d.modelId + ': ' + d.discountPct);
     if (d.memberInput < 0 || d.memberOutput < 0) errors.push(base + ': negative MOAT price ' + d.modelId);
+    if (d.directInput < 0 || d.directOutput < 0) errors.push(base + ': negative MOAT direct price ' + d.modelId);
+    if (d.memberInput > d.directInput || d.memberOutput > d.directOutput) errors.push(base + ': member price exceeds direct for ' + d.modelId);
   }
 }
 
@@ -35,6 +37,25 @@ function validateTier(providerId: string, t: ProviderV2['tiers'][number], errors
   const rw = t.rollingWindows;
   if (rw.fiveHourUsd != null && rw.weeklyUsd != null && rw.fiveHourUsd > rw.weeklyUsd) errors.push(base + ': fiveHourUsd > weeklyUsd');
   if (rw.weeklyUsd != null && t.monthlyCreditsUsd != null && rw.weeklyUsd > t.monthlyCreditsUsd) errors.push(base + ': weeklyUsd > monthlyCreditsUsd');
+  if (t.annualMonthlyPrice != null && t.annualMonthlyPrice < 0) errors.push(base + ': negative annualMonthlyPrice');
+  if (t.dualPools && (t.dualPools.standardUsd < 0 || t.dualPools.premiumUsd < 0)) errors.push(base + ': negative dualPools');
+  const fracOk = (f: number | null, label: string): void => {
+    if (f != null && (f < 0 || f > 1)) errors.push(base + ': rolling fraction out of [0,1] ' + label + '=' + f);
+  };
+  fracOk(rw.fiveHourFraction, 'fiveHourFraction');
+  fracOk(rw.weeklyFraction, 'weeklyFraction');
+  if (rw.fiveHourFraction != null && rw.weeklyFraction != null && rw.fiveHourFraction > rw.weeklyFraction) errors.push(base + ': fiveHourFraction > weeklyFraction');
+  if (rw.fiveHourUsd != null && rw.fiveHourUsd < 0) errors.push(base + ': negative fiveHourUsd');
+  if (rw.weeklyUsd != null && rw.weeklyUsd < 0) errors.push(base + ': negative weeklyUsd');
+  for (const [k, pr] of Object.entries(t.modelPricing ?? {})) {
+    if ((pr.input ?? 0) < 0 || (pr.output ?? 0) < 0 || (pr.cacheRead ?? 0) < 0 || (pr.cacheWrite ?? 0) < 0) errors.push(base + ': negative modelPricing ' + k);
+  }
+  for (const [k, s] of Object.entries(t.peakSchedules ?? {})) {
+    if (!(s.multiplier > 0)) errors.push(base + ': peak multiplier must be > 0 for ' + k);
+    for (const w of s.utcWindows) {
+      if (w.end <= w.start) errors.push(base + ': peak window end<=start for ' + k + ' ' + w.start + '-' + w.end);
+    }
+  }
   if (t.wholesaleOverlay) validateWholesale(base, t.wholesaleOverlay.discounts, errors);
 }
 
@@ -42,10 +63,31 @@ export function collectValidationErrors(providers: ProviderV2[], catalog?: Catal
   const errors: string[] = [];
   collectNonFinite(providers, 'providers', errors);
   if (catalog) collectNonFinite(catalog, 'catalog', errors);
-  for (const p of providers) for (const t of p.tiers) validateTier(p.id, t, errors);
+  const seenProviders = new Set<string>();
+  const todayIso = new Date().toISOString().slice(0, 10);
+  for (const p of providers) {
+    if (seenProviders.has(p.id)) errors.push('duplicate provider id: ' + p.id);
+    seenProviders.add(p.id);
+    if (p.lastVerified > todayIso) errors.push(p.id + ': lastVerified in the future (' + p.lastVerified + ')');
+    if (!p.tiers.length) errors.push(p.id + ': no tiers');
+    for (const t of p.tiers) validateTier(p.id, t, errors);
+  }
+  if (catalog) {
+    const seenModels = new Set<string>();
+    for (const m of catalog.models) {
+      if (seenModels.has(m.id)) errors.push('duplicate model id: ' + m.id);
+      seenModels.add(m.id);
+    }
+    const catalogIds = new Set(catalog.providers.map((x) => x.id));
+    for (const p of providers) if (!catalogIds.has(p.id)) errors.push('provider missing from catalog: ' + p.id);
+    for (const p of catalog.providers) if (!seenProviders.has(p.id)) errors.push('catalog provider not in data/providers: ' + p.id);
+  }
   if (catalog) {
     for (const m of catalog.models) {
-      if (m.pricing.input < 0 || m.pricing.output < 0) errors.push('model ' + m.id + ': negative pricing');
+      if ((m.pricing.input ?? 0) < 0 || (m.pricing.output ?? 0) < 0 || (m.pricing.cacheRead ?? 0) < 0 || (m.pricing.cacheWrite ?? 0) < 0) errors.push('model ' + m.id + ': negative pricing');
+    }
+    for (const b of catalog.benchmarks) {
+      if ((b.codingIndex ?? 0) < 0 || (b.intelligenceIndex ?? 0) < 0) errors.push('benchmark ' + b.name + ': negative index');
     }
   }
   return errors;
@@ -108,6 +150,14 @@ export function diffAgainstPrevious(current: ProviderV2[], previous: ProviderV2[
     const prev = prevById.get(p.id);
     if (!prev) { rows.push('| ' + p.id + ' | (new provider) | - | - | present |'); continue; }
     changed += diffProvider(p, prev, errors, rows);
+  }
+  const currentIds = new Set(current.map((x) => x.id));
+  for (const prev of previous) {
+    if (!currentIds.has(prev.id)) {
+      errors.push(prev.id + ': provider deleted vs HEAD');
+      rows.push('| ' + prev.id + ' | (deleted) | - | present | gone |');
+      changed++;
+    }
   }
   if (!changed && !errors.length) rows.push('| - | (no changes vs HEAD) | - | - | - |');
   return { errors, rows };

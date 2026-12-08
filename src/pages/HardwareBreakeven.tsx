@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { readShellParams } from '../hooks/useQueryState';
 import { useModels } from '../hooks/useModels';
 import { usePlans } from '../hooks/usePlans';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
@@ -148,7 +149,7 @@ export default function HardwareBreakeven() {
 
   // Share URL
   const handleShare = () => {
-    const params = new URLSearchParams();
+    const params = readShellParams();
     params.set('preset', selectedPresetId);
     params.set('amortization', String(amortizationMonths));
     params.set('salvage', String(salvagePercent));
@@ -177,7 +178,7 @@ export default function HardwareBreakeven() {
     setMonthlyTokenVolumeM(6);
     setInputRatio(0.8);
     setSelectedApiId('anthropic/claude-3.7-sonnet');
-    setSearchParams(new URLSearchParams(), { replace: true });
+    setSearchParams(readShellParams(), { replace: true });
   };
 
   if (modelsLoading || plansLoading) {

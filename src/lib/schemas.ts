@@ -105,8 +105,9 @@ export const NormalizedModelV2Schema = z.object({
   maxOutput: z.number().nullable().optional(),
   openWeights: z.boolean().nullable().optional(),
   pricing: z.object({
-    input: z.number(),
-    output: z.number(),
+    // null = variable router pricing (OpenRouter -1 sentinel), not free.
+    input: z.number().nullable(),
+    output: z.number().nullable(),
     cacheRead: z.number().nullable(),
     cacheWrite: z.number().nullable(),
   }),

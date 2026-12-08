@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ProviderV2Schema, CatalogV2Schema, type ProviderV2, type NormalizedModelV2, type BenchmarkEntryV2, type CatalogV2 } from '../src/lib/schemas.js';
 import { normalizeOpenRouter } from './lib/parsers.js';
@@ -15,6 +15,28 @@ function normalizeStr(s: string): string {
   return stripEffortSuffix(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
+const EFFORT_RANK: Record<string, number> = { low: 1, medium: 2, high: 3, max: 4, xhigh: 5 };
+
+export function effortRank(name: string): number {
+  const lower = name.toLowerCase();
+  let best = 0;
+  for (const [level, rank] of Object.entries(EFFORT_RANK)) {
+    if (lower.includes('(' + level + ')') || lower.includes(level + ' effort')) best = Math.max(best, rank);
+  }
+  if (lower.includes('max effort')) best = Math.max(best, 4);
+  return best;
+}
+
+function preferBenchmark(existing: BenchmarkEntryV2 | undefined, candidate: BenchmarkEntryV2): BenchmarkEntryV2 {
+  if (!existing) return candidate;
+  const eRank = effortRank(existing.name);
+  const cRank = effortRank(candidate.name);
+  if (cRank !== eRank) return cRank > eRank ? candidate : existing;
+  const eCoding = existing.codingIndex ?? -1;
+  const cCoding = candidate.codingIndex ?? -1;
+  return cCoding > eCoding ? candidate : existing;
+}
+
 function legacyModelsToV2(raw: any[]): NormalizedModelV2[] {
   return raw.map((m) => ({
     id: String(m.id ?? ''),
@@ -24,8 +46,8 @@ function legacyModelsToV2(raw: any[]): NormalizedModelV2[] {
     maxOutput: m.maxOutput ?? null,
     openWeights: null,
     pricing: {
-      input: typeof m.pricing?.input === 'number' ? Math.max(0, m.pricing.input) : 0,
-      output: typeof m.pricing?.output === 'number' ? Math.max(0, m.pricing.output) : 0,
+      input: typeof m.pricing?.input === 'number' ? (m.pricing.input < 0 ? null : m.pricing.input) : 0,
+      output: typeof m.pricing?.output === 'number' ? (m.pricing.output < 0 ? null : m.pricing.output) : 0,
       cacheRead: m.pricing?.cachedInput ?? null,
       cacheWrite: m.pricing?.cachedInputWrite ?? null,
     },
@@ -97,7 +119,10 @@ const { benchmarks, source: benchSource } = loadBenchmarks();
 
 // Match benchmarks: alias first, then normalized name
 const benchByName = new Map<string, BenchmarkEntryV2>();
-for (const b of benchmarks) benchByName.set(normalizeStr(b.name), b);
+for (const b of benchmarks) {
+  const key = normalizeStr(b.name);
+  benchByName.set(key, preferBenchmark(benchByName.get(key), b));
+}
 const benchByExact = new Map<string, BenchmarkEntryV2>();
 for (const b of benchmarks) benchByExact.set(b.name, b);
 
@@ -112,12 +137,11 @@ for (const m of models) {
     hit = benchByName.get(normalizeStr(baseName)) ?? benchByName.get(normalizeStr(m.name)) ?? benchByName.get(normalizeStr(m.id.split('/').pop() ?? ''));
   }
   if (hit) {
-    matched++;
     m.codingIndex ??= hit.codingIndex;
     m.intelligenceIndex ??= hit.intelligenceIndex;
-  } else if (m.codingIndex == null) {
-    unmatched.push(m.id);
   }
+  if (m.codingIndex != null || m.intelligenceIndex != null) matched++;
+  else unmatched.push(m.id);
 }
 console.log(`benchmark matched: ${matched}/${models.length}; unmatched(no benchmark): ${unmatched.length}`);
 if (unmatched.length) console.log(`unmatched frontier sample: ${unmatched.slice(0, 10).join(', ')}`);
@@ -125,13 +149,26 @@ if (unmatched.length) console.log(`unmatched frontier sample: ${unmatched.slice(
 const now = new Date().toISOString();
 let benchStatus: 'ok' | 'stale' | 'skipped' = 'skipped';
 if (benchSource === 'aa-live' || process.env.AA_API_KEY) benchStatus = 'ok';
+
+function sourceUpdatedAt(candidates: string[]): string {
+  let latest = 0;
+  for (const c of candidates) {
+    if (existsSync(c)) latest = Math.max(latest, statSync(c).mtimeMs);
+  }
+  return latest > 0 ? new Date(latest).toISOString() : now;
+}
+
+const providersUpdatedAt = providers.reduce((latest, p) => (p.lastVerified > latest ? p.lastVerified : latest), '');
+const providersStamp = providersUpdatedAt ? providersUpdatedAt + 'T00:00:00.000Z' : now;
+const modelsStamp = sourceUpdatedAt(['.scratch/openrouter-normalized.json', '.scratch/openrouter-raw.json', 'public/data/models.json']);
+const benchmarksStamp = sourceUpdatedAt(['.scratch/benchmarks-raw.json', 'public/data/benchmarks.json']);
 const catalog: CatalogV2 = CatalogV2Schema.parse({
   schemaVersion: 2,
   generatedAt: now,
   sources: {
-    providers: { status: 'ok', updatedAt: now, itemCount: providers.length },
-    openrouter: { status: modelSource.startsWith('openrouter') ? 'ok' : 'stale', updatedAt: now, itemCount: models.length },
-    benchmarks: { status: benchStatus, updatedAt: now, itemCount: benchmarks.length },
+    providers: { status: 'ok', updatedAt: providersStamp, itemCount: providers.length },
+    openrouter: { status: modelSource.startsWith('openrouter') ? 'ok' : 'stale', updatedAt: modelsStamp, itemCount: models.length },
+    benchmarks: { status: benchStatus, updatedAt: benchmarksStamp, itemCount: benchmarks.length },
   },
   providers,
   models,

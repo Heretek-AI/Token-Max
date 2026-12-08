@@ -85,6 +85,9 @@ export function parseMaxCredits(html: string): Array<{ model: string; max10: num
       const cells = $(tr).find('th, td');
       const model = cleanCellText(cells.eq(0), $);
       if (!model) return;
+      // The Max credits table interleaves limit rows (5-hour/weekly/monthly
+      // limits) among model rows; they are not models.
+      if (/limit$/i.test(model) || /^(5-hour|weekly|monthly)\s/i.test(model)) return;
       out.push({ model, max10: parseMoney(cells.eq(i10).text()), max20: parseMoney(cells.eq(i20).text()) });
     });
   });
@@ -94,18 +97,26 @@ export function parseMaxCredits(html: string): Array<{ model: string; max10: num
 export function parseFreeCatalogModels(html: string): FreeModelRule[] {
   const $ = cheerio.load(html);
   const out: FreeModelRule[] = [];
-  const table = $('table').first();
-  const headers = table.find('tr').first().find('th, td').map((_, c) => $(c).text().trim().replaceAll('↕', '')).get();
-  const inputIdx = headers.findIndex((h) => /input/i.test(h));
-  if (inputIdx < 0) return out;
-  table.find('tr').slice(1).each((_i, tr) => {
+  const seen = new Set<string>();
+  $('table').each((_ti, tableEl) => {
+    const table = $(tableEl);
+    const headers = table.find('tr').first().find('th, td').map((_, c) => $(c).text().trim().replaceAll('↕', '')).get();
+    // Free rows appear either as Input === 'Free' (catalog tables) or as
+    // Requests === 'Free' (Max page request tables). Accept either signal.
+    const inputIdx = headers.findIndex((h) => /input/i.test(h));
+    const reqIdx = headers.findIndex((h) => /requests \/ 5/i.test(h));
+    if (inputIdx < 0 && reqIdx < 0) return;
+    table.find('tr').slice(1).each((_i, tr) => {
     const cells = $(tr).find('th, td');
-    if (cells.length <= inputIdx) return;
-    const inputText = cells.eq(inputIdx).text().trim();
-    if (!/^free$/i.test(inputText)) return;
+    const isFreeRow =
+      (inputIdx >= 0 && cells.length > inputIdx && /^free$/i.test(cells.eq(inputIdx).text().trim())) ||
+      (reqIdx >= 0 && cells.length > reqIdx && /^free$/i.test(cells.eq(reqIdx).text().trim()));
+    if (!isFreeRow) return;
     const name = cleanCellText(cells.eq(0), $);
-    if (!name) return;
+    if (!name || seen.has(name)) return;
+    seen.add(name);
     out.push({ modelId: slugifyModel(name), modelName: name, dailyRequestCap: null, training: true, zdr: false, temporary: true });
+    });
   });
   return out;
 }
@@ -264,21 +275,25 @@ export function normalizeOpenRouter(raw: any): NormalizedModelV2[] {
       if (v == null) return null;
       const n = Number(v);
       if (!Number.isFinite(n)) return null;
-      // OpenRouter routers use -1 sentinel for variable pricing; clamp to 0.
-      return Math.max(0, n) * 1_000_000;
+      // OpenRouter routers use -1 sentinel for variable (post-routing) pricing.
+      // Preserve it as null instead of forging a $0 price: downstream rate
+      // math must treat variable-priced routers as unpriced, not free.
+      if (n < 0) return null;
+      return n * 1_000_000;
     };
-    const input = toNum(pricingRaw.prompt) ?? 0;
-    const output = toNum(pricingRaw.completion) ?? 0;
+    const variablePricing = toNum(pricingRaw.prompt) === null && pricingRaw.prompt != null && Number(pricingRaw.prompt) < 0;
+    const input = variablePricing ? null : (toNum(pricingRaw.prompt) ?? 0);
+    const output = variablePricing ? null : (toNum(pricingRaw.completion) ?? 0);
     out.push({
       id: String(m.id ?? ''),
       name: String(m.name ?? m.id ?? ''),
       provider: typeof m.id === 'string' && m.id.includes('/') ? m.id.split('/')[0] : null,
       contextLength: typeof m.context_length === 'number' ? m.context_length : null,
       maxOutput: typeof m?.top_provider?.max_completion_tokens === 'number' ? m.top_provider.max_completion_tokens : null,
-      openWeights: null,
+      openWeights: typeof m.is_open_weight === 'boolean' ? m.is_open_weight : null,
       pricing: {
-        input,
-        output,
+        input: input as number,
+        output: output as number,
         cacheRead: toNum(pricingRaw.input_cache_read),
         cacheWrite: toNum(pricingRaw.input_cache_write),
       },

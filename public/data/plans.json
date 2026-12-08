@@ -772,6 +772,14 @@
             "training": true,
             "zdr": false,
             "temporary": true
+          },
+          {
+            "modelId": "subq-savant-1.4",
+            "modelName": "SubQ Savant 1.4",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
           }
         ],
         "models": [
@@ -947,6 +955,14 @@
           {
             "modelId": "glyph-cluster",
             "modelName": "Glyph Cluster",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          },
+          {
+            "modelId": "subq-savant-1.4",
+            "modelName": "SubQ Savant 1.4",
             "dailyRequestCap": null,
             "training": true,
             "zdr": false,
@@ -1165,6 +1181,14 @@
             "training": true,
             "zdr": false,
             "temporary": true
+          },
+          {
+            "modelId": "subq-savant-1.4",
+            "modelName": "SubQ Savant 1.4",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
           }
         ],
         "models": [
@@ -1271,9 +1295,6 @@
           "premiumUsd": 100
         },
         "modelAllowances": {
-          "5-hour-limit": 45,
-          "weekly-limit": 90,
-          "monthly-limit": 150,
           "tencent-hy4-flash": 150,
           "tencent-hy4": 150,
           "tencent-hy4-preview": 150,
@@ -1392,11 +1413,49 @@
           "resetMode": "rolling-from-first-use",
           "paygOverflowExempt": true
         },
-        "freeModels": [],
+        "freeModels": [
+          {
+            "modelId": "glyph-cluster",
+            "modelName": "Glyph Cluster",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          },
+          {
+            "modelId": "tinsel-alpha",
+            "modelName": "Tinsel Alpha",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          },
+          {
+            "modelId": "flint-1.1",
+            "modelName": "Flint 1.1",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          },
+          {
+            "modelId": "beam-1.0-contributor",
+            "modelName": "Beam 1.0 Contributor",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          },
+          {
+            "modelId": "subq-savant-1.4",
+            "modelName": "SubQ Savant 1.4",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          }
+        ],
         "models": [
-          "5-hour limit",
-          "Weekly limit",
-          "Monthly limit",
           "Glyph Cluster",
           "Tinsel Alpha",
           "Flint 1.1",
@@ -1524,9 +1583,6 @@
           "premiumUsd": 200
         },
         "modelAllowances": {
-          "5-hour-limit": 90,
-          "weekly-limit": 180,
-          "monthly-limit": 300,
           "tencent-hy4-flash": 300,
           "tencent-hy4": 300,
           "tencent-hy4-preview": 300,
@@ -1645,11 +1701,49 @@
           "resetMode": "rolling-from-first-use",
           "paygOverflowExempt": true
         },
-        "freeModels": [],
+        "freeModels": [
+          {
+            "modelId": "glyph-cluster",
+            "modelName": "Glyph Cluster",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          },
+          {
+            "modelId": "tinsel-alpha",
+            "modelName": "Tinsel Alpha",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          },
+          {
+            "modelId": "flint-1.1",
+            "modelName": "Flint 1.1",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          },
+          {
+            "modelId": "beam-1.0-contributor",
+            "modelName": "Beam 1.0 Contributor",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          },
+          {
+            "modelId": "subq-savant-1.4",
+            "modelName": "SubQ Savant 1.4",
+            "dailyRequestCap": null,
+            "training": true,
+            "zdr": false,
+            "temporary": true
+          }
+        ],
         "models": [
-          "5-hour limit",
-          "Weekly limit",
-          "Monthly limit",
           "Glyph Cluster",
           "Tinsel Alpha",
           "Flint 1.1",

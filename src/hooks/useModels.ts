@@ -5,8 +5,12 @@ import { computeTimeBlendedRate } from '../lib/pricing-v2.js';
 
 /** v2 adapter: catalog.json models -> legacy NormalizedModel shape consumed by ported tools. */
 export function adaptV2Model(m: NormalizedModelV2): NormalizedModel {
-  const blendedCost = (3 * m.pricing.input + m.pricing.output) / 4;
-  const agentBlendedCost = computeTimeBlendedRate(m.pricing.input, m.pricing.output, m.pricing.cacheRead, null, 0, 0.75);
+  // Variable-priced routers carry null input/output (OpenRouter -1 sentinel):
+  // they are NOT free. blendedCost 0 marks them unpriced; consumers already
+  // guard blendedCost > 0 for ranking/yield math.
+  const variablePriced = m.pricing.input == null || m.pricing.output == null;
+  const blendedCost = variablePriced ? 0 : (3 * (m.pricing.input ?? 0) + (m.pricing.output ?? 0)) / 4;
+  const agentBlendedCost = variablePriced ? 0 : computeTimeBlendedRate(m.pricing.input ?? 0, m.pricing.output ?? 0, m.pricing.cacheRead, null, 0, 0.75);
   return {
     id: m.id,
     name: m.name,
@@ -19,8 +23,8 @@ export function adaptV2Model(m: NormalizedModelV2): NormalizedModel {
     contextWindow: m.contextLength ?? 0,
     maxOutput: m.maxOutput ?? 0,
     pricing: {
-      input: m.pricing.input,
-      output: m.pricing.output,
+      input: m.pricing.input ?? 0,
+      output: m.pricing.output ?? 0,
       cachedInput: m.pricing.cacheRead,
       cachedInputWrite: m.pricing.cacheWrite,
       reasoning: null,
@@ -32,11 +36,12 @@ export function adaptV2Model(m: NormalizedModelV2): NormalizedModel {
     benchmarks: {
       intelligenceIndex: m.intelligenceIndex ?? null,
       codingIndex: m.codingIndex ?? null,
-      agenticIndex: null,
-      valueScore: null,
+      agenticIndex: (m as { agenticIndex?: number | null }).agenticIndex ?? null,
+      valueScore: (m as { valueScore?: number | null }).valueScore ?? null,
     },
+    // catalog schema carries agenticIndex on benchmarks; model-level rows do not
     reasoning: null,
-    isFree: m.pricing.input === 0 && m.pricing.output === 0,
+    isFree: !variablePriced && m.pricing.input === 0 && m.pricing.output === 0,
   } as NormalizedModel;
 }
 
