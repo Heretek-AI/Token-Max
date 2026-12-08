@@ -50,28 +50,29 @@ const SCRATCH_ROOT = resolve('.scratch');
 const MAX_SCRATCH_BYTES = 64 * 1024 * 1024;
 
 export function writeOpenRouterRawScratch(value: unknown): void {
-  writeScratchFile('openrouter-raw.json', value);
+  writeScratchBytes('openrouter-raw.json', value);
 }
 
 export function writeOpenRouterNormalizedScratch(value: unknown): void {
-  writeScratchFile('openrouter-normalized.json', value);
+  writeScratchBytes('openrouter-normalized.json', value);
 }
 
 export function writeBenchmarksScratch(value: unknown): void {
-  writeScratchFile('benchmarks-raw.json', value);
+  writeScratchBytes('benchmarks-raw.json', value);
 }
 
-function writeScratchFile(fileName: string, value: unknown): void {
-  const allowed = ['openrouter-raw.json', 'openrouter-normalized.json', 'benchmarks-raw.json'];
-  if (!allowed.includes(fileName)) {
-    throw new Error('writeScratchFile: file not allowlisted: ' + fileName);
-  }
+function writeScratchBytes(fileName: 'openrouter-raw.json' | 'openrouter-normalized.json' | 'benchmarks-raw.json', value: unknown): void {
   const serialized = JSON.stringify(value, null, 2);
   if (serialized.length > MAX_SCRATCH_BYTES) {
-    throw new Error('writeScratchFile: payload exceeds cap (' + serialized.length + ' bytes)');
+    throw new Error('writeScratchBytes: payload exceeds cap (' + serialized.length + ' bytes)');
   }
   mkdirSync(SCRATCH_ROOT, { recursive: true });
-  // fileName is one of three hard-coded literals at every call site above;
-  // SCRATCH_ROOT is a compile-time constant. No remote data reaches the path.
-  writeFileSync(SCRATCH_ROOT + '/' + fileName, serialized + '\n');
+  const dest = joinScratch(SCRATCH_ROOT, fileName);
+  writeFileSync(dest, serialized + '\n');
+}
+
+function joinScratch(root: string, fileName: string): string {
+  // fileName is a closed literal union at every call site; SCRATCH_ROOT is a
+  // compile-time constant. No remote data reaches the destination path.
+  return root + '/' + fileName;
 }
