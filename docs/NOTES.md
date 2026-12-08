@@ -52,3 +52,9 @@ Decisions: native auto-merge, 0 approvals (checks+guard gate), job-scoped GITHUB
 - `update-data.yml`: split fetch (secrets, contents:write) / guard (no secrets, persist-credentials:false) / open-pr (gh pr merge --auto --squash --delete-branch). Artifact SHAs verified via API (upload-artifact v4.6.2 ea165f8…, download-artifact v4.3.0 d3f86a1…) after two invented SHAs failed to resolve.
 - New `ci.yml`: canonical `data-guard` check on human PRs (path guard only for data-refresh branches) + workflow_run trampoline re-running guard/validate on bot heads (GITHUB_TOKEN PRs do not trigger pull_request workflows).
 - Gate before PR: lint 0, build-data OK (34/470), validate OK, tests 192 passed, build OK.
+
+## Hardening rollout verification (2026-12-08)
+- PR #35 merged (07f03cf); ruleset protect-main active: deletion/non-FF block, linear history, PR+thread-resolution, squash-only, required check data-guard. allow_auto_merge=true, delete_branch_on_merge=true (verified via API).
+- Coach: repo Actions were DISABLED (enabled=false) — all workflow runs were silently dead incl. update-data cron. Enabled via API; allowed_actions=selected + sha_pinning_required=true (org policy) — all workflow actions are SHA-pinned so CI runs.
+- Synthetic PR #36 (data-only): data-guard PASS 26s, merged 417911f. Negative PR #37 (src touch): data-guard FAIL 21s, BLOCKED, closed unmerged.
+- Known unrelated noise: CodeQL python analyze job fails on PRs (pre-existing dynamic workflow); not a required check.
