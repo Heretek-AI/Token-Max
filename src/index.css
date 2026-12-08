@@ -305,6 +305,17 @@ body {
   color: var(--tm-ink, var(--color-text));
 }
 
+/* Legacy Tools pages use blood/steel tokens (--color-text etc.) designed for
+   dark surfaces; in the light v2 theme those were near-white on near-white.
+   Remap them to ink/muted in light mode only (.dark keeps the originals). */
+:root:not(.dark) {
+  --color-text: hsl(222 18% 12%);
+  --color-text-muted: hsl(222 10% 38%);
+  --color-surface: hsl(0 0% 100%);
+  --color-surface-alt: hsl(220 14% 94%);
+  --color-border: hsl(220 12% 82%);
+}
+
 ::selection {
   background-color: hsl(0 75% 30%);
   color: hsl(0 6% 95%);

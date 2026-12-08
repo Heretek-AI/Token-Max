@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense } from 'react';
+import { useQueryState } from '../../hooks/useQueryState.js';
 import { LoadingSpinner } from '../shared/LoadingSpinner.js';
 
 const SessionReceipt = lazy(() => import('../../pages/SessionReceipt'));
@@ -18,7 +19,7 @@ const TOOLS = [
 ] as const;
 
 export function ToolsHub() {
-  const [active, setActive] = useState<string>('receipt');
+  const [active, setActive] = useQueryState<string>('tool', 'receipt');
   const tool = TOOLS.find((t) => t.id === active) ?? TOOLS[0];
   return (
     <div className="px-4 py-4">

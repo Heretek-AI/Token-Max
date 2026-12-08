@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { readShellParams } from '../hooks/useQueryState';
 import { useModels } from '../hooks/useModels';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import {
@@ -44,8 +45,8 @@ export default function ReasoningExploder() {
   const rawEffort = searchParams.get('effort') as ReasoningEffort;
   const initialEffort: ReasoningEffort = (rawEffort && REASONING_EFFORT_SPECS[rawEffort]) ? rawEffort : 'medium';
   const initialTurns = Math.min(3000, Math.max(100, Number(searchParams.get('turns')) || 800));
-  const initialCache = (Number(searchParams.get('cache')) || 0.75) as CacheRate;
-  const initialModel = searchParams.get('model') || 'anthropic/claude-sonnet-5';
+  const initialCache = (Number(searchParams.get('tool-cache')) || 0.75) as CacheRate;
+  const initialModel = searchParams.get('tool-model') || 'anthropic/claude-sonnet-5';
 
   const [effort, setEffort] = useState<ReasoningEffort>(initialEffort);
   const [turns, setTurns] = useState<number>(initialTurns);
@@ -70,11 +71,11 @@ export default function ReasoningExploder() {
 
   // Sync to URL
   const updateUrl = (newEffort: ReasoningEffort, newTurns: number, newCache: CacheRate, newModel: string) => {
-    const params = new URLSearchParams();
+    const params = readShellParams();
     params.set('effort', newEffort);
     params.set('turns', newTurns.toString());
-    params.set('cache', newCache.toString());
-    params.set('model', newModel);
+    params.set('tool-cache', newCache.toString());
+    params.set('tool-model', newModel);
     setSearchParams(params, { replace: true });
   };
 

@@ -33,15 +33,19 @@ function ResultsTab() {
   const activeSub = localSub ?? subtab;
   const filters: FilterState = { model, budget, cacheHit, peak: (peak === 'off-peak' || peak === 'peak' ? peak : 'auto'), tosSafe };
   const onFilters = (f: FilterState) => { setModel(f.model); setBudget(f.budget); setCacheHit(f.cacheHit); setPeak(f.peak); setTosSafe(f.tosSafe); };
+  const safeModel = (FLAGSHIP_MODELS as readonly string[]).includes(filters.model) ? filters.model : 'DeepSeek V4.1 Flash';
+  const safeCache = Math.min(1, Math.max(0, filters.cacheHit));
+  const safeBudget = Math.max(0, filters.budget);
+  const safeSub: SubTab = (SUBTABS as readonly string[]).includes(activeSub) ? activeSub : 'Overall';
   const rows = useMemo(() => {
     if (!catalog) return [];
-    return buildTierRows(catalog, filters.model, { cacheHitRate: filters.cacheHit, peakMode: filters.peak, budget: filters.budget, tosSafeOnly: filters.tosSafe });
-  }, [catalog, filters.model, filters.cacheHit, filters.peak, filters.budget, filters.tosSafe]);
+    return buildTierRows(catalog, safeModel, { cacheHitRate: safeCache, peakMode: filters.peak, budget: safeBudget, tosSafeOnly: filters.tosSafe });
+  }, [catalog, safeModel, safeCache, filters.peak, safeBudget, filters.tosSafe]);
   if (loading) return <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>;
   if (error || !catalog) return <p className="px-4 py-8 text-sm text-red-600">Failed to load catalog: {error}</p>;
   return (
     <div>
-      <FilterPills filters={filters} onChange={onFilters} models={[...FLAGSHIP_MODELS]} />
+      <FilterPills filters={{ ...filters, model: safeModel, cacheHit: safeCache, budget: safeBudget }} onChange={onFilters} models={[...FLAGSHIP_MODELS]} />
       <div className="flex gap-1 overflow-x-auto px-4" role="tablist" aria-label="Results views">
         {SUBTABS.map((t) => (
           <button key={t} type="button" role="tab" aria-selected={activeSub === t} className="tm-pill"
@@ -49,12 +53,12 @@ function ResultsTab() {
         ))}
       </div>
       <div className="px-4 py-4">
-        {activeSub === 'Overall' && <OverallBars rows={rows} />}
-        {activeSub === 'Performance' && <PerformanceBars rows={rows} />}
-        {activeSub === 'Cost' && <CostBars rows={rows} />}
-        {activeSub === 'Pareto' && <ParetoChart rows={rows} />}
-        {activeSub === 'Ranks' && <RankMatrix catalog={catalog} cacheHitRate={filters.cacheHit} peakMode={filters.peak} />}
-        {activeSub === 'Leaderboard' && <LeaderboardTable catalog={catalog} rows={rows} />}
+        {safeSub === 'Overall' && <OverallBars rows={rows} />}
+        {safeSub === 'Performance' && <PerformanceBars rows={rows} />}
+        {safeSub === 'Cost' && <CostBars rows={rows} />}
+        {safeSub === 'Pareto' && <ParetoChart rows={rows} />}
+        {safeSub === 'Ranks' && <RankMatrix catalog={catalog} cacheHitRate={safeCache} peakMode={filters.peak} />}
+        {safeSub === 'Leaderboard' && <LeaderboardTable catalog={catalog} rows={rows} />}
       </div>
     </div>
   );
@@ -63,7 +67,7 @@ function ResultsTab() {
 
 function Shell() {
   const [tab, setTab] = useQueryState<string>('tab', 'Results');
-  const { catalog } = useCatalog();
+  const { catalog, loading: catalogLoading, error: catalogError } = useCatalog();
   const active = (['Results', 'Optimizer', 'Limits & Burst', 'Tools', 'Method & FAQ'] as MainTab[]).includes(tab as MainTab) ? (tab as MainTab) : 'Results';
   return (
     <div className="min-h-screen">
@@ -71,10 +75,11 @@ function Shell() {
       <TabNav active={active} onChange={(t) => setTab(t)} />
       <main className="mx-auto max-w-7xl py-2">
         {active === 'Results' && <ResultsTab />}
-        {active === 'Optimizer' && (catalog ? <OptimizerTab catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
-        {active === 'Limits & Burst' && (catalog ? <BurstSimulatorV2 catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
+        {active === 'Optimizer' && (catalogError ? <p className="px-4 py-8 text-sm text-red-600">Failed to load catalog: {catalogError}</p> : catalog ? <OptimizerTab catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
+        {active === 'Limits & Burst' && (catalogError ? <p className="px-4 py-8 text-sm text-red-600">Failed to load catalog: {catalogError}</p> : catalog ? <BurstSimulatorV2 catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
         {active === 'Tools' && <ToolsHub />}
-        {active === 'Method & FAQ' && (catalog ? <MethodAndFaq catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
+        {active === 'Method & FAQ' && (catalogError ? <p className="px-4 py-8 text-sm text-red-600">Failed to load catalog: {catalogError}</p> : catalog ? <MethodAndFaq catalog={catalog} /> : <p className="px-4 py-8 text-sm tm-muted">Loading catalog…</p>)}
+        {catalogLoading && active !== 'Results' && <p className="px-4 pb-2 text-xs tm-muted">Loading catalog…</p>}
       </main>
       <footer className="border-t px-4 py-4 text-center text-xs tm-muted" style={{ borderColor: 'var(--tm-line)' }}>
         Token-Max v2 · data/providers + Zod schema are the single source of truth · verify prices at source before subscribing.

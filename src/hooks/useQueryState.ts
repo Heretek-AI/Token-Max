@@ -1,10 +1,24 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 /** Read the hash route's query string. */
 function readHashParams(): URLSearchParams {
   const hash = window.location.hash;
   const qStart = hash.indexOf('?');
   return new URLSearchParams(qStart >= 0 ? hash.slice(qStart + 1) : '');
+}
+
+/** Shell-owned param keys that legacy Tools pages must preserve on share writes. */
+export const SHELL_PARAM_KEYS = ['tab', 'sub', 'model', 'budget', 'cache', 'peak', 'tos', 'tool'] as const;
+
+/** Read current shell params (tab/sub/tool + Results filters) for preservation. */
+export function readShellParams(): URLSearchParams {
+  const all = readHashParams();
+  const out = new URLSearchParams();
+  for (const k of SHELL_PARAM_KEYS) {
+    const v = all.get(k);
+    if (v != null) out.set(k, v);
+  }
+  return out;
 }
 
 /** Write/patch hash query params (null removes) without adding history entries. */
@@ -74,6 +88,29 @@ export function useQueryState<T extends string | number | boolean>(
     },
     [key, storageKey, defaultValue]
   );
+
+  useEffect(() => {
+    const onPop = (): void => {
+      const raw = readHashParams().get(key);
+      if (raw == null || raw === '') return;
+      let next: T | undefined;
+      if (typeof defaultValue === 'number') {
+        const n = Number(raw);
+        next = Number.isFinite(n) ? (n as T) : undefined;
+      } else if (typeof defaultValue === 'boolean') {
+        next = (raw === 'true' || raw === '1') as T;
+      } else {
+        next = raw as T;
+      }
+      if (next !== undefined) setValue(next);
+    };
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', onPop);
+    };
+  }, [key, defaultValue]);
 
   return [value, update];
 }

@@ -26,7 +26,7 @@ export function RankMatrix({ catalog, cacheHitRate, peakMode }: Readonly<{ catal
           {tiers.map(([key, { label }]) => (
             <tr key={key} className="border-b" style={{ borderColor: 'var(--tm-line)' }}>
               <td className="py-1.5 pr-3 font-medium">{label}</td>
-              {FLAGSHIP_MODELS.map((m) => <td key={m} className={`py-1.5 pr-3 ${cellFor(m, key).startsWith('#1') ? 'tm-best' : ''}`}>{cellFor(m, key)}</td>)}
+              {FLAGSHIP_MODELS.map((m) => <td key={m} className={`py-1.5 pr-3 ${cellFor(m, key).startsWith('#1 ') || cellFor(m, key) === '#1' ? 'tm-best' : ''}`}>{cellFor(m, key)}</td>)}
             </tr>
           ))}
         </tbody>

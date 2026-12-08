@@ -49,14 +49,19 @@ export function LeaderboardTable({ catalog, rows }: Readonly<{ catalog: CatalogV
   }, [rows]);
   const bestRate = bestInColumn(rows, 'effectiveRate', true);
   const bestTokens = bestInColumn(rows, 'monthlyTokensM', false);
-  const bestCoding = bestInColumn(rows, 'codingIndex', false);
+  const codingValues = new Set(rows.map((r) => r.codingIndex).filter((v) => v != null));
+  const bestCoding = codingValues.size > 1 ? bestInColumn(rows, 'codingIndex', false) : new Set<string>();
   const sorted = [...rows].sort((a, b) => {
-    const av = a[sortKey] ?? Infinity; const bv = b[sortKey] ?? Infinity;
+    const av = a[sortKey]; const bv = b[sortKey];
+    if (av == null && bv == null) return 0;
+    if (av == null) return 1;
+    if (bv == null) return -1;
     return asc ? av - bv : bv - av;
   });
   const th = (label: string, key: SortKey) => (
-    <th className="cursor-pointer py-2 pr-3 text-left" aria-sort={sortKey === key ? (asc ? 'ascending' : 'descending') : undefined}
-      onClick={() => { if (sortKey === key) setAsc(!asc); else { setSortKey(key); setAsc(key === 'effectiveRate' || key === 'monthlyCost'); } }}>{label}{sortKey === key ? sortArrow(asc) : ''}</th>
+    <th scope="col" className="py-2 pr-3 text-left" aria-sort={sortKey === key ? (asc ? 'ascending' : 'descending') : undefined}>
+      <button type="button" className="cursor-pointer font-semibold" onClick={() => { if (sortKey === key) setAsc(!asc); else { setSortKey(key); setAsc(key === 'effectiveRate' || key === 'monthlyCost'); } }}>{label}{sortKey === key ? sortArrow(asc) : ''}</button>
+    </th>
   );
   return (
     <section>

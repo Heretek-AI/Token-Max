@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T02:17:24.014Z",
+  "generatedAt": "2026-12-08T03:25:18.771Z",
   "sources": {
     "providers": {
       "status": "ok",
-      "updatedAt": "2026-12-08T02:17:24.014Z",
+      "updatedAt": "2026-12-08T00:00:00.000Z",
       "itemCount": 34
     },
     "openrouter": {
       "status": "ok",
-      "updatedAt": "2026-12-08T02:17:24.014Z",
-      "itemCount": 470
+      "updatedAt": "2026-12-08T03:24:46.071Z",
+      "itemCount": 469
     },
     "benchmarks": {
       "status": "skipped",
-      "updatedAt": "2026-12-08T02:17:24.014Z",
+      "updatedAt": "2026-12-08T03:24:46.071Z",
       "itemCount": 36
     }
   },
@@ -792,6 +792,14 @@
               "training": true,
               "zdr": false,
               "temporary": true
+            },
+            {
+              "modelId": "subq-savant-1.4",
+              "modelName": "SubQ Savant 1.4",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
             }
           ],
           "models": [
@@ -967,6 +975,14 @@
             {
               "modelId": "glyph-cluster",
               "modelName": "Glyph Cluster",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            },
+            {
+              "modelId": "subq-savant-1.4",
+              "modelName": "SubQ Savant 1.4",
               "dailyRequestCap": null,
               "training": true,
               "zdr": false,
@@ -1185,6 +1201,14 @@
               "training": true,
               "zdr": false,
               "temporary": true
+            },
+            {
+              "modelId": "subq-savant-1.4",
+              "modelName": "SubQ Savant 1.4",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
             }
           ],
           "models": [
@@ -1291,9 +1315,6 @@
             "premiumUsd": 100
           },
           "modelAllowances": {
-            "5-hour-limit": 45,
-            "weekly-limit": 90,
-            "monthly-limit": 150,
             "tencent-hy4-flash": 150,
             "tencent-hy4": 150,
             "tencent-hy4-preview": 150,
@@ -1412,11 +1433,49 @@
             "resetMode": "rolling-from-first-use",
             "paygOverflowExempt": true
           },
-          "freeModels": [],
+          "freeModels": [
+            {
+              "modelId": "glyph-cluster",
+              "modelName": "Glyph Cluster",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            },
+            {
+              "modelId": "tinsel-alpha",
+              "modelName": "Tinsel Alpha",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            },
+            {
+              "modelId": "flint-1.1",
+              "modelName": "Flint 1.1",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            },
+            {
+              "modelId": "beam-1.0-contributor",
+              "modelName": "Beam 1.0 Contributor",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            },
+            {
+              "modelId": "subq-savant-1.4",
+              "modelName": "SubQ Savant 1.4",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            }
+          ],
           "models": [
-            "5-hour limit",
-            "Weekly limit",
-            "Monthly limit",
             "Glyph Cluster",
             "Tinsel Alpha",
             "Flint 1.1",
@@ -1544,9 +1603,6 @@
             "premiumUsd": 200
           },
           "modelAllowances": {
-            "5-hour-limit": 90,
-            "weekly-limit": 180,
-            "monthly-limit": 300,
             "tencent-hy4-flash": 300,
             "tencent-hy4": 300,
             "tencent-hy4-preview": 300,
@@ -1665,11 +1721,49 @@
             "resetMode": "rolling-from-first-use",
             "paygOverflowExempt": true
           },
-          "freeModels": [],
+          "freeModels": [
+            {
+              "modelId": "glyph-cluster",
+              "modelName": "Glyph Cluster",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            },
+            {
+              "modelId": "tinsel-alpha",
+              "modelName": "Tinsel Alpha",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            },
+            {
+              "modelId": "flint-1.1",
+              "modelName": "Flint 1.1",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            },
+            {
+              "modelId": "beam-1.0-contributor",
+              "modelName": "Beam 1.0 Contributor",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            },
+            {
+              "modelId": "subq-savant-1.4",
+              "modelName": "SubQ Savant 1.4",
+              "dailyRequestCap": null,
+              "training": true,
+              "zdr": false,
+              "temporary": true
+            }
+          ],
           "models": [
-            "5-hour limit",
-            "Weekly limit",
-            "Monthly limit",
             "Glyph Cluster",
             "Tinsel Alpha",
             "Flint 1.1",
@@ -5962,7 +6056,7 @@
       "provider": "stealth",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -5978,7 +6072,7 @@
       "provider": "qwen",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.06,
         "output": 0.36,
@@ -5994,7 +6088,7 @@
       "provider": "qwen",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.039,
         "output": 0.29,
@@ -6010,7 +6104,7 @@
       "provider": "minimax",
       "contextLength": 1000000,
       "maxOutput": 524288,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.7999999999999999,
         "output": 3.1,
@@ -6026,7 +6120,7 @@
       "provider": "~recursive",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -6042,7 +6136,7 @@
       "provider": "recursive",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -6058,7 +6152,7 @@
       "provider": "z-ai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 1.4,
         "output": 4.4,
@@ -6074,7 +6168,7 @@
       "provider": "amazon",
       "contextLength": 1048576,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 1,
         "output": 3,
@@ -6090,7 +6184,7 @@
       "provider": "scaledown",
       "contextLength": 1000000,
       "maxOutput": 900000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -6106,7 +6200,7 @@
       "provider": "~google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5,
         "output": 7.5,
@@ -6122,7 +6216,7 @@
       "provider": "~google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 20,
@@ -6138,7 +6232,7 @@
       "provider": "~google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 3,
         "output": 15,
@@ -6154,7 +6248,7 @@
       "provider": "~moonshotai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.2403,
         "output": 8.1523,
@@ -6170,7 +6264,7 @@
       "provider": "stepfun",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 1,
         "output": 2.7,
@@ -6186,7 +6280,7 @@
       "provider": "inclusionai",
       "contextLength": 131072,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.12,
         "output": 0.36,
@@ -6202,7 +6296,7 @@
       "provider": "inclusionai",
       "contextLength": 262144,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.5,
         "output": 1,
@@ -6218,7 +6312,7 @@
       "provider": "upstage",
       "contextLength": 524288,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.01,
         "output": 0.04,
@@ -6234,7 +6328,7 @@
       "provider": "upstage",
       "contextLength": 524288,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09,
         "output": 0.36,
@@ -6250,7 +6344,7 @@
       "provider": "xiaomi",
       "contextLength": 1048576,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.5,
         "output": 1,
@@ -6266,7 +6360,7 @@
       "provider": "thinkingmachines",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.02475,
         "output": 0.099,
@@ -6282,7 +6376,7 @@
       "provider": "thinkingmachines",
       "contextLength": 262144,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.024999999999999998,
         "output": 0.09999999999999999,
@@ -6298,7 +6392,7 @@
       "provider": "radixark",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.15,
         "output": 1.875,
@@ -6314,7 +6408,7 @@
       "provider": "mistralai",
       "contextLength": 128000,
       "maxOutput": 102400,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 6,
@@ -6330,7 +6424,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 3,
         "output": 15,
@@ -6346,7 +6440,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5,
         "output": 7.5,
@@ -6362,7 +6456,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 8,
         "output": 40,
@@ -6378,7 +6472,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 20,
@@ -6394,7 +6488,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 8,
         "output": 40,
@@ -6410,7 +6504,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 20,
@@ -6426,7 +6520,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -6442,7 +6536,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -6458,7 +6552,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -6474,7 +6568,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -6490,7 +6584,7 @@
       "provider": "tencent",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.07,
         "output": 0.28099999999999997,
@@ -6506,7 +6600,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.4249999999999998,
         "output": 4.2749999999999995,
@@ -6522,7 +6616,7 @@
       "provider": "inclusionai",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 0.8999999999999999,
@@ -6538,7 +6632,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5,
         "output": 7.5,
@@ -6554,7 +6648,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.75,
         "output": 3.75,
@@ -6570,7 +6664,7 @@
       "provider": "baidu",
       "contextLength": 1024000,
       "maxOutput": 921600,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.28,
         "output": 1.13,
@@ -6586,7 +6680,7 @@
       "provider": "baidu",
       "contextLength": 1024000,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.13,
         "output": 3.9400000000000004,
@@ -6602,7 +6696,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 20,
@@ -6618,7 +6712,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -6634,7 +6728,7 @@
       "provider": "thinkingmachines",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.15,
         "output": 0.5,
@@ -6650,7 +6744,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 8,
         "output": 40,
@@ -6666,7 +6760,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 20,
@@ -6682,7 +6776,7 @@
       "provider": "meta",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.5,
@@ -6698,7 +6792,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 8,
         "output": 40,
@@ -6714,7 +6808,7 @@
       "provider": "liquid",
       "contextLength": 262144,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.08,
         "output": 0.19999999999999998,
@@ -6730,7 +6824,7 @@
       "provider": "liquid",
       "contextLength": 262144,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -6746,7 +6840,7 @@
       "provider": "google",
       "contextLength": 131072,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5,
         "output": 9,
@@ -6762,7 +6856,7 @@
       "provider": "kt",
       "contextLength": 261795,
       "maxOutput": 235615,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 0.7999999999999999,
@@ -6778,7 +6872,7 @@
       "provider": "google",
       "contextLength": 131072,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5,
         "output": 9,
@@ -6794,7 +6888,7 @@
       "provider": "ricursiveai",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 0.6,
@@ -6810,7 +6904,7 @@
       "provider": "tencent",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.834,
         "output": 2.501,
@@ -6826,7 +6920,7 @@
       "provider": "motif-technologies",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 1.2,
@@ -6842,7 +6936,7 @@
       "provider": "z-ai",
       "contextLength": 1048576,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.37,
         "output": 1.25,
@@ -6858,7 +6952,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 12.5,
         "output": 75,
@@ -6874,7 +6968,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 10,
         "output": 50,
@@ -6890,7 +6984,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 10,
         "output": 50,
@@ -6906,7 +7000,7 @@
       "provider": "particle-ai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.07,
         "output": 0.5,
@@ -6922,7 +7016,7 @@
       "provider": "particle-ai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -6938,7 +7032,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -6954,7 +7048,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.5,
         "output": 2.5,
@@ -6970,7 +7064,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -6986,7 +7080,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.5,
         "output": 2.5,
@@ -7002,7 +7096,7 @@
       "provider": "moonshotai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.253,
         "output": 8.1,
@@ -7018,7 +7112,7 @@
       "provider": "moonshotai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.372,
         "output": 5.582999999999999,
@@ -7034,7 +7128,7 @@
       "provider": "minimax",
       "contextLength": 1048576,
       "maxOutput": 524288,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.15,
         "output": 0.6,
@@ -7050,7 +7144,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 384000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.02,
         "output": 0.19999999999999998,
@@ -7066,7 +7160,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.035,
         "output": 0.149,
@@ -7082,7 +7176,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 1.2,
@@ -7098,7 +7192,7 @@
       "provider": "elorian",
       "contextLength": 262144,
       "maxOutput": 256000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.6,
         "output": 3,
@@ -7114,7 +7208,7 @@
       "provider": "reflection",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 1,
@@ -7130,7 +7224,7 @@
       "provider": "prism-ml",
       "contextLength": 262144,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.08,
         "output": 0.13,
@@ -7146,7 +7240,7 @@
       "provider": "meta",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 1.25,
         "output": 4.25,
@@ -7162,7 +7256,7 @@
       "provider": "nvidia",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.15,
         "output": 0.47,
@@ -7178,7 +7272,7 @@
       "provider": "nvidia",
       "contextLength": 1000000,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -7194,10 +7288,10 @@
       "provider": "~unbiased",
       "contextLength": 262144,
       "maxOutput": null,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
-        "input": 0,
-        "output": 0,
+        "input": null,
+        "output": null,
         "cacheRead": null,
         "cacheWrite": null
       },
@@ -7210,7 +7304,7 @@
       "provider": "liquid",
       "contextLength": 128000,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.7,
@@ -7226,7 +7320,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 20,
@@ -7242,7 +7336,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -7258,7 +7352,7 @@
       "provider": "scaledown",
       "contextLength": 1000000,
       "maxOutput": 4000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.04,
         "output": 0,
@@ -7274,7 +7368,7 @@
       "provider": "scaledown",
       "contextLength": 1000000,
       "maxOutput": 900000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.04,
         "output": 0,
@@ -7290,7 +7384,7 @@
       "provider": "meta",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 20,
@@ -7306,7 +7400,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.5,
@@ -7322,7 +7416,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.25,
@@ -7338,7 +7432,7 @@
       "provider": "google",
       "contextLength": 65536,
       "maxOutput": 58982,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5,
         "output": 7.5,
@@ -7354,7 +7448,7 @@
       "provider": "mistralai",
       "contextLength": 1048576,
       "maxOutput": 262144,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.7,
         "output": 2.0999999999999996,
@@ -7370,7 +7464,7 @@
       "provider": "inclusionai",
       "contextLength": 1048576,
       "maxOutput": 262144,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 0.8999999999999999,
@@ -7386,7 +7480,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -7402,7 +7496,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -7418,7 +7512,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -7434,7 +7528,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -7450,7 +7544,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -7466,7 +7560,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -7482,7 +7576,7 @@
       "provider": "perceptron",
       "contextLength": 36864,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.15,
         "output": 1.5,
@@ -7498,7 +7592,7 @@
       "provider": "fireworks",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 3,
         "output": 15,
@@ -7514,7 +7608,7 @@
       "provider": "z-ai",
       "contextLength": 1000000,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.68,
         "output": 5.28,
@@ -7530,7 +7624,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 12,
@@ -7546,7 +7640,7 @@
       "provider": "aion-labs",
       "contextLength": 262144,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.7,
         "output": 1.4,
@@ -7562,7 +7656,7 @@
       "provider": "aion-labs",
       "contextLength": 262144,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 3,
         "output": 6,
@@ -7578,7 +7672,7 @@
       "provider": "cohere",
       "contextLength": 192000,
       "maxOutput": 64000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 1.5,
@@ -7594,7 +7688,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.5,
@@ -7610,7 +7704,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.25,
@@ -7626,7 +7720,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.5,
@@ -7642,7 +7736,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.25,
@@ -7658,7 +7752,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -7674,7 +7768,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -7690,7 +7784,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -7706,7 +7800,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -7722,7 +7816,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 20,
@@ -7738,7 +7832,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -7754,7 +7848,7 @@
       "provider": "xiaomi",
       "contextLength": 1048576,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4.35,
         "output": 8.7,
@@ -7770,7 +7864,7 @@
       "provider": "xiaomi",
       "contextLength": 1048576,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.14,
         "output": 0.28,
@@ -7786,7 +7880,7 @@
       "provider": "xiaomi",
       "contextLength": 1048576,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.435,
         "output": 0.87,
@@ -7802,7 +7896,7 @@
       "provider": "x-ai",
       "contextLength": 500000,
       "maxOutput": 450000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 6,
@@ -7818,7 +7912,7 @@
       "provider": "x-ai",
       "contextLength": 500000,
       "maxOutput": 450000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5999999999999999,
         "output": 4.8,
@@ -7834,7 +7928,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.15,
         "output": 0.47,
@@ -7850,7 +7944,7 @@
       "provider": "prism-ml",
       "contextLength": 262144,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.075,
         "output": 0.5,
@@ -7866,7 +7960,7 @@
       "provider": "z-ai",
       "contextLength": 1048576,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.37,
         "output": 1.25,
@@ -7882,7 +7976,7 @@
       "provider": "~deepseek",
       "contextLength": 1048576,
       "maxOutput": 393216,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.3,
         "output": 4.4,
@@ -7898,7 +7992,7 @@
       "provider": "~deepseek",
       "contextLength": 1048576,
       "maxOutput": 384000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.02,
         "output": 0.19999999999999998,
@@ -7914,7 +8008,7 @@
       "provider": "~deepseek",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.3,
         "output": 1.2,
@@ -7930,7 +8024,7 @@
       "provider": "inference-net",
       "contextLength": 128000,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.03,
         "output": 0.15,
@@ -7946,7 +8040,7 @@
       "provider": "inference-net",
       "contextLength": 128000,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.22999999999999998,
@@ -7962,7 +8056,7 @@
       "provider": "~openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 8,
         "output": 40,
@@ -7978,7 +8072,7 @@
       "provider": "~openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -7994,7 +8088,7 @@
       "provider": "~openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -8010,7 +8104,7 @@
       "provider": "~openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.5,
@@ -8026,7 +8120,7 @@
       "provider": "sakana",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 30,
@@ -8042,7 +8136,7 @@
       "provider": "sakana",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 6,
@@ -8058,7 +8152,7 @@
       "provider": "inclusionai",
       "contextLength": 131072,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.06,
         "output": 0.18,
@@ -8074,7 +8168,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.0503,
         "output": 0.48,
@@ -8090,7 +8184,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 384000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.15,
@@ -8106,7 +8200,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 10,
         "output": 50,
@@ -8122,15 +8216,15 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 25,
         "cacheRead": 0.5,
         "cacheWrite": 6.25
       },
-      "codingIndex": 75.7,
-      "intelligenceIndex": 45.8
+      "codingIndex": 75.9,
+      "intelligenceIndex": 52.4
     },
     {
       "id": "openai/gpt-6-astra-pro",
@@ -8138,7 +8232,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 10,
         "output": 50,
@@ -8154,7 +8248,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 25,
@@ -8170,7 +8264,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 6,
@@ -8186,7 +8280,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.15,
         "output": 3.45,
@@ -8202,7 +8296,7 @@
       "provider": "meta",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.19999999999999998,
@@ -8218,7 +8312,7 @@
       "provider": "meta",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 4.25,
@@ -8234,7 +8328,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.8250000000000001,
         "output": 4.125,
@@ -8250,15 +8344,15 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.375,
         "output": 1.875,
         "cacheRead": 0.0375,
         "cacheWrite": 0.0416666666666667
       },
-      "codingIndex": 73.5,
-      "intelligenceIndex": 33.5
+      "codingIndex": 76.3,
+      "intelligenceIndex": 40.9
     },
     {
       "id": "anthropic/claude-fable-5.1",
@@ -8266,7 +8360,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 10,
         "output": 50,
@@ -8282,7 +8376,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 25,
@@ -8298,7 +8392,7 @@
       "provider": "ibm-granite",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.06,
         "output": 0.15,
@@ -8314,7 +8408,7 @@
       "provider": "tencent",
       "contextLength": 1048576,
       "maxOutput": 262144,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.834,
         "output": 2.501,
@@ -8330,7 +8424,7 @@
       "provider": "~z-ai",
       "contextLength": 1048576,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.0399,
         "output": 0.0784,
@@ -8346,7 +8440,7 @@
       "provider": "~z-ai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.08,
         "output": 0.5,
@@ -8362,7 +8456,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.15,
         "output": 0.47,
@@ -8378,7 +8472,7 @@
       "provider": "z-ai",
       "contextLength": 1048576,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.0399,
         "output": 0.0784,
@@ -8394,7 +8488,7 @@
       "provider": "z-ai",
       "contextLength": 1048576,
       "maxOutput": 943717,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.023,
         "output": 0.068,
@@ -8410,7 +8504,7 @@
       "provider": "z-ai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.08,
         "output": 0.5,
@@ -8426,7 +8520,7 @@
       "provider": "meta",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.19999999999999998,
@@ -8442,7 +8536,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 262144,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.21559999999999999,
         "output": 0.6468,
@@ -8458,7 +8552,7 @@
       "provider": "tencent",
       "contextLength": 8192,
       "maxOutput": 4096,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.044,
         "output": 0.17700000000000002,
@@ -8474,7 +8568,7 @@
       "provider": "tencent",
       "contextLength": 8192,
       "maxOutput": 4096,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.074,
         "output": 0.295,
@@ -8490,7 +8584,7 @@
       "provider": "~z-ai",
       "contextLength": 1048576,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.2,
         "output": 4,
@@ -8506,7 +8600,7 @@
       "provider": "tencent",
       "contextLength": 8192,
       "maxOutput": 4096,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.074,
         "output": 0.295,
@@ -8522,7 +8616,7 @@
       "provider": "z-ai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.0697,
         "output": 1.4,
@@ -8538,7 +8632,7 @@
       "provider": "z-ai",
       "contextLength": 1048576,
       "maxOutput": 943717,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.28,
         "output": 1.249,
@@ -8554,7 +8648,7 @@
       "provider": "qwen",
       "contextLength": 1024000,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.06,
         "output": 1.96,
@@ -8570,7 +8664,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.16,
         "output": 2,
@@ -8586,7 +8680,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.75,
         "output": 3.75,
@@ -8602,7 +8696,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.375,
         "output": 1.875,
@@ -8618,7 +8712,7 @@
       "provider": "bytedance-seed",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.5,
         "output": 2.5,
@@ -8634,7 +8728,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 900000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 2,
         "output": 6,
@@ -8650,7 +8744,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 393216,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 4.4,
@@ -8666,7 +8760,7 @@
       "provider": "x-ai",
       "contextLength": 500000,
       "maxOutput": 450000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 6,
@@ -8682,7 +8776,7 @@
       "provider": "x-ai",
       "contextLength": 500000,
       "maxOutput": 450000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5999999999999999,
         "output": 4.8,
@@ -8698,7 +8792,7 @@
       "provider": "nvidia",
       "contextLength": 1048576,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.06,
         "output": 0.16,
@@ -8714,7 +8808,7 @@
       "provider": "nvidia",
       "contextLength": 1000000,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -8730,7 +8824,7 @@
       "provider": "sakana",
       "contextLength": 262144,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.9,
         "output": 6,
@@ -8746,7 +8840,7 @@
       "provider": "upstage",
       "contextLength": 524288,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.15,
         "output": 0.6,
@@ -8762,7 +8856,7 @@
       "provider": "meta",
       "contextLength": 131072,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 1.2,
@@ -8778,7 +8872,7 @@
       "provider": "meta",
       "contextLength": 131072,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.24,
         "output": 0.96,
@@ -8794,7 +8888,7 @@
       "provider": "meta",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 4.25,
@@ -8810,7 +8904,7 @@
       "provider": "~deepseek",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.0458,
         "output": 0.27,
@@ -8826,7 +8920,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 384000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.06,
         "output": 0.18,
@@ -8842,7 +8936,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 384000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.048,
         "output": 0.144,
@@ -8858,7 +8952,7 @@
       "provider": "thinkingmachines",
       "contextLength": 524288,
       "maxOutput": 262144,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.44999999999999996,
         "output": 1.2,
@@ -8874,7 +8968,7 @@
       "provider": "thinkingmachines",
       "contextLength": 524288,
       "maxOutput": 262144,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.36,
         "output": 0.96,
@@ -8890,7 +8984,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.03,
         "output": 0.13,
@@ -8906,7 +9000,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 25,
@@ -8922,7 +9016,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 12.5,
@@ -8938,7 +9032,7 @@
       "provider": "inclusionai",
       "contextLength": 262144,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.020999999999999998,
         "output": 0.063,
@@ -8954,7 +9048,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.75,
         "output": 3.75,
@@ -8970,7 +9064,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.375,
         "output": 1.875,
@@ -8986,7 +9080,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.3,
         "output": 2.5,
@@ -9002,7 +9096,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.15,
         "output": 1.25,
@@ -9018,7 +9112,7 @@
       "provider": "thinkingmachines",
       "contextLength": 1048576,
       "maxOutput": 471859,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 1,
         "output": 4.05,
@@ -9034,7 +9128,7 @@
       "provider": "moonshotai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.192,
         "output": 15.9,
@@ -9050,7 +9144,7 @@
       "provider": "moonshotai",
       "contextLength": 1048576,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 2.2800000000000002,
         "output": 11.399999999999999,
@@ -9066,7 +9160,7 @@
       "provider": "meta",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 4.25,
@@ -9082,7 +9176,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 1.2,
@@ -9098,7 +9192,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.6,
@@ -9114,7 +9208,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 1.2,
@@ -9130,7 +9224,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.6,
@@ -9146,7 +9240,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 12,
@@ -9162,7 +9256,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 6,
@@ -9178,7 +9272,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 12,
@@ -9194,7 +9288,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 6,
@@ -9210,7 +9304,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 30,
@@ -9226,7 +9320,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 15,
@@ -9242,7 +9336,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5.5,
         "output": 33,
@@ -9258,7 +9352,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 15,
@@ -9274,7 +9368,7 @@
       "provider": "x-ai",
       "contextLength": 500000,
       "maxOutput": 450000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 6,
@@ -9290,7 +9384,7 @@
       "provider": "~x-ai",
       "contextLength": 500000,
       "maxOutput": 450000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 6,
@@ -9306,7 +9400,7 @@
       "provider": "aion-labs",
       "contextLength": 131072,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.7,
         "output": 1.4,
@@ -9322,7 +9416,7 @@
       "provider": "aion-labs",
       "contextLength": 131072,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 3,
         "output": 6,
@@ -9338,7 +9432,7 @@
       "provider": "tencent",
       "contextLength": 262144,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.13199999999999998,
         "output": 0.5279999999999999,
@@ -9354,7 +9448,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -9370,7 +9464,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -9386,7 +9480,7 @@
       "provider": "google",
       "contextLength": 65536,
       "maxOutput": 58982,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.25,
         "output": 1.5,
@@ -9402,7 +9496,7 @@
       "provider": "sakana",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 30,
@@ -9418,7 +9512,7 @@
       "provider": "google",
       "contextLength": 131072,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.5,
         "output": 3,
@@ -9434,7 +9528,7 @@
       "provider": "google",
       "contextLength": 131072,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 12,
@@ -9450,7 +9544,7 @@
       "provider": "z-ai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.007,
         "output": 5.800000000000001,
@@ -9466,7 +9560,7 @@
       "provider": "z-ai",
       "contextLength": 1048576,
       "maxOutput": 65535,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.55,
         "output": 1.75,
@@ -9482,7 +9576,7 @@
       "provider": "moonshotai",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.63,
         "output": 3.5,
@@ -9498,7 +9592,7 @@
       "provider": "~anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 8,
         "output": 40,
@@ -9514,7 +9608,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 10,
         "output": 50,
@@ -9530,7 +9624,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 25,
@@ -9546,7 +9640,7 @@
       "provider": "nvidia",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.25,
         "output": 2,
@@ -9562,7 +9656,7 @@
       "provider": "nvidia",
       "contextLength": 1000000,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -9578,7 +9672,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.32,
         "output": 1.28,
@@ -9594,7 +9688,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.22999999999999998,
         "output": 0.9199999999999999,
@@ -9610,7 +9704,7 @@
       "provider": "minimax",
       "contextLength": 1048576,
       "maxOutput": 512000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 1.2,
@@ -9626,7 +9720,7 @@
       "provider": "minimax",
       "contextLength": 524288,
       "maxOutput": 512000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.224,
         "output": 0.88,
@@ -9642,7 +9736,7 @@
       "provider": "stepfun",
       "contextLength": 256000,
       "maxOutput": 230400,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 1.15,
@@ -9658,7 +9752,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 25,
@@ -9674,7 +9768,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 12.5,
@@ -9690,7 +9784,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.475,
         "output": 4.425,
@@ -9706,7 +9800,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5,
         "output": 9,
@@ -9722,7 +9816,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.75,
         "output": 4.5,
@@ -9738,7 +9832,7 @@
       "provider": "perceptron",
       "contextLength": 32768,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.15,
         "output": 1.5,
@@ -9754,7 +9848,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.25,
         "output": 1.5,
@@ -9770,7 +9864,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.125,
         "output": 0.75,
@@ -9786,7 +9880,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 30,
@@ -9802,7 +9896,7 @@
       "provider": "x-ai",
       "contextLength": 1000000,
       "maxOutput": 900000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 2.5,
@@ -9818,7 +9912,7 @@
       "provider": "x-ai",
       "contextLength": 1000000,
       "maxOutput": 900000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 2,
@@ -9834,7 +9928,7 @@
       "provider": "mistralai",
       "contextLength": 262144,
       "maxOutput": 209715,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 1.5,
         "output": 7.5,
@@ -9850,7 +9944,7 @@
       "provider": "mistralai",
       "contextLength": 262144,
       "maxOutput": 209715,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.75,
         "output": 3.75,
@@ -9866,7 +9960,7 @@
       "provider": "nvidia",
       "contextLength": 256000,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -9882,7 +9976,7 @@
       "provider": "~anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.5,
@@ -9898,7 +9992,7 @@
       "provider": "~openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.75,
         "output": 4.5,
@@ -9914,7 +10008,7 @@
       "provider": "~google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 20,
@@ -9930,7 +10024,7 @@
       "provider": "~moonshotai",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.1453,
         "output": 12.289399999999999,
@@ -9946,7 +10040,7 @@
       "provider": "~google",
       "contextLength": 1048576,
       "maxOutput": 943718,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5,
         "output": 7.5,
@@ -9962,7 +10056,7 @@
       "provider": "~anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 10,
@@ -9978,7 +10072,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.3,
         "output": 1.7999999999999998,
@@ -9994,7 +10088,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.1875,
         "output": 1.125,
@@ -10010,7 +10104,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.12,
         "output": 0.8999999999999999,
@@ -10026,7 +10120,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.25,
         "output": 2.43,
@@ -10042,7 +10136,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 30,
         "output": 180,
@@ -10058,7 +10152,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 15,
         "output": 90,
@@ -10074,7 +10168,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 30,
@@ -10090,7 +10184,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 15,
@@ -10106,7 +10200,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 393216,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.8899999999999999,
         "output": 1.5069,
@@ -10122,7 +10216,7 @@
       "provider": "deepseek",
       "contextLength": 1048576,
       "maxOutput": 393216,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.09,
         "output": 0.18,
@@ -10138,7 +10232,7 @@
       "provider": "openai",
       "contextLength": 272000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 8,
         "output": 15,
@@ -10154,7 +10248,7 @@
       "provider": "~anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 4,
         "output": 20,
@@ -10170,7 +10264,7 @@
       "provider": "moonshotai",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.95,
         "output": 4,
@@ -10186,7 +10280,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 25,
@@ -10202,7 +10296,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 12.5,
@@ -10218,7 +10312,7 @@
       "provider": "z-ai",
       "contextLength": 204800,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 1.4,
         "output": 4.4,
@@ -10234,7 +10328,7 @@
       "provider": "z-ai",
       "contextLength": 202752,
       "maxOutput": 65535,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.85,
         "output": 2.75,
@@ -10250,7 +10344,7 @@
       "provider": "google",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.04455,
         "output": 0.16335,
@@ -10266,7 +10360,7 @@
       "provider": "google",
       "contextLength": 262144,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -10282,7 +10376,7 @@
       "provider": "google",
       "contextLength": 262144,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.045,
         "output": 0.165,
@@ -10298,7 +10392,7 @@
       "provider": "google",
       "contextLength": 262144,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 0.39999999999999997,
@@ -10314,7 +10408,7 @@
       "provider": "google",
       "contextLength": 262144,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -10330,7 +10424,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.325,
         "output": 1.95,
@@ -10346,7 +10440,7 @@
       "provider": "z-ai",
       "contextLength": 202752,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.2,
         "output": 4,
@@ -10362,7 +10456,7 @@
       "provider": "x-ai",
       "contextLength": 2000000,
       "maxOutput": 1800000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 2.5,
@@ -10378,7 +10472,7 @@
       "provider": "x-ai",
       "contextLength": 2000000,
       "maxOutput": 1800000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 2.5,
@@ -10394,7 +10488,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -10410,7 +10504,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -10426,7 +10520,7 @@
       "provider": "rekaai",
       "contextLength": 16384,
       "maxOutput": 14745,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.09999999999999999,
@@ -10442,7 +10536,7 @@
       "provider": "minimax",
       "contextLength": 196608,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.6,
         "output": 1.7999999999999998,
@@ -10458,7 +10552,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 1.25,
@@ -10474,7 +10568,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.625,
@@ -10490,7 +10584,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.75,
         "output": 4.5,
@@ -10506,7 +10600,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.375,
         "output": 2.25,
@@ -10522,7 +10616,7 @@
       "provider": "mistralai",
       "contextLength": 262144,
       "maxOutput": 209715,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.15,
         "output": 0.6,
@@ -10538,7 +10632,7 @@
       "provider": "mistralai",
       "contextLength": 262144,
       "maxOutput": 209715,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.075,
         "output": 0.3,
@@ -10554,7 +10648,7 @@
       "provider": "z-ai",
       "contextLength": 202752,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.2,
         "output": 4,
@@ -10570,7 +10664,7 @@
       "provider": "nvidia",
       "contextLength": 262144,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.075,
         "output": 0.39999999999999997,
@@ -10586,7 +10680,7 @@
       "provider": "bytedance-seed",
       "contextLength": 262144,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.25,
         "output": 2,
@@ -10602,7 +10696,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 40960,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.08499999999999999,
         "output": 0.125,
@@ -10618,7 +10712,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 30,
         "output": 180,
@@ -10634,7 +10728,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 15,
         "output": 90,
@@ -10650,7 +10744,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 15,
@@ -10666,7 +10760,7 @@
       "provider": "openai",
       "contextLength": 1050000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 7.5,
@@ -10682,7 +10776,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.25,
         "output": 1.5,
@@ -10698,7 +10792,7 @@
       "provider": "bytedance-seed",
       "contextLength": 262144,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.39999999999999997,
@@ -10714,7 +10808,7 @@
       "provider": "google",
       "contextLength": 65536,
       "maxOutput": 58982,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.5,
         "output": 3,
@@ -10730,7 +10824,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 81920,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.14,
         "output": 1,
@@ -10746,7 +10840,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 81920,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.26,
         "output": 2.6,
@@ -10762,7 +10856,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.26,
         "output": 2.08,
@@ -10778,7 +10872,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.065,
         "output": 0.26,
@@ -10794,7 +10888,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 12,
@@ -10810,7 +10904,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.75,
         "output": 14,
@@ -10826,7 +10920,7 @@
       "provider": "aion-labs",
       "contextLength": 131072,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.7999999999999999,
         "output": 1.5999999999999999,
@@ -10842,7 +10936,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 12,
@@ -10858,7 +10952,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 6,
@@ -10874,7 +10968,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 3,
         "output": 15,
@@ -10890,7 +10984,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.5,
         "output": 7.5,
@@ -10906,7 +11000,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.26,
         "output": 1.56,
@@ -10922,7 +11016,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.5,
         "output": 3.5999999999999996,
@@ -10938,7 +11032,7 @@
       "provider": "minimax",
       "contextLength": 65536,
       "maxOutput": 58982,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 1.2,
@@ -10954,7 +11048,7 @@
       "provider": "z-ai",
       "contextLength": 204800,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 1,
         "output": 3.1999999999999997,
@@ -10970,7 +11064,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 25,
@@ -10986,7 +11080,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 12.5,
@@ -11002,7 +11096,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.12,
         "output": 0.7999999999999999,
@@ -11018,7 +11112,7 @@
       "provider": "moonshotai",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.5,
         "output": 2.5,
@@ -11034,7 +11128,7 @@
       "provider": "writer",
       "contextLength": 1040000,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.6,
         "output": 6,
@@ -11050,7 +11144,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 10,
@@ -11066,7 +11160,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.6,
         "output": 2.4,
@@ -11082,7 +11176,7 @@
       "provider": "z-ai",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.060500000000000005,
         "output": 0.39999999999999997,
@@ -11098,7 +11192,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.75,
         "output": 14,
@@ -11114,7 +11208,7 @@
       "provider": "z-ai",
       "contextLength": 202752,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.39999999999999997,
         "output": 1.75,
@@ -11130,7 +11224,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.5,
         "output": 3,
@@ -11146,7 +11240,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.25,
         "output": 1.5,
@@ -11162,7 +11256,7 @@
       "provider": "nvidia",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.06,
         "output": 0.24,
@@ -11178,7 +11272,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 32000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.75,
         "output": 14,
@@ -11194,7 +11288,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 21,
         "output": 168,
@@ -11210,7 +11304,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 10.5,
         "output": 84,
@@ -11226,7 +11320,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.75,
         "output": 14,
@@ -11242,7 +11336,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.875,
         "output": 7,
@@ -11258,7 +11352,7 @@
       "provider": "relace",
       "contextLength": 256000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 3,
@@ -11274,7 +11368,7 @@
       "provider": "z-ai",
       "contextLength": 131072,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 0.8999999999999999,
@@ -11290,7 +11384,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 10,
@@ -11306,7 +11400,7 @@
       "provider": "amazon",
       "contextLength": 1000000,
       "maxOutput": 65535,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.33,
         "output": 2.75,
@@ -11322,7 +11416,7 @@
       "provider": "mistralai",
       "contextLength": 262144,
       "maxOutput": 209715,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 0.19999999999999998,
@@ -11338,7 +11432,7 @@
       "provider": "mistralai",
       "contextLength": 262144,
       "maxOutput": 209715,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.15,
         "output": 0.15,
@@ -11354,7 +11448,7 @@
       "provider": "mistralai",
       "contextLength": 262144,
       "maxOutput": 209715,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.075,
         "output": 0.075,
@@ -11370,7 +11464,7 @@
       "provider": "mistralai",
       "contextLength": 131072,
       "maxOutput": 104857,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.09999999999999999,
@@ -11386,7 +11480,7 @@
       "provider": "mistralai",
       "contextLength": 262144,
       "maxOutput": 209715,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.5,
         "output": 1.5,
@@ -11402,7 +11496,7 @@
       "provider": "mistralai",
       "contextLength": 262144,
       "maxOutput": 209715,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.25,
         "output": 0.75,
@@ -11418,7 +11512,7 @@
       "provider": "deepseek",
       "contextLength": 163840,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.28,
         "output": 0.42,
@@ -11434,7 +11528,7 @@
       "provider": "anthropic",
       "contextLength": 200000,
       "maxOutput": 64000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 25,
@@ -11450,7 +11544,7 @@
       "provider": "anthropic",
       "contextLength": 200000,
       "maxOutput": 64000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 12.5,
@@ -11466,7 +11560,7 @@
       "provider": "google",
       "contextLength": 65536,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 12,
@@ -11482,7 +11576,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 10,
@@ -11498,7 +11592,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.625,
         "output": 5,
@@ -11514,7 +11608,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 10,
@@ -11530,27 +11624,11 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.25,
         "output": 2,
         "cacheRead": 0.03,
-        "cacheWrite": null
-      },
-      "codingIndex": null,
-      "intelligenceIndex": null
-    },
-    {
-      "id": "amazon/nova-premier-v1",
-      "name": "Amazon: Nova Premier 1.0",
-      "provider": "amazon",
-      "contextLength": 1000000,
-      "maxOutput": 32000,
-      "openWeights": null,
-      "pricing": {
-        "input": 2.5,
-        "output": 12.5,
-        "cacheRead": 0.625,
         "cacheWrite": null
       },
       "codingIndex": null,
@@ -11562,7 +11640,7 @@
       "provider": "perplexity",
       "contextLength": 200000,
       "maxOutput": 8000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 3,
         "output": 15,
@@ -11578,7 +11656,7 @@
       "provider": "mistralai",
       "contextLength": 32768,
       "maxOutput": 26214,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.3,
@@ -11594,7 +11672,7 @@
       "provider": "openai",
       "contextLength": 131072,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.16999999999999998,
         "output": 0.36,
@@ -11610,7 +11688,7 @@
       "provider": "anthropic",
       "contextLength": 200000,
       "maxOutput": 64000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 5,
@@ -11626,7 +11704,7 @@
       "provider": "anthropic",
       "contextLength": 200000,
       "maxOutput": 64000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.5,
         "output": 2.5,
@@ -11642,7 +11720,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.25,
         "output": 0.75,
@@ -11658,7 +11736,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 10,
         "output": 10,
@@ -11674,7 +11752,7 @@
       "provider": "google",
       "contextLength": 32768,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.3,
         "output": 2.5,
@@ -11690,7 +11768,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.15,
         "output": 0.6,
@@ -11706,7 +11784,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 15,
         "output": 120,
@@ -11722,7 +11800,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 7.5,
         "output": 60,
@@ -11738,7 +11816,7 @@
       "provider": "z-ai",
       "contextLength": 202752,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.5,
         "output": 2,
@@ -11754,7 +11832,7 @@
       "provider": "anthropic",
       "contextLength": 1000000,
       "maxOutput": 64000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 3,
         "output": 15,
@@ -11770,7 +11848,7 @@
       "provider": "deepseek",
       "contextLength": 163840,
       "maxOutput": 147456,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.27,
         "output": 0.41,
@@ -11786,7 +11864,7 @@
       "provider": "thedrummer",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 0.5,
@@ -11802,7 +11880,7 @@
       "provider": "relace",
       "contextLength": 256000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.85,
         "output": 1.25,
@@ -11818,7 +11896,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.21,
         "output": 1.9,
@@ -11834,7 +11912,7 @@
       "provider": "deepseek",
       "contextLength": 163840,
       "maxOutput": 147456,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.27,
         "output": 1,
@@ -11850,7 +11928,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.195,
         "output": 0.975,
@@ -11866,7 +11944,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 1.1,
@@ -11882,7 +11960,7 @@
       "provider": "nousresearch",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 1,
         "output": 3,
@@ -11898,7 +11976,7 @@
       "provider": "deepseek",
       "contextLength": 163840,
       "maxOutput": 147456,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.25,
         "output": 0.95,
@@ -11914,7 +11992,7 @@
       "provider": "z-ai",
       "contextLength": 65536,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.6,
         "output": 1.7999999999999998,
@@ -11930,7 +12008,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 10,
@@ -11946,7 +12024,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.625,
         "output": 5,
@@ -11962,7 +12040,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.25,
         "output": 2,
@@ -11978,7 +12056,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.125,
         "output": 1,
@@ -11994,7 +12072,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.39999999999999997,
@@ -12010,7 +12088,7 @@
       "provider": "openai",
       "contextLength": 400000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.024999999999999998,
         "output": 0.19999999999999998,
@@ -12026,7 +12104,7 @@
       "provider": "openai",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.09,
         "output": 0.36,
@@ -12042,7 +12120,7 @@
       "provider": "openai",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.0296,
         "output": 0.136,
@@ -12058,7 +12136,7 @@
       "provider": "openai",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.03,
         "output": 0.13,
@@ -12074,7 +12152,7 @@
       "provider": "openai",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.024,
         "output": 0.112,
@@ -12090,7 +12168,7 @@
       "provider": "anthropic",
       "contextLength": 200000,
       "maxOutput": 32000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 15,
         "output": 75,
@@ -12106,7 +12184,7 @@
       "provider": "anthropic",
       "contextLength": 200000,
       "maxOutput": 32000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 7.5,
         "output": 37.5,
@@ -12122,7 +12200,7 @@
       "provider": "mistralai",
       "contextLength": 256000,
       "maxOutput": 204800,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.3,
         "output": 0.8999999999999999,
@@ -12138,7 +12216,7 @@
       "provider": "mistralai",
       "contextLength": 256000,
       "maxOutput": 204800,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.15,
         "output": 0.44999999999999996,
@@ -12154,7 +12232,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.07,
         "output": 0.28,
@@ -12170,7 +12248,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 235929,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.3,
@@ -12186,7 +12264,7 @@
       "provider": "z-ai",
       "contextLength": 131072,
       "maxOutput": 98304,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.6,
         "output": 2.2,
@@ -12202,7 +12280,7 @@
       "provider": "z-ai",
       "contextLength": 131072,
       "maxOutput": 98304,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 1.1,
@@ -12218,7 +12296,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.3,
         "output": 1,
@@ -12234,7 +12312,7 @@
       "provider": "bytedance",
       "contextLength": 128000,
       "maxOutput": 2048,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.19999999999999998,
@@ -12250,7 +12328,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65535,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.39999999999999997,
@@ -12266,7 +12344,7 @@
       "provider": "qwen",
       "contextLength": 262144,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.14,
         "output": 0.7999999999999999,
@@ -12282,7 +12360,7 @@
       "provider": "cognitivecomputations",
       "contextLength": 128000,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 0.8999999999999999,
@@ -12298,7 +12376,7 @@
       "provider": "tngtech",
       "contextLength": 131072,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 1,
         "output": 2.625,
@@ -12314,7 +12392,7 @@
       "provider": "morph",
       "contextLength": 262144,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.8999999999999999,
         "output": 1.9,
@@ -12330,7 +12408,7 @@
       "provider": "morph",
       "contextLength": 262144,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.44999999999999996,
         "output": 0.95,
@@ -12346,7 +12424,7 @@
       "provider": "morph",
       "contextLength": 262144,
       "maxOutput": 131072,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.7999999999999999,
         "output": 1.2,
@@ -12362,7 +12440,7 @@
       "provider": "morph",
       "contextLength": 81920,
       "maxOutput": 38000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.39999999999999997,
         "output": 0.6,
@@ -12378,7 +12456,7 @@
       "provider": "mistralai",
       "contextLength": 131072,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.075,
         "output": 0.19999999999999998,
@@ -12394,7 +12472,7 @@
       "provider": "openai",
       "contextLength": 200000,
       "maxOutput": 100000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 20,
         "output": 80,
@@ -12410,7 +12488,7 @@
       "provider": "google",
       "contextLength": 1048576,
       "maxOutput": 65536,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 10,
@@ -12426,7 +12504,7 @@
       "provider": "deepseek",
       "contextLength": 163840,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.5,
         "output": 2.1500000000000004,
@@ -12442,7 +12520,7 @@
       "provider": "meta-llama",
       "contextLength": 163840,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.18,
         "output": 0.18,
@@ -12458,7 +12536,7 @@
       "provider": "qwen",
       "contextLength": 40960,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.12,
         "output": 0.5,
@@ -12474,7 +12552,7 @@
       "provider": "qwen",
       "contextLength": 40960,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.12,
         "output": 0.24,
@@ -12490,7 +12568,7 @@
       "provider": "qwen",
       "contextLength": 131072,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.08,
         "output": 0.28,
@@ -12506,7 +12584,7 @@
       "provider": "openai",
       "contextLength": 200000,
       "maxOutput": 100000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 8,
@@ -12522,7 +12600,7 @@
       "provider": "openai",
       "contextLength": 200000,
       "maxOutput": 100000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 4,
@@ -12538,7 +12616,7 @@
       "provider": "openai",
       "contextLength": 1047576,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 8,
@@ -12554,7 +12632,7 @@
       "provider": "openai",
       "contextLength": 1047576,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 4,
@@ -12570,7 +12648,7 @@
       "provider": "openai",
       "contextLength": 1047576,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.39999999999999997,
         "output": 1.5999999999999999,
@@ -12586,7 +12664,7 @@
       "provider": "openai",
       "contextLength": 1047576,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.19999999999999998,
         "output": 0.7999999999999999,
@@ -12602,7 +12680,7 @@
       "provider": "openai",
       "contextLength": 1047576,
       "maxOutput": 942818,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.39999999999999997,
@@ -12618,7 +12696,7 @@
       "provider": "meta-llama",
       "contextLength": 524288,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.35,
         "output": 1,
@@ -12634,7 +12712,7 @@
       "provider": "meta-llama",
       "contextLength": 1310720,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.3,
@@ -12650,7 +12728,7 @@
       "provider": "deepseek",
       "contextLength": 163840,
       "maxOutput": 147456,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.25,
         "output": 1,
@@ -12666,7 +12744,7 @@
       "provider": "mistralai",
       "contextLength": 128000,
       "maxOutput": 102400,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.351,
         "output": 0.5549999999999999,
@@ -12682,7 +12760,7 @@
       "provider": "google",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.04,
         "output": 0.049999999999999996,
@@ -12698,7 +12776,7 @@
       "provider": "google",
       "contextLength": 131072,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.15,
@@ -12714,7 +12792,7 @@
       "provider": "cohere",
       "contextLength": 256000,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 2.5,
         "output": 10,
@@ -12730,7 +12808,7 @@
       "provider": "rekaai",
       "contextLength": 65536,
       "maxOutput": 58982,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.09999999999999999,
         "output": 0.19999999999999998,
@@ -12746,7 +12824,7 @@
       "provider": "google",
       "contextLength": 131072,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.08,
         "output": 0.16,
@@ -12762,7 +12840,7 @@
       "provider": "thedrummer",
       "contextLength": 32768,
       "maxOutput": 29491,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.55,
         "output": 0.7999999999999999,
@@ -12778,7 +12856,7 @@
       "provider": "perplexity",
       "contextLength": 128000,
       "maxOutput": 115200,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 8,
@@ -12794,7 +12872,7 @@
       "provider": "perplexity",
       "contextLength": 200000,
       "maxOutput": 8000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 3,
         "output": 15,
@@ -12810,7 +12888,7 @@
       "provider": "perplexity",
       "contextLength": 128000,
       "maxOutput": 115200,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2,
         "output": 8,
@@ -12826,7 +12904,7 @@
       "provider": "aion-labs",
       "contextLength": 32768,
       "maxOutput": 29491,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.7999999999999999,
         "output": 1.5999999999999999,
@@ -12842,7 +12920,7 @@
       "provider": "qwen",
       "contextLength": 128000,
       "maxOutput": 115200,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.7999999999999999,
         "output": 1,
@@ -12858,7 +12936,7 @@
       "provider": "qwen",
       "contextLength": 1000000,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.26,
         "output": 0.78,
@@ -12874,7 +12952,7 @@
       "provider": "mistralai",
       "contextLength": 32768,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.08,
@@ -12890,7 +12968,7 @@
       "provider": "perplexity",
       "contextLength": 127072,
       "maxOutput": 114364,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1,
         "output": 1,
@@ -12906,7 +12984,7 @@
       "provider": "microsoft",
       "contextLength": 16384,
       "maxOutput": 14745,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.07,
         "output": 0.14,
@@ -12922,7 +13000,7 @@
       "provider": "deepseek",
       "contextLength": 163840,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.32,
         "output": 0.8899999999999999,
@@ -12938,7 +13016,7 @@
       "provider": "cohere",
       "contextLength": 128000,
       "maxOutput": 4000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.0375,
         "output": 0.15,
@@ -12954,7 +13032,7 @@
       "provider": "meta-llama",
       "contextLength": 131072,
       "maxOutput": 32768,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.59,
         "output": 0.7899999999999999,
@@ -12970,7 +13048,7 @@
       "provider": "amazon",
       "contextLength": 300000,
       "maxOutput": 5120,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.06,
         "output": 0.24,
@@ -12986,7 +13064,7 @@
       "provider": "amazon",
       "contextLength": 128000,
       "maxOutput": 5120,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.035,
         "output": 0.14,
@@ -13002,7 +13080,7 @@
       "provider": "amazon",
       "contextLength": 300000,
       "maxOutput": 5120,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.7999999999999999,
         "output": 3.1999999999999997,
@@ -13018,7 +13096,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 10,
@@ -13034,7 +13112,7 @@
       "provider": "qwen",
       "contextLength": 32768,
       "maxOutput": 29491,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.66,
         "output": 1,
@@ -13050,7 +13128,7 @@
       "provider": "thedrummer",
       "contextLength": 1024000,
       "maxOutput": 819200,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.39999999999999997,
         "output": 0.39999999999999997,
@@ -13066,7 +13144,7 @@
       "provider": "meta-llama",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.33,
@@ -13082,7 +13160,7 @@
       "provider": "qwen",
       "contextLength": 32768,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.36,
         "output": 0.39999999999999997,
@@ -13098,7 +13176,7 @@
       "provider": "cohere",
       "contextLength": 128000,
       "maxOutput": 4000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.15,
         "output": 0.6,
@@ -13114,7 +13192,7 @@
       "provider": "cohere",
       "contextLength": 128000,
       "maxOutput": 4000,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 2.5,
         "output": 10,
@@ -13130,7 +13208,7 @@
       "provider": "sao10k",
       "contextLength": 8192,
       "maxOutput": 7372,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.04,
         "output": 0.049999999999999996,
@@ -13146,7 +13224,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 10,
@@ -13162,7 +13240,7 @@
       "provider": "meta-llama",
       "contextLength": 131072,
       "maxOutput": 8192,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.72,
         "output": 0.72,
@@ -13178,7 +13256,7 @@
       "provider": "meta-llama",
       "contextLength": 131072,
       "maxOutput": 117964,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.049999999999999996,
         "output": 0.08,
@@ -13194,7 +13272,7 @@
       "provider": "mistralai",
       "contextLength": 131072,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.029,
         "output": 0.03,
@@ -13210,7 +13288,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.15,
         "output": 0.6,
@@ -13226,7 +13304,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.15,
         "output": 0.6,
@@ -13242,7 +13320,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0.075,
         "output": 0.3,
@@ -13258,7 +13336,7 @@
       "provider": "google",
       "contextLength": 8192,
       "maxOutput": 2048,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.65,
         "output": 0.65,
@@ -13274,7 +13352,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 2.5,
         "output": 10,
@@ -13290,7 +13368,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 4096,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 5,
         "output": 15,
@@ -13306,7 +13384,7 @@
       "provider": "openai",
       "contextLength": 128000,
       "maxOutput": 16384,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 1.25,
         "output": 5,
@@ -13322,7 +13400,7 @@
       "provider": "gryphe",
       "contextLength": 4096,
       "maxOutput": 3686,
-      "openWeights": null,
+      "openWeights": true,
       "pricing": {
         "input": 0.08,
         "output": 0.11,
@@ -13338,10 +13416,10 @@
       "provider": "openrouter",
       "contextLength": 2000000,
       "maxOutput": null,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
-        "input": 0,
-        "output": 0,
+        "input": null,
+        "output": null,
         "cacheRead": null,
         "cacheWrite": null
       },
@@ -13354,10 +13432,10 @@
       "provider": "openrouter",
       "contextLength": 2000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
-        "input": 0,
-        "output": 0,
+        "input": null,
+        "output": null,
         "cacheRead": null,
         "cacheWrite": null
       },
@@ -13370,10 +13448,10 @@
       "provider": "typesafe",
       "contextLength": 1000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
-        "input": 0,
-        "output": 0,
+        "input": null,
+        "output": null,
         "cacheRead": null,
         "cacheWrite": null
       },
@@ -13386,10 +13464,10 @@
       "provider": "nvidia",
       "contextLength": 1000000,
       "maxOutput": null,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
-        "input": 0,
-        "output": 0,
+        "input": null,
+        "output": null,
         "cacheRead": null,
         "cacheWrite": null
       },
@@ -13402,10 +13480,10 @@
       "provider": "openrouter",
       "contextLength": 2000000,
       "maxOutput": 128000,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
-        "input": 0,
-        "output": 0,
+        "input": null,
+        "output": null,
         "cacheRead": null,
         "cacheWrite": null
       },
@@ -13418,10 +13496,10 @@
       "provider": "openrouter",
       "contextLength": 1000000,
       "maxOutput": null,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
-        "input": 0,
-        "output": 0,
+        "input": null,
+        "output": null,
         "cacheRead": null,
         "cacheWrite": null
       },
@@ -13434,10 +13512,10 @@
       "provider": "openrouter",
       "contextLength": 2000000,
       "maxOutput": null,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
-        "input": 0,
-        "output": 0,
+        "input": null,
+        "output": null,
         "cacheRead": null,
         "cacheWrite": null
       },
@@ -13450,7 +13528,7 @@
       "provider": "openrouter",
       "contextLength": 200000,
       "maxOutput": null,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
         "input": 0,
         "output": 0,
@@ -13466,10 +13544,10 @@
       "provider": "openrouter",
       "contextLength": 128000,
       "maxOutput": null,
-      "openWeights": null,
+      "openWeights": false,
       "pricing": {
-        "input": 0,
-        "output": 0,
+        "input": null,
+        "output": null,
         "cacheRead": null,
         "cacheWrite": null
       },
