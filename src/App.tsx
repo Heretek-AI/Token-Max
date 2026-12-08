@@ -24,7 +24,7 @@ type SubTab = (typeof SUBTABS)[number];
 function ResultsTab() {
   const { catalog, loading, error } = useCatalog();
   const [subtab, setSubtab] = useQueryState<SubTab>('sub', 'Overall');
-  const [model, setModel] = useQueryState<string>('model', 'DeepSeek V4.1 Flash');
+  const [model, setModel] = useQueryState<string>('model', 'GLM-5.3 Flash');
   const [budget, setBudget] = useQueryState<number>('budget', 200);
   const [cacheHit, setCacheHit] = useQueryState<number>('cache', 0.75);
   const [peak, setPeak] = useQueryState<string>('peak', 'auto');
@@ -33,7 +33,7 @@ function ResultsTab() {
   const activeSub = localSub ?? subtab;
   const filters: FilterState = { model, budget, cacheHit, peak: (peak === 'off-peak' || peak === 'peak' ? peak : 'auto'), tosSafe };
   const onFilters = (f: FilterState) => { setModel(f.model); setBudget(f.budget); setCacheHit(f.cacheHit); setPeak(f.peak); setTosSafe(f.tosSafe); };
-  const safeModel = (FLAGSHIP_MODELS as readonly string[]).includes(filters.model) ? filters.model : 'DeepSeek V4.1 Flash';
+  const safeModel = (FLAGSHIP_MODELS as readonly string[]).includes(filters.model) ? filters.model : 'GLM-5.3 Flash';
   const safeCache = Math.min(1, Math.max(0, filters.cacheHit));
   const safeBudget = Math.max(0, filters.budget);
   const safeSub: SubTab = (SUBTABS as readonly string[]).includes(activeSub) ? activeSub : 'Overall';
@@ -45,6 +45,11 @@ function ResultsTab() {
   if (error || !catalog) return <p className="px-4 py-8 text-sm text-red-600">Failed to load catalog: {error}</p>;
   return (
     <div>
+      <div className="px-4 pt-4">
+        <h1 className="text-xl font-bold">Which coding plan gives you the most tokens per dollar?</h1>
+        <p className="tm-muted mt-1 text-sm">Same models, real published prices and allowances. Pick a model, set your budget, and compare every plan on equal footing.{' '}
+          <button type="button" className="underline" onClick={() => setSubtab('Leaderboard')}>See the full leaderboard</button></p>
+      </div>
       <FilterPills filters={{ ...filters, model: safeModel, cacheHit: safeCache, budget: safeBudget }} onChange={onFilters} models={[...FLAGSHIP_MODELS]} />
       <div className="flex gap-1 overflow-x-auto px-4" role="tablist" aria-label="Results views">
         {SUBTABS.map((t) => (
