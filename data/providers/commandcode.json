@@ -12,7 +12,7 @@
     "https://commandcode.ai/moat/models"
   ],
   "syncMode": "scraper",
-  "lastVerified": "2026-12-08",
+  "lastVerified": "2026-12-09",
   "stackingPolicy": "prohibited",
   "stackingPolicyNote": "Terms: \"One account per person. You may not register, operate, or control more than one account... Creating, operating, or controlling multiple accounts is a material breach.\"",
   "dataTraining": "No training on your code",
@@ -74,6 +74,7 @@
         "qwen-3.8-flash": 6,
         "glm-5.3-flashx": 6,
         "deepseek-v4-flash-vision-exp": 6,
+        "muse-ember-1.1": 6,
         "muse-ember": 6,
         "muse-spark-1.3-contributor": 6,
         "muse-spark-1.2-contributor": 6,
@@ -99,8 +100,16 @@
       },
       "freeModels": [
         {
-          "modelId": "tinsel-alpha",
-          "modelName": "Tinsel Alpha",
+          "modelId": "muse-ember-1.1",
+          "modelName": "Muse Ember 1.1",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "crux-alpha",
+          "modelName": "Crux Alpha",
           "dailyRequestCap": null,
           "training": true,
           "zdr": false,
@@ -125,14 +134,6 @@
         {
           "modelId": "glyph-cluster",
           "modelName": "Glyph Cluster",
-          "dailyRequestCap": null,
-          "training": true,
-          "zdr": false,
-          "temporary": true
-        },
-        {
-          "modelId": "subq-savant-1.4",
-          "modelName": "SubQ Savant 1.4",
           "dailyRequestCap": null,
           "training": true,
           "zdr": false,
@@ -181,6 +182,7 @@
         "Qwen 3.8 Flash",
         "GLM-5.3 FlashX",
         "DeepSeek V4 Flash Vision (exp)",
+        "Muse Ember 1.1",
         "Muse Ember",
         "Muse Spark 1.3 Contributor",
         "Muse Spark 1.2 Contributor",
@@ -251,6 +253,7 @@
         "deepseek-v4-flash-vision-exp": 20,
         "deepseek-v4-flash-fast": 20,
         "deepseek-v4.1-flash-ultrafast": 20,
+        "muse-ember-1.1": 20,
         "muse-ember": 20,
         "muse-spark-1.3": 20,
         "muse-spark-1.3-contributor": 20,
@@ -286,8 +289,16 @@
       },
       "freeModels": [
         {
-          "modelId": "tinsel-alpha",
-          "modelName": "Tinsel Alpha",
+          "modelId": "muse-ember-1.1",
+          "modelName": "Muse Ember 1.1",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "crux-alpha",
+          "modelName": "Crux Alpha",
           "dailyRequestCap": null,
           "training": true,
           "zdr": false,
@@ -312,14 +323,6 @@
         {
           "modelId": "glyph-cluster",
           "modelName": "Glyph Cluster",
-          "dailyRequestCap": null,
-          "training": true,
-          "zdr": false,
-          "temporary": true
-        },
-        {
-          "modelId": "subq-savant-1.4",
-          "modelName": "SubQ Savant 1.4",
           "dailyRequestCap": null,
           "training": true,
           "zdr": false,
@@ -374,6 +377,7 @@
         "DeepSeek V4 Flash Vision (exp)",
         "DeepSeek V4 Flash Fast",
         "DeepSeek V4.1 Flash Ultrafast",
+        "Muse Ember 1.1",
         "Muse Ember",
         "Muse Spark 1.3",
         "Muse Spark 1.3 Contributor",
@@ -473,6 +477,7 @@
         "deepseek-v4-flash-vision-exp": 30,
         "deepseek-v4-flash-fast": 30,
         "deepseek-v4.1-flash-ultrafast": 30,
+        "muse-ember-1.1": 30,
         "muse-ember": 30,
         "muse-spark-1.3": 30,
         "muse-spark-1.3-contributor": 30,
@@ -508,8 +513,16 @@
       },
       "freeModels": [
         {
-          "modelId": "tinsel-alpha",
-          "modelName": "Tinsel Alpha",
+          "modelId": "muse-ember-1.1",
+          "modelName": "Muse Ember 1.1",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
+          "modelId": "crux-alpha",
+          "modelName": "Crux Alpha",
           "dailyRequestCap": null,
           "training": true,
           "zdr": false,
@@ -534,14 +547,6 @@
         {
           "modelId": "glyph-cluster",
           "modelName": "Glyph Cluster",
-          "dailyRequestCap": null,
-          "training": true,
-          "zdr": false,
-          "temporary": true
-        },
-        {
-          "modelId": "subq-savant-1.4",
-          "modelName": "SubQ Savant 1.4",
           "dailyRequestCap": null,
           "training": true,
           "zdr": false,
@@ -615,6 +620,7 @@
         "DeepSeek V4 Flash Vision (exp)",
         "DeepSeek V4 Flash Fast",
         "DeepSeek V4.1 Flash Ultrafast",
+        "Muse Ember 1.1",
         "Muse Ember",
         "Muse Spark 1.3",
         "Muse Spark 1.3 Contributor",
@@ -743,6 +749,7 @@
         "gemini-3.1-flash-lite": 100,
         "fugu-ultra": 100,
         "muse-wonder": 100,
+        "muse-ember-1.1": 150,
         "muse-ember": 150,
         "muse-spark-1.3": 150,
         "muse-spark-1.3-contributor": 150,
@@ -755,6 +762,7 @@
         "grok-4.5": 150,
         "mistral-large-4": 150,
         "ergo-1.0": 150,
+        "subq-savant-1.4": 150,
         "inkling-2-small": 150,
         "inkling-2-mini": 150,
         "inkling": 150,
@@ -780,8 +788,8 @@
           "temporary": true
         },
         {
-          "modelId": "tinsel-alpha",
-          "modelName": "Tinsel Alpha",
+          "modelId": "crux-alpha",
+          "modelName": "Crux Alpha",
           "dailyRequestCap": null,
           "training": true,
           "zdr": false,
@@ -804,6 +812,14 @@
           "temporary": true
         },
         {
+          "modelId": "muse-ember-1.1",
+          "modelName": "Muse Ember 1.1",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
           "modelId": "subq-savant-1.4",
           "modelName": "SubQ Savant 1.4",
           "dailyRequestCap": null,
@@ -814,9 +830,10 @@
       ],
       "models": [
         "Glyph Cluster",
-        "Tinsel Alpha",
+        "Crux Alpha",
         "Flint 1.1",
         "Beam 1.0 Contributor",
+        "Muse Ember 1.1",
         "Tencent Hy4 Flash",
         "Tencent Hy4",
         "Tencent Hy4 Preview",
@@ -908,6 +925,7 @@
         "Gemini 3.1 Flash Lite",
         "Fugu Ultra",
         "Muse Wonder",
+        "Muse Ember 1.1",
         "Muse Ember",
         "Muse Spark 1.3",
         "Muse Spark 1.3 Contributor",
@@ -920,6 +938,7 @@
         "Grok 4.5",
         "Mistral Large 4",
         "Ergo 1.0",
+        "SubQ Savant 1.4",
         "SubQ Savant 1.4",
         "Inkling 2 Small",
         "Inkling 2 Mini",
@@ -1031,6 +1050,7 @@
         "gemini-3.1-flash-lite": 200,
         "fugu-ultra": 200,
         "muse-wonder": 200,
+        "muse-ember-1.1": 300,
         "muse-ember": 300,
         "muse-spark-1.3": 300,
         "muse-spark-1.3-contributor": 300,
@@ -1043,6 +1063,7 @@
         "grok-4.5": 300,
         "mistral-large-4": 300,
         "ergo-1.0": 300,
+        "subq-savant-1.4": 300,
         "inkling-2-small": 300,
         "inkling-2-mini": 300,
         "inkling": 300,
@@ -1068,8 +1089,8 @@
           "temporary": true
         },
         {
-          "modelId": "tinsel-alpha",
-          "modelName": "Tinsel Alpha",
+          "modelId": "crux-alpha",
+          "modelName": "Crux Alpha",
           "dailyRequestCap": null,
           "training": true,
           "zdr": false,
@@ -1092,6 +1113,14 @@
           "temporary": true
         },
         {
+          "modelId": "muse-ember-1.1",
+          "modelName": "Muse Ember 1.1",
+          "dailyRequestCap": null,
+          "training": true,
+          "zdr": false,
+          "temporary": true
+        },
+        {
           "modelId": "subq-savant-1.4",
           "modelName": "SubQ Savant 1.4",
           "dailyRequestCap": null,
@@ -1102,9 +1131,10 @@
       ],
       "models": [
         "Glyph Cluster",
-        "Tinsel Alpha",
+        "Crux Alpha",
         "Flint 1.1",
         "Beam 1.0 Contributor",
+        "Muse Ember 1.1",
         "Tencent Hy4 Flash",
         "Tencent Hy4",
         "Tencent Hy4 Preview",
@@ -1196,6 +1226,7 @@
         "Gemini 3.1 Flash Lite",
         "Fugu Ultra",
         "Muse Wonder",
+        "Muse Ember 1.1",
         "Muse Ember",
         "Muse Spark 1.3",
         "Muse Spark 1.3 Contributor",
@@ -1208,6 +1239,7 @@
         "Grok 4.5",
         "Mistral Large 4",
         "Ergo 1.0",
+        "SubQ Savant 1.4",
         "SubQ Savant 1.4",
         "Inkling 2 Small",
         "Inkling 2 Mini",
@@ -1391,9 +1423,10 @@
         "Step 5",
         "Ergo 1.0",
         "Glyph Cluster",
-        "Tinsel Alpha",
+        "Crux Alpha",
         "Flint 1.1",
         "Beam 1.0 Contributor",
+        "Muse Ember 1.1",
         "Tencent Hy4 Flash",
         "Tencent Hy4",
         "Tencent Hy4 Preview",
@@ -1475,6 +1508,7 @@
         "Gemini 3.1 Flash Lite",
         "Fugu Ultra",
         "Muse Wonder",
+        "Muse Ember 1.1",
         "Muse Ember",
         "Muse Spark 1.3",
         "Muse Spark 1.3 Contributor",
@@ -1486,6 +1520,7 @@
         "Grok 4.6",
         "Grok 4.5",
         "Mistral Large 4",
+        "SubQ Savant 1.4",
         "SubQ Savant 1.4",
         "Inkling 2 Mini",
         "Inkling",
