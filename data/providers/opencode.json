@@ -8,7 +8,7 @@
     "https://opencode.ai/go"
   ],
   "syncMode": "api",
-  "lastVerified": "2026-12-08",
+  "lastVerified": "2026-12-14",
   "stackingPolicy": "prohibited",
   "stackingPolicyNote": "Terms of Service: prohibits users who \"create, maintain, or use multiple accounts to circumvent usage limits, access restrictions, billing obligations... or any other restriction or policy.\"",
   "dataTraining": "Zero data retention (0 days) on most models; 30 days on Grok 4.6 & GPT-5.6 Luna; Muse Spark Contributor trains on code",
@@ -51,7 +51,7 @@
       "poolArchitecture": "shared-proportional",
       "monthlyCreditsUsd": null,
       "modelAllowances": {
-        "deepseek-v4.1-flash-1017": 100,
+        "deepseek-v4.1-flash-1214": 100,
         "deepseek-v4-pro": 15,
         "glm-5.3": 200,
         "grok-4.7": 15,
@@ -111,10 +111,18 @@
           "training": false,
           "zdr": false,
           "temporary": true
+        },
+        {
+          "modelId": "muse-ember-1.1-free",
+          "modelName": "Muse Ember 1.1 Free",
+          "dailyRequestCap": null,
+          "training": false,
+          "zdr": false,
+          "temporary": true
         }
       ],
       "models": [
-        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4.1 Flash 1214",
         "DeepSeek V4 Pro",
         "GLM-5.3",
         "Grok 4.7",
@@ -143,7 +151,7 @@
         "MiniMax M4"
       ],
       "peakSchedules": {
-        "deepseek-v4.1-flash-1017": {
+        "deepseek-v4.1-flash-1214": {
           "days": [
             "mon",
             "tue",
@@ -185,7 +193,7 @@
         }
       },
       "modelPricing": {
-        "deepseek-v4.1-flash-1017": {
+        "deepseek-v4.1-flash-1214": {
           "input": 0.15,
           "output": 0.6,
           "cacheRead": 0.003,
@@ -364,6 +372,12 @@
           "output": 0,
           "cacheRead": 0,
           "cacheWrite": null
+        },
+        "muse-ember-1.1-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
         }
       },
       "notes": "One shared proportional meter: sum(listCost_i / allowance_i) <= 1. Per-model monthly dollar allowances live-synced from opencode.ai Go API."
@@ -374,7 +388,7 @@
       "poolArchitecture": "shared-proportional",
       "monthlyCreditsUsd": null,
       "modelAllowances": {
-        "deepseek-v4.1-flash-1017": 200,
+        "deepseek-v4.1-flash-1214": 200,
         "deepseek-v4-pro": 60,
         "glm-5.3": 400,
         "grok-4.7": 60,
@@ -434,10 +448,18 @@
           "training": false,
           "zdr": false,
           "temporary": true
+        },
+        {
+          "modelId": "muse-ember-1.1-free",
+          "modelName": "Muse Ember 1.1 Free",
+          "dailyRequestCap": null,
+          "training": false,
+          "zdr": false,
+          "temporary": true
         }
       ],
       "models": [
-        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4.1 Flash 1214",
         "DeepSeek V4 Pro",
         "GLM-5.3",
         "Grok 4.7",
@@ -466,7 +488,7 @@
         "MiniMax M4"
       ],
       "peakSchedules": {
-        "deepseek-v4.1-flash-1017": {
+        "deepseek-v4.1-flash-1214": {
           "days": [
             "mon",
             "tue",
@@ -508,7 +530,7 @@
         }
       },
       "modelPricing": {
-        "deepseek-v4.1-flash-1017": {
+        "deepseek-v4.1-flash-1214": {
           "input": 0.15,
           "output": 0.6,
           "cacheRead": 0.003,
@@ -687,6 +709,12 @@
           "output": 0,
           "cacheRead": 0,
           "cacheWrite": null
+        },
+        "muse-ember-1.1-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
         }
       },
       "notes": "Go Plus shared proportional allowances (go-plus key)."
@@ -697,7 +725,7 @@
       "poolArchitecture": "shared-proportional",
       "monthlyCreditsUsd": null,
       "modelAllowances": {
-        "deepseek-v4.1-flash-1017": 105,
+        "deepseek-v4.1-flash-1214": 105,
         "deepseek-v4-pro": 20,
         "glm-5.3": 205,
         "grok-4.7": 20,
@@ -757,10 +785,18 @@
           "training": false,
           "zdr": false,
           "temporary": true
+        },
+        {
+          "modelId": "muse-ember-1.1-free",
+          "modelName": "Muse Ember 1.1 Free",
+          "dailyRequestCap": null,
+          "training": false,
+          "zdr": false,
+          "temporary": true
         }
       ],
       "models": [
-        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4.1 Flash 1214",
         "DeepSeek V4 Pro",
         "GLM-5.3",
         "Grok 4.7",
@@ -789,7 +825,7 @@
         "MiniMax M4"
       ],
       "peakSchedules": {
-        "deepseek-v4.1-flash-1017": {
+        "deepseek-v4.1-flash-1214": {
           "days": [
             "mon",
             "tue",
@@ -831,7 +867,7 @@
         }
       },
       "modelPricing": {
-        "deepseek-v4.1-flash-1017": {
+        "deepseek-v4.1-flash-1214": {
           "input": 0.15,
           "output": 0.6,
           "cacheRead": 0.003,
@@ -1006,6 +1042,12 @@
           "cacheWrite": null
         },
         "subq-savant-1.4-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        },
+        "muse-ember-1.1-free": {
           "input": 0,
           "output": 0,
           "cacheRead": 0,
@@ -1052,10 +1094,18 @@
           "training": false,
           "zdr": false,
           "temporary": true
+        },
+        {
+          "modelId": "muse-ember-1.1-free",
+          "modelName": "Muse Ember 1.1 Free",
+          "dailyRequestCap": null,
+          "training": false,
+          "zdr": false,
+          "temporary": true
         }
       ],
       "models": [
-        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4.1 Flash 1214",
         "DeepSeek V4 Pro",
         "GLM-5.3",
         "Grok 4.7",
@@ -1084,7 +1134,7 @@
         "MiniMax M4"
       ],
       "peakSchedules": {
-        "deepseek-v4.1-flash-1017": {
+        "deepseek-v4.1-flash-1214": {
           "days": [
             "mon",
             "tue",
@@ -1126,7 +1176,7 @@
         }
       },
       "modelPricing": {
-        "deepseek-v4.1-flash-1017": {
+        "deepseek-v4.1-flash-1214": {
           "input": 0.15,
           "output": 0.6,
           "cacheRead": 0.003,
@@ -1301,6 +1351,12 @@
           "cacheWrite": null
         },
         "subq-savant-1.4-free": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": null
+        },
+        "muse-ember-1.1-free": {
           "input": 0,
           "output": 0,
           "cacheRead": 0,
