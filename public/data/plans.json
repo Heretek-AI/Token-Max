@@ -655,7 +655,7 @@
       "https://commandcode.ai/moat/models"
     ],
     "syncMode": "scraper",
-    "lastVerified": "2026-12-08",
+    "lastVerified": "2026-12-16",
     "stackingPolicy": "prohibited",
     "stackingPolicyNote": "Terms: \"One account per person. You may not register, operate, or control more than one account... Creating, operating, or controlling multiple accounts is a material breach.\"",
     "dataTraining": "No training on your code",
@@ -676,10 +676,10 @@
         "poolArchitecture": "shared-proportional",
         "monthlyCreditsUsd": 10,
         "modelAllowances": {
+          "deepseek-v4.1-flash-1214": 10,
           "deepseek-v4.1-flash": 10,
           "glm-5.2": 10,
           "tencent-hy3": 10,
-          "qwen-3.8-27b": 10,
           "qwen-3.7-max": 10,
           "qwen-3.7-plus": 10,
           "qwen-3.6-plus": 10,
@@ -696,10 +696,11 @@
           "deepseek-v4-flash": 6,
           "deepseek-v4.1-flash-fast": 6,
           "gpt-5.6-luna": 6,
+          "qwen-3.8-27b": 6,
+          "kimi-k3.1-pro": 6,
           "ling-3.1-flash": 6,
           "ling-3.1-flash-1019": 6,
           "deepseek-v4-pro": 6,
-          "kimi-k3.1-pro": 6,
           "mistral-large-4": 6,
           "ergo-1.0": 6,
           "gpt-6-luna": 6,
@@ -717,6 +718,7 @@
           "qwen-3.8-flash": 6,
           "glm-5.3-flashx": 6,
           "deepseek-v4-flash-vision-exp": 6,
+          "muse-ember-1.1": 6,
           "muse-ember": 6,
           "muse-spark-1.3-contributor": 6,
           "muse-spark-1.2-contributor": 6,
@@ -733,17 +735,17 @@
           "nemotron-3.5-super-vl": 6
         },
         "rollingWindows": {
-          "fiveHourFraction": 0.2,
-          "fiveHourUsd": 2,
-          "weeklyFraction": 0.5,
-          "weeklyUsd": 5,
+          "fiveHourFraction": 0.3,
+          "fiveHourUsd": 3,
+          "weeklyFraction": 0.6,
+          "weeklyUsd": 6,
           "resetMode": "rolling-from-first-use",
           "paygOverflowExempt": true
         },
         "freeModels": [
           {
-            "modelId": "tinsel-alpha",
-            "modelName": "Tinsel Alpha",
+            "modelId": "crux-alpha",
+            "modelName": "Crux Alpha",
             "dailyRequestCap": null,
             "training": true,
             "zdr": false,
@@ -772,21 +774,13 @@
             "training": true,
             "zdr": false,
             "temporary": true
-          },
-          {
-            "modelId": "subq-savant-1.4",
-            "modelName": "SubQ Savant 1.4",
-            "dailyRequestCap": null,
-            "training": true,
-            "zdr": false,
-            "temporary": true
           }
         ],
         "models": [
+          "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash (latest)",
           "GLM-5.2",
           "Tencent Hy3",
-          "Qwen 3.8 27B",
           "Qwen 3.7 Max",
           "Qwen 3.7 Plus",
           "Qwen 3.6 Plus",
@@ -803,10 +797,11 @@
           "DeepSeek V4 Flash (latest)",
           "DeepSeek V4.1 Flash Fast (latest)",
           "GPT-5.6 Luna",
+          "Qwen 3.8 27B",
+          "Kimi K3.1 Pro",
           "Ling 3.1 Flash",
           "Ling 3.1 Flash 1019",
           "DeepSeek V4 Pro (latest)",
-          "Kimi K3.1 Pro",
           "Mistral Large 4",
           "Ergo 1.0",
           "GPT-6 Luna",
@@ -824,6 +819,7 @@
           "Qwen 3.8 Flash",
           "GLM-5.3 FlashX",
           "DeepSeek V4 Flash Vision (exp)",
+          "Muse Ember 1.1",
           "Muse Ember",
           "Muse Spark 1.3 Contributor",
           "Muse Spark 1.2 Contributor",
@@ -847,19 +843,20 @@
         "poolArchitecture": "shared-proportional",
         "monthlyCreditsUsd": 100,
         "modelAllowances": {
+          "deepseek-v4.1-flash-1214": 100,
           "deepseek-v4.1-flash": 100,
           "glm-5.3-flash": 100,
           "ling-3.1-flash": 100,
           "ling-3.1-flash-1019": 100,
           "glm-5.2": 70,
           "tencent-hy3": 70,
-          "qwen-3.8-27b": 70,
           "glm-5.3": 70,
           "deepseek-v4-flash": 60,
-          "deepseek-v4.1-flash-fast": 60,
           "kimi-k2.7-code": 60,
+          "kimi-k3.1-pro": 50,
           "longcat-2.0": 50,
           "minimax-m3": 47,
+          "deepseek-v4.1-flash-fast": 45,
           "gemini-3.8-flash": 40,
           "qwen-3.7-max": 33,
           "qwen-3.7-plus": 33,
@@ -868,9 +865,9 @@
           "gpt-5.6-luna": 20,
           "qwen-3.8-max": 20,
           "deepseek-v4-pro": 20,
+          "qwen-3.8-27b": 15,
           "claude-sonnet-5.5": 10,
           "claude-haiku-5.5": 20,
-          "kimi-k3.1-pro": 20,
           "kimi-k3": 20,
           "mistral-large-4": 20,
           "ergo-1.0": 20,
@@ -893,7 +890,8 @@
           "glm-5.3-flashx": 20,
           "deepseek-v4-flash-vision-exp": 20,
           "deepseek-v4-flash-fast": 20,
-          "deepseek-v4.1-flash-ultrafast": 20,
+          "deepseek-v4.1-flash-ultrafast": 10,
+          "muse-ember-1.1": 20,
           "muse-ember": 20,
           "muse-spark-1.3": 20,
           "muse-spark-1.3-contributor": 20,
@@ -929,8 +927,8 @@
         },
         "freeModels": [
           {
-            "modelId": "tinsel-alpha",
-            "modelName": "Tinsel Alpha",
+            "modelId": "crux-alpha",
+            "modelName": "Crux Alpha",
             "dailyRequestCap": null,
             "training": true,
             "zdr": false,
@@ -959,30 +957,23 @@
             "training": true,
             "zdr": false,
             "temporary": true
-          },
-          {
-            "modelId": "subq-savant-1.4",
-            "modelName": "SubQ Savant 1.4",
-            "dailyRequestCap": null,
-            "training": true,
-            "zdr": false,
-            "temporary": true
           }
         ],
         "models": [
+          "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash (latest)",
           "GLM-5.3 Flash",
           "Ling 3.1 Flash",
           "Ling 3.1 Flash 1019",
           "GLM-5.2",
           "Tencent Hy3",
-          "Qwen 3.8 27B",
           "GLM-5.3",
           "DeepSeek V4 Flash (latest)",
-          "DeepSeek V4.1 Flash Fast (latest)",
           "Kimi K2.7 Code",
+          "Kimi K3.1 Pro",
           "LongCat 2.0",
           "MiniMax M3",
+          "DeepSeek V4.1 Flash Fast (latest)",
           "Gemini 3.8 Flash",
           "Qwen 3.7 Max",
           "Qwen 3.7 Plus",
@@ -991,9 +982,9 @@
           "GPT-5.6 Luna",
           "Qwen 3.8 Max",
           "DeepSeek V4 Pro (latest)",
+          "Qwen 3.8 27B",
           "Claude Sonnet 5.5",
           "Claude Haiku 5.5",
-          "Kimi K3.1 Pro",
           "Kimi K3",
           "Mistral Large 4",
           "Ergo 1.0",
@@ -1017,6 +1008,7 @@
           "DeepSeek V4 Flash Vision (exp)",
           "DeepSeek V4 Flash Fast",
           "DeepSeek V4.1 Flash Ultrafast",
+          "Muse Ember 1.1",
           "Muse Ember",
           "Muse Spark 1.3",
           "Muse Spark 1.3 Contributor",
@@ -1050,19 +1042,20 @@
         "poolArchitecture": "shared-proportional",
         "monthlyCreditsUsd": 110,
         "modelAllowances": {
+          "deepseek-v4.1-flash-1214": 110,
           "deepseek-v4.1-flash": 110,
           "glm-5.3-flash": 110,
           "ling-3.1-flash": 110,
           "ling-3.1-flash-1019": 110,
           "glm-5.2": 80,
           "tencent-hy3": 80,
-          "qwen-3.8-27b": 80,
           "glm-5.3": 80,
           "deepseek-v4-flash": 70,
-          "deepseek-v4.1-flash-fast": 70,
           "kimi-k2.7-code": 70,
+          "kimi-k3.1-pro": 60,
           "longcat-2.0": 60,
           "minimax-m3": 57,
+          "deepseek-v4.1-flash-fast": 55,
           "gemini-3.8-flash": 50,
           "qwen-3.7-max": 43,
           "qwen-3.7-plus": 43,
@@ -1071,6 +1064,7 @@
           "gpt-5.6-luna": 30,
           "qwen-3.8-max": 30,
           "deepseek-v4-pro": 30,
+          "qwen-3.8-27b": 25,
           "claude-sonnet-5.5": 20,
           "claude-sonnet-5": 20,
           "claude-sonnet-4.6": 20,
@@ -1092,7 +1086,6 @@
           "gemini-3.5-flash-lite": 20,
           "gemini-3.1-flash-lite": 20,
           "muse-spark-1.1": 20,
-          "kimi-k3.1-pro": 30,
           "kimi-k3": 30,
           "mistral-large-4": 30,
           "ergo-1.0": 30,
@@ -1115,7 +1108,8 @@
           "glm-5.3-flashx": 30,
           "deepseek-v4-flash-vision-exp": 30,
           "deepseek-v4-flash-fast": 30,
-          "deepseek-v4.1-flash-ultrafast": 30,
+          "deepseek-v4.1-flash-ultrafast": 20,
+          "muse-ember-1.1": 30,
           "muse-ember": 30,
           "muse-spark-1.3": 30,
           "muse-spark-1.3-contributor": 30,
@@ -1151,8 +1145,8 @@
         },
         "freeModels": [
           {
-            "modelId": "tinsel-alpha",
-            "modelName": "Tinsel Alpha",
+            "modelId": "crux-alpha",
+            "modelName": "Crux Alpha",
             "dailyRequestCap": null,
             "training": true,
             "zdr": false,
@@ -1181,30 +1175,23 @@
             "training": true,
             "zdr": false,
             "temporary": true
-          },
-          {
-            "modelId": "subq-savant-1.4",
-            "modelName": "SubQ Savant 1.4",
-            "dailyRequestCap": null,
-            "training": true,
-            "zdr": false,
-            "temporary": true
           }
         ],
         "models": [
+          "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash (latest)",
           "GLM-5.3 Flash",
           "Ling 3.1 Flash",
           "Ling 3.1 Flash 1019",
           "GLM-5.2",
           "Tencent Hy3",
-          "Qwen 3.8 27B",
           "GLM-5.3",
           "DeepSeek V4 Flash (latest)",
-          "DeepSeek V4.1 Flash Fast (latest)",
           "Kimi K2.7 Code",
+          "Kimi K3.1 Pro",
           "LongCat 2.0",
           "MiniMax M3",
+          "DeepSeek V4.1 Flash Fast (latest)",
           "Gemini 3.8 Flash",
           "Qwen 3.7 Max",
           "Qwen 3.7 Plus",
@@ -1213,6 +1200,7 @@
           "GPT-5.6 Luna",
           "Qwen 3.8 Max",
           "DeepSeek V4 Pro (latest)",
+          "Qwen 3.8 27B",
           "Claude Sonnet 5.5",
           "Claude Sonnet 5",
           "Claude Sonnet 4.6",
@@ -1234,7 +1222,6 @@
           "Gemini 3.5 Flash Lite",
           "Gemini 3.1 Flash Lite",
           "Muse Spark 1.1",
-          "Kimi K3.1 Pro",
           "Kimi K3",
           "Mistral Large 4",
           "Ergo 1.0",
@@ -1258,6 +1245,7 @@
           "DeepSeek V4 Flash Vision (exp)",
           "DeepSeek V4 Flash Fast",
           "DeepSeek V4.1 Flash Ultrafast",
+          "Muse Ember 1.1",
           "Muse Ember",
           "Muse Spark 1.3",
           "Muse Spark 1.3 Contributor",
@@ -1295,6 +1283,7 @@
           "premiumUsd": 100
         },
         "modelAllowances": {
+          "deepseek-v4.1-flash-1214": 150,
           "tencent-hy4-flash": 150,
           "tencent-hy4": 150,
           "tencent-hy4-preview": 150,
@@ -1362,6 +1351,7 @@
           "claude-haiku-5.5": 150,
           "claude-haiku-4.5": 100,
           "gpt-6-astra": 100,
+          "gpt-6.3-astra": 100,
           "gpt-6.2-astra": 100,
           "gpt-6.2-sol": 100,
           "gpt-6.1-sol": 100,
@@ -1386,6 +1376,7 @@
           "gemini-3.1-flash-lite": 100,
           "fugu-ultra": 100,
           "muse-wonder": 100,
+          "muse-ember-1.1": 150,
           "muse-ember": 150,
           "muse-spark-1.3": 150,
           "muse-spark-1.3-contributor": 150,
@@ -1398,6 +1389,7 @@
           "grok-4.5": 150,
           "mistral-large-4": 150,
           "ergo-1.0": 150,
+          "subq-savant-1.4": 150,
           "inkling-2-small": 150,
           "inkling-2-mini": 150,
           "inkling": 150,
@@ -1423,8 +1415,8 @@
             "temporary": true
           },
           {
-            "modelId": "tinsel-alpha",
-            "modelName": "Tinsel Alpha",
+            "modelId": "crux-alpha",
+            "modelName": "Crux Alpha",
             "dailyRequestCap": null,
             "training": true,
             "zdr": false,
@@ -1456,8 +1448,9 @@
           }
         ],
         "models": [
+          "DeepSeek V4.1 Flash 1214",
           "Glyph Cluster",
-          "Tinsel Alpha",
+          "Crux Alpha",
           "Flint 1.1",
           "Beam 1.0 Contributor",
           "Tencent Hy4 Flash",
@@ -1527,6 +1520,7 @@
           "Claude Haiku 5.5",
           "Claude Haiku 4.5",
           "GPT-6 Astra",
+          "GPT-6.3 Astra",
           "GPT-6.2 Astra",
           "GPT-6.2 Sol",
           "GPT-6.1 Sol",
@@ -1551,6 +1545,7 @@
           "Gemini 3.1 Flash Lite",
           "Fugu Ultra",
           "Muse Wonder",
+          "Muse Ember 1.1",
           "Muse Ember",
           "Muse Spark 1.3",
           "Muse Spark 1.3 Contributor",
@@ -1563,6 +1558,7 @@
           "Grok 4.5",
           "Mistral Large 4",
           "Ergo 1.0",
+          "SubQ Savant 1.4",
           "SubQ Savant 1.4",
           "Inkling 2 Small",
           "Inkling 2 Mini",
@@ -1583,6 +1579,7 @@
           "premiumUsd": 200
         },
         "modelAllowances": {
+          "deepseek-v4.1-flash-1214": 300,
           "tencent-hy4-flash": 300,
           "tencent-hy4": 300,
           "tencent-hy4-preview": 300,
@@ -1650,6 +1647,7 @@
           "claude-haiku-5.5": 300,
           "claude-haiku-4.5": 200,
           "gpt-6-astra": 200,
+          "gpt-6.3-astra": 200,
           "gpt-6.2-astra": 200,
           "gpt-6.2-sol": 200,
           "gpt-6.1-sol": 200,
@@ -1674,6 +1672,7 @@
           "gemini-3.1-flash-lite": 200,
           "fugu-ultra": 200,
           "muse-wonder": 200,
+          "muse-ember-1.1": 300,
           "muse-ember": 300,
           "muse-spark-1.3": 300,
           "muse-spark-1.3-contributor": 300,
@@ -1686,6 +1685,7 @@
           "grok-4.5": 300,
           "mistral-large-4": 300,
           "ergo-1.0": 300,
+          "subq-savant-1.4": 300,
           "inkling-2-small": 300,
           "inkling-2-mini": 300,
           "inkling": 300,
@@ -1711,8 +1711,8 @@
             "temporary": true
           },
           {
-            "modelId": "tinsel-alpha",
-            "modelName": "Tinsel Alpha",
+            "modelId": "crux-alpha",
+            "modelName": "Crux Alpha",
             "dailyRequestCap": null,
             "training": true,
             "zdr": false,
@@ -1744,8 +1744,9 @@
           }
         ],
         "models": [
+          "DeepSeek V4.1 Flash 1214",
           "Glyph Cluster",
-          "Tinsel Alpha",
+          "Crux Alpha",
           "Flint 1.1",
           "Beam 1.0 Contributor",
           "Tencent Hy4 Flash",
@@ -1815,6 +1816,7 @@
           "Claude Haiku 5.5",
           "Claude Haiku 4.5",
           "GPT-6 Astra",
+          "GPT-6.3 Astra",
           "GPT-6.2 Astra",
           "GPT-6.2 Sol",
           "GPT-6.1 Sol",
@@ -1839,6 +1841,7 @@
           "Gemini 3.1 Flash Lite",
           "Fugu Ultra",
           "Muse Wonder",
+          "Muse Ember 1.1",
           "Muse Ember",
           "Muse Spark 1.3",
           "Muse Spark 1.3 Contributor",
@@ -1851,6 +1854,7 @@
           "Grok 4.5",
           "Mistral Large 4",
           "Ergo 1.0",
+          "SubQ Savant 1.4",
           "SubQ Savant 1.4",
           "Inkling 2 Small",
           "Inkling 2 Mini",
@@ -1947,6 +1951,16 @@
               "offPeakOnly": false
             },
             {
+              "modelId": "kimi-k3.1-pro",
+              "modelName": "Kimi K3.1 Pro",
+              "discountPct": 50,
+              "memberInput": 1,
+              "memberOutput": 5,
+              "directInput": 2,
+              "directOutput": 10,
+              "offPeakOnly": false
+            },
+            {
               "modelId": "kimi-k3",
               "modelName": "Kimi K3",
               "discountPct": 40,
@@ -1974,16 +1988,6 @@
               "memberOutput": 0.6,
               "directInput": 0.3,
               "directOutput": 1,
-              "offPeakOnly": false
-            },
-            {
-              "modelId": "kimi-k3.1-pro",
-              "modelName": "Kimi K3.1 Pro",
-              "discountPct": 30,
-              "memberInput": 1.4,
-              "memberOutput": 7,
-              "directInput": 2,
-              "directOutput": 10,
               "offPeakOnly": false
             },
             {
@@ -2026,15 +2030,15 @@
           "DeepSeek V4.1 Flash",
           "Ling 3.1 Flash 1019",
           "Ling 3.1 Flash",
+          "Kimi K3.1 Pro",
           "Kimi K3",
           "GLM-5.3 FlashX",
           "Inkling 2 Small",
-          "Kimi K3.1 Pro",
           "GLM-5.4",
           "Step 5",
           "Ergo 1.0",
           "Glyph Cluster",
-          "Tinsel Alpha",
+          "Crux Alpha",
           "Flint 1.1",
           "Beam 1.0 Contributor",
           "Tencent Hy4 Flash",
@@ -2094,6 +2098,7 @@
           "Claude Haiku 5.5",
           "Claude Haiku 4.5",
           "GPT-6 Astra",
+          "GPT-6.3 Astra",
           "GPT-6.2 Astra",
           "GPT-6.2 Sol",
           "GPT-6.1 Sol",
@@ -2118,6 +2123,7 @@
           "Gemini 3.1 Flash Lite",
           "Fugu Ultra",
           "Muse Wonder",
+          "Muse Ember 1.1",
           "Muse Ember",
           "Muse Spark 1.3",
           "Muse Spark 1.3 Contributor",
@@ -2129,6 +2135,7 @@
           "Grok 4.6",
           "Grok 4.5",
           "Mistral Large 4",
+          "SubQ Savant 1.4",
           "SubQ Savant 1.4",
           "Inkling 2 Mini",
           "Inkling",
@@ -4032,7 +4039,7 @@
       "https://opencode.ai/go"
     ],
     "syncMode": "api",
-    "lastVerified": "2026-12-08",
+    "lastVerified": "2026-12-16",
     "stackingPolicy": "prohibited",
     "stackingPolicyNote": "Terms of Service: prohibits users who \"create, maintain, or use multiple accounts to circumvent usage limits, access restrictions, billing obligations... or any other restriction or policy.\"",
     "dataTraining": "Zero data retention (0 days) on most models; 30 days on Grok 4.6 & GPT-5.6 Luna; Muse Spark Contributor trains on code",
@@ -4075,12 +4082,10 @@
         "poolArchitecture": "shared-proportional",
         "monthlyCreditsUsd": null,
         "modelAllowances": {
-          "deepseek-v4.1-flash-1017": 100,
+          "deepseek-v4.1-flash-1214": 100,
           "deepseek-v4-pro": 15,
           "glm-5.3": 200,
           "grok-4.7": 15,
-          "muse-spark-1.2-contributor": 60,
-          "muse-spark-1.3-contributor": 60,
           "glm-5.3-flash": 60,
           "gpt-5.6-luna": 15,
           "gpt-6-luna": 15,
@@ -4101,7 +4106,9 @@
           "step-5": 60,
           "hy4-flash": 100,
           "glm-5.4": 15,
-          "minimax-m4": 15
+          "minimax-m4": 15,
+          "muse-ember-1.1": 60,
+          "deepseek-v4.1-flash-1214-fast": 20
         },
         "rollingWindows": {
           "fiveHourFraction": 0.2,
@@ -4138,12 +4145,10 @@
           }
         ],
         "models": [
-          "DeepSeek V4.1 Flash 1017",
+          "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4 Pro",
           "GLM-5.3",
           "Grok 4.7",
-          "Muse Spark 1.2 Contributor",
-          "Muse Spark 1.3 Contributor",
           "GLM-5.3-Flash",
           "GPT-5.6 Luna",
           "GPT-6 Luna",
@@ -4164,10 +4169,12 @@
           "Step 5",
           "Hy4 flash",
           "GLM-5.4",
-          "MiniMax M4"
+          "MiniMax M4",
+          "Muse Ember 1.1",
+          "DeepSeek V4.1 Flash 1214 Fast"
         ],
         "peakSchedules": {
-          "deepseek-v4.1-flash-1017": {
+          "deepseek-v4.1-flash-1214": {
             "days": [
               "mon",
               "tue",
@@ -4188,6 +4195,26 @@
             "multiplier": 2
           },
           "deepseek-v4-pro": {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "utcWindows": [
+              {
+                "start": "01:00",
+                "end": "04:00"
+              },
+              {
+                "start": "06:00",
+                "end": "10:00"
+              }
+            ],
+            "multiplier": 2
+          },
+          "deepseek-v4.1-flash-1214-fast": {
             "days": [
               "mon",
               "tue",
@@ -4209,7 +4236,7 @@
           }
         },
         "modelPricing": {
-          "deepseek-v4.1-flash-1017": {
+          "deepseek-v4.1-flash-1214": {
             "input": 0.15,
             "output": 0.6,
             "cacheRead": 0.003,
@@ -4231,18 +4258,6 @@
             "input": 2,
             "output": 6,
             "cacheRead": 0.5,
-            "cacheWrite": null
-          },
-          "muse-spark-1.2-contributor": {
-            "input": 0.1,
-            "output": 0.2,
-            "cacheRead": 0.002,
-            "cacheWrite": null
-          },
-          "muse-spark-1.3-contributor": {
-            "input": 0.1,
-            "output": 0.2,
-            "cacheRead": 0.002,
             "cacheWrite": null
           },
           "glm-5.3-flash": {
@@ -4369,6 +4384,18 @@
             "input": 0.8,
             "output": 3.1,
             "cacheRead": 0.05,
+            "cacheWrite": null
+          },
+          "muse-ember-1.1": {
+            "input": 0.07,
+            "output": 0.35,
+            "cacheRead": 0.002,
+            "cacheWrite": null
+          },
+          "deepseek-v4.1-flash-1214-fast": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
             "cacheWrite": null
           },
           "iceman-contributor-free": {
@@ -4398,12 +4425,10 @@
         "poolArchitecture": "shared-proportional",
         "monthlyCreditsUsd": null,
         "modelAllowances": {
-          "deepseek-v4.1-flash-1017": 200,
+          "deepseek-v4.1-flash-1214": 200,
           "deepseek-v4-pro": 60,
           "glm-5.3": 400,
           "grok-4.7": 60,
-          "muse-spark-1.2-contributor": 120,
-          "muse-spark-1.3-contributor": 120,
           "glm-5.3-flash": 180,
           "gpt-5.6-luna": 60,
           "gpt-6-luna": 60,
@@ -4424,7 +4449,9 @@
           "step-5": 180,
           "hy4-flash": 200,
           "glm-5.4": 60,
-          "minimax-m4": 60
+          "minimax-m4": 60,
+          "muse-ember-1.1": 240,
+          "deepseek-v4.1-flash-1214-fast": 80
         },
         "rollingWindows": {
           "fiveHourFraction": 0.2,
@@ -4461,12 +4488,10 @@
           }
         ],
         "models": [
-          "DeepSeek V4.1 Flash 1017",
+          "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4 Pro",
           "GLM-5.3",
           "Grok 4.7",
-          "Muse Spark 1.2 Contributor",
-          "Muse Spark 1.3 Contributor",
           "GLM-5.3-Flash",
           "GPT-5.6 Luna",
           "GPT-6 Luna",
@@ -4487,10 +4512,12 @@
           "Step 5",
           "Hy4 flash",
           "GLM-5.4",
-          "MiniMax M4"
+          "MiniMax M4",
+          "Muse Ember 1.1",
+          "DeepSeek V4.1 Flash 1214 Fast"
         ],
         "peakSchedules": {
-          "deepseek-v4.1-flash-1017": {
+          "deepseek-v4.1-flash-1214": {
             "days": [
               "mon",
               "tue",
@@ -4511,6 +4538,26 @@
             "multiplier": 2
           },
           "deepseek-v4-pro": {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "utcWindows": [
+              {
+                "start": "01:00",
+                "end": "04:00"
+              },
+              {
+                "start": "06:00",
+                "end": "10:00"
+              }
+            ],
+            "multiplier": 2
+          },
+          "deepseek-v4.1-flash-1214-fast": {
             "days": [
               "mon",
               "tue",
@@ -4532,7 +4579,7 @@
           }
         },
         "modelPricing": {
-          "deepseek-v4.1-flash-1017": {
+          "deepseek-v4.1-flash-1214": {
             "input": 0.15,
             "output": 0.6,
             "cacheRead": 0.003,
@@ -4554,18 +4601,6 @@
             "input": 2,
             "output": 6,
             "cacheRead": 0.5,
-            "cacheWrite": null
-          },
-          "muse-spark-1.2-contributor": {
-            "input": 0.1,
-            "output": 0.2,
-            "cacheRead": 0.002,
-            "cacheWrite": null
-          },
-          "muse-spark-1.3-contributor": {
-            "input": 0.1,
-            "output": 0.2,
-            "cacheRead": 0.002,
             "cacheWrite": null
           },
           "glm-5.3-flash": {
@@ -4692,6 +4727,18 @@
             "input": 0.8,
             "output": 3.1,
             "cacheRead": 0.05,
+            "cacheWrite": null
+          },
+          "muse-ember-1.1": {
+            "input": 0.07,
+            "output": 0.35,
+            "cacheRead": 0.002,
+            "cacheWrite": null
+          },
+          "deepseek-v4.1-flash-1214-fast": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
             "cacheWrite": null
           },
           "iceman-contributor-free": {
@@ -4721,12 +4768,10 @@
         "poolArchitecture": "shared-proportional",
         "monthlyCreditsUsd": null,
         "modelAllowances": {
-          "deepseek-v4.1-flash-1017": 105,
+          "deepseek-v4.1-flash-1214": 105,
           "deepseek-v4-pro": 20,
           "glm-5.3": 205,
           "grok-4.7": 20,
-          "muse-spark-1.2-contributor": 65,
-          "muse-spark-1.3-contributor": 65,
           "glm-5.3-flash": 65,
           "gpt-5.6-luna": 20,
           "gpt-6-luna": 20,
@@ -4747,7 +4792,9 @@
           "step-5": 65,
           "hy4-flash": 105,
           "glm-5.4": 20,
-          "minimax-m4": 20
+          "minimax-m4": 20,
+          "muse-ember-1.1": 65,
+          "deepseek-v4.1-flash-1214-fast": 25
         },
         "rollingWindows": {
           "fiveHourFraction": 0.2,
@@ -4784,12 +4831,10 @@
           }
         ],
         "models": [
-          "DeepSeek V4.1 Flash 1017",
+          "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4 Pro",
           "GLM-5.3",
           "Grok 4.7",
-          "Muse Spark 1.2 Contributor",
-          "Muse Spark 1.3 Contributor",
           "GLM-5.3-Flash",
           "GPT-5.6 Luna",
           "GPT-6 Luna",
@@ -4810,10 +4855,12 @@
           "Step 5",
           "Hy4 flash",
           "GLM-5.4",
-          "MiniMax M4"
+          "MiniMax M4",
+          "Muse Ember 1.1",
+          "DeepSeek V4.1 Flash 1214 Fast"
         ],
         "peakSchedules": {
-          "deepseek-v4.1-flash-1017": {
+          "deepseek-v4.1-flash-1214": {
             "days": [
               "mon",
               "tue",
@@ -4834,6 +4881,26 @@
             "multiplier": 2
           },
           "deepseek-v4-pro": {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "utcWindows": [
+              {
+                "start": "01:00",
+                "end": "04:00"
+              },
+              {
+                "start": "06:00",
+                "end": "10:00"
+              }
+            ],
+            "multiplier": 2
+          },
+          "deepseek-v4.1-flash-1214-fast": {
             "days": [
               "mon",
               "tue",
@@ -4855,7 +4922,7 @@
           }
         },
         "modelPricing": {
-          "deepseek-v4.1-flash-1017": {
+          "deepseek-v4.1-flash-1214": {
             "input": 0.15,
             "output": 0.6,
             "cacheRead": 0.003,
@@ -4877,18 +4944,6 @@
             "input": 2,
             "output": 6,
             "cacheRead": 0.5,
-            "cacheWrite": null
-          },
-          "muse-spark-1.2-contributor": {
-            "input": 0.1,
-            "output": 0.2,
-            "cacheRead": 0.002,
-            "cacheWrite": null
-          },
-          "muse-spark-1.3-contributor": {
-            "input": 0.1,
-            "output": 0.2,
-            "cacheRead": 0.002,
             "cacheWrite": null
           },
           "glm-5.3-flash": {
@@ -5015,6 +5070,18 @@
             "input": 0.8,
             "output": 3.1,
             "cacheRead": 0.05,
+            "cacheWrite": null
+          },
+          "muse-ember-1.1": {
+            "input": 0.07,
+            "output": 0.35,
+            "cacheRead": 0.002,
+            "cacheWrite": null
+          },
+          "deepseek-v4.1-flash-1214-fast": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
             "cacheWrite": null
           },
           "iceman-contributor-free": {
@@ -5079,12 +5146,10 @@
           }
         ],
         "models": [
-          "DeepSeek V4.1 Flash 1017",
+          "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4 Pro",
           "GLM-5.3",
           "Grok 4.7",
-          "Muse Spark 1.2 Contributor",
-          "Muse Spark 1.3 Contributor",
           "GLM-5.3-Flash",
           "GPT-5.6 Luna",
           "GPT-6 Luna",
@@ -5105,10 +5170,12 @@
           "Step 5",
           "Hy4 flash",
           "GLM-5.4",
-          "MiniMax M4"
+          "MiniMax M4",
+          "Muse Ember 1.1",
+          "DeepSeek V4.1 Flash 1214 Fast"
         ],
         "peakSchedules": {
-          "deepseek-v4.1-flash-1017": {
+          "deepseek-v4.1-flash-1214": {
             "days": [
               "mon",
               "tue",
@@ -5129,6 +5196,26 @@
             "multiplier": 2
           },
           "deepseek-v4-pro": {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "utcWindows": [
+              {
+                "start": "01:00",
+                "end": "04:00"
+              },
+              {
+                "start": "06:00",
+                "end": "10:00"
+              }
+            ],
+            "multiplier": 2
+          },
+          "deepseek-v4.1-flash-1214-fast": {
             "days": [
               "mon",
               "tue",
@@ -5150,7 +5237,7 @@
           }
         },
         "modelPricing": {
-          "deepseek-v4.1-flash-1017": {
+          "deepseek-v4.1-flash-1214": {
             "input": 0.15,
             "output": 0.6,
             "cacheRead": 0.003,
@@ -5172,18 +5259,6 @@
             "input": 2,
             "output": 6,
             "cacheRead": 0.5,
-            "cacheWrite": null
-          },
-          "muse-spark-1.2-contributor": {
-            "input": 0.1,
-            "output": 0.2,
-            "cacheRead": 0.002,
-            "cacheWrite": null
-          },
-          "muse-spark-1.3-contributor": {
-            "input": 0.1,
-            "output": 0.2,
-            "cacheRead": 0.002,
             "cacheWrite": null
           },
           "glm-5.3-flash": {
@@ -5310,6 +5385,18 @@
             "input": 0.8,
             "output": 3.1,
             "cacheRead": 0.05,
+            "cacheWrite": null
+          },
+          "muse-ember-1.1": {
+            "input": 0.07,
+            "output": 0.35,
+            "cacheRead": 0.002,
+            "cacheWrite": null
+          },
+          "deepseek-v4.1-flash-1214-fast": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
             "cacheWrite": null
           },
           "iceman-contributor-free": {
