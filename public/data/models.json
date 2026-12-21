@@ -1,15 +1,303 @@
 [
   {
-    "id": "stealth/tinsel-alpha",
-    "name": "Tinsel Alpha",
-    "provider": "stealth",
+    "id": "prime-intellect/intellect-4",
+    "name": "Prime Intellect: INTELLECT-4",
+    "provider": "prime-intellect",
+    "contextLength": 1048576,
+    "maxOutput": 131072,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.09999999999999999,
+      "output": 0.39999999999999997,
+      "cacheRead": 0.01,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "prime-intellect/intellect-4:free",
+    "name": "Prime Intellect: INTELLECT-4 (free)",
+    "provider": "prime-intellect",
+    "contextLength": 1048576,
+    "maxOutput": 131072,
+    "openWeights": true,
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": null,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "meta/muse-glimmer-1.5",
+    "name": "Meta: Muse Glimmer 1.5",
+    "provider": "meta",
     "contextLength": 1048576,
     "maxOutput": 943718,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.3,
+      "output": 1.2,
+      "cacheRead": 0.04,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "~google/gemini-helium-latest",
+    "name": "Google: Gemini Helium Latest",
+    "provider": "~google",
+    "contextLength": 1048576,
+    "maxOutput": 65536,
+    "openWeights": false,
+    "pricing": {
+      "input": 1.5,
+      "output": 7.5,
+      "cacheRead": 0.075,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "google/gemini-helium",
+    "name": "Google: Gemini Helium",
+    "provider": "google",
+    "contextLength": 1048576,
+    "maxOutput": 65536,
+    "openWeights": false,
+    "pricing": {
+      "input": 1.5,
+      "output": 7.5,
+      "cacheRead": 0.075,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "google/gemini-helium:batch",
+    "name": "Google: Gemini Helium (batch)",
+    "provider": "google",
+    "contextLength": 1048576,
+    "maxOutput": 65536,
+    "openWeights": false,
+    "pricing": {
+      "input": 0.75,
+      "output": 3.75,
+      "cacheRead": 0.0375,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "mistralai/mistral-5-flash",
+    "name": "Mistral: Mistral 5 Flash",
+    "provider": "mistralai",
+    "contextLength": 1048576,
+    "maxOutput": 262144,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.08399999999999999,
+      "output": 0.24,
+      "cacheRead": 0.01,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "mistralai/mistral-5-nano",
+    "name": "Mistral: Mistral 5 Nano",
+    "provider": "mistralai",
+    "contextLength": 1048576,
+    "maxOutput": 262144,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.041999999999999996,
+      "output": 0.12,
+      "cacheRead": 0.005,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "nex-agi/nex-ic",
+    "name": "Nex AGI: Nex-IC",
+    "provider": "nex-agi",
+    "contextLength": 262144,
+    "maxOutput": 235929,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.6,
+      "output": 2.4,
+      "cacheRead": 0.012,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "google/lyria-4",
+    "name": "Google: Lyria 4",
+    "provider": "google",
+    "contextLength": 1048576,
+    "maxOutput": 65536,
     "openWeights": false,
     "pricing": {
       "input": 0,
       "output": 0,
       "cacheRead": null,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "juice/juice-1",
+    "name": "MagicPath: Juice 1",
+    "provider": "juice",
+    "contextLength": 32000,
+    "maxOutput": 28800,
+    "openWeights": false,
+    "pricing": {
+      "input": 3.1999999999999997,
+      "output": 17.6,
+      "cacheRead": null,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "scaledown/toolcall-fast:free",
+    "name": "ScaleDown: Toolcall Fast (free)",
+    "provider": "scaledown",
+    "contextLength": 100000,
+    "maxOutput": 90000,
+    "openWeights": false,
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": null,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "deepseek/deepseek-v4.1-flash-1214",
+    "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+    "provider": "deepseek",
+    "contextLength": 1048576,
+    "maxOutput": 943718,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.034,
+      "output": 0.6,
+      "cacheRead": 0.016499999999999997,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+    "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+    "provider": "deepseek",
+    "contextLength": 1048576,
+    "maxOutput": 943718,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.045,
+      "output": 0.191,
+      "cacheRead": 0.002,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "deepseek/deepseek-v4.1-flash-1214:tee",
+    "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
+    "provider": "deepseek",
+    "contextLength": 1048576,
+    "maxOutput": 393216,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.55,
+      "output": 1.4,
+      "cacheRead": 0.077,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "openai/gpt-6.3-astra",
+    "name": "OpenAI: GPT-6.3 Astra",
+    "provider": "openai",
+    "contextLength": 1050000,
+    "maxOutput": 128000,
+    "openWeights": false,
+    "pricing": {
+      "input": 8,
+      "output": 40,
+      "cacheRead": 0.39999999999999997,
+      "cacheWrite": 10
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "openai/gpt-6.3-astra:batch",
+    "name": "OpenAI: GPT-6.3 Astra (batch)",
+    "provider": "openai",
+    "contextLength": 1050000,
+    "maxOutput": 128000,
+    "openWeights": false,
+    "pricing": {
+      "input": 4,
+      "output": 20,
+      "cacheRead": 0.19999999999999998,
+      "cacheWrite": 5
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "google/gemini-nano-banana-3",
+    "name": "Google: Nano Banana 3",
+    "provider": "google",
+    "contextLength": 131072,
+    "maxOutput": 65536,
+    "openWeights": false,
+    "pricing": {
+      "input": 1.5,
+      "output": 7.5,
+      "cacheRead": null,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "meta/muse-ember-1.1",
+    "name": "Meta: Muse Ember 1.1",
+    "provider": "meta",
+    "contextLength": 1048576,
+    "maxOutput": 943718,
+    "openWeights": false,
+    "pricing": {
+      "input": 0.07,
+      "output": 0.35,
+      "cacheRead": 0.002,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -23,9 +311,25 @@
     "maxOutput": 65536,
     "openWeights": true,
     "pricing": {
-      "input": 0.06,
-      "output": 0.36,
-      "cacheRead": 0.003,
+      "input": 0.02,
+      "output": 0.15,
+      "cacheRead": null,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "qwen/qwen4-35b-a3b:batch",
+    "name": "Qwen: Qwen4 35B A3B (batch)",
+    "provider": "qwen",
+    "contextLength": 1048576,
+    "maxOutput": 131072,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.03,
+      "output": 0.18,
+      "cacheRead": 0.002,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -36,12 +340,12 @@
     "name": "Qwen: Qwen4 35B A3B (TEE)",
     "provider": "qwen",
     "contextLength": 1048576,
-    "maxOutput": 65536,
+    "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
-      "input": 0.039,
-      "output": 0.29,
-      "cacheRead": 0.002925,
+      "input": 0.029,
+      "output": 0.175,
+      "cacheRead": 0.00145,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -51,7 +355,7 @@
     "id": "minimax/minimax-m4",
     "name": "MiniMax: MiniMax M4",
     "provider": "minimax",
-    "contextLength": 1000000,
+    "contextLength": 1048576,
     "maxOutput": 524288,
     "openWeights": false,
     "pricing": {
@@ -128,6 +432,38 @@
     "intelligenceIndex": null
   },
   {
+    "id": "amazon/ergo-1.0:batch",
+    "name": "Amazon Ergo (batch)",
+    "provider": "amazon",
+    "contextLength": 1048576,
+    "maxOutput": 131072,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.5,
+      "output": 1.5,
+      "cacheRead": 0.015,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "amazon/ergo-1.0:tee",
+    "name": "Amazon Ergo (TEE)",
+    "provider": "amazon",
+    "contextLength": 1048576,
+    "maxOutput": 131072,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.85,
+      "output": 2.65,
+      "cacheRead": 0.028474999999999997,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
     "id": "scaledown/toolcall:free",
     "name": "ScaleDown: Toolcall (free)",
     "provider": "scaledown",
@@ -144,22 +480,6 @@
     "intelligenceIndex": null
   },
   {
-    "id": "~google/gemini-hydrogen-latest",
-    "name": "Google: Gemini Hydrogen Latest",
-    "provider": "~google",
-    "contextLength": 1048576,
-    "maxOutput": 943718,
-    "openWeights": false,
-    "pricing": {
-      "input": 1.5,
-      "output": 7.5,
-      "cacheRead": 0.075,
-      "cacheWrite": 0.0833333333333333
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
     "id": "~google/gemini-carbon-latest",
     "name": "Google: Gemini Carbon Latest",
     "provider": "~google",
@@ -170,7 +490,7 @@
       "input": 4,
       "output": 20,
       "cacheRead": 0.19999999999999998,
-      "cacheWrite": 0.375
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -180,13 +500,13 @@
     "name": "Google: Gemini Neon Latest",
     "provider": "~google",
     "contextLength": 1048576,
-    "maxOutput": 65536,
+    "maxOutput": 943718,
     "openWeights": false,
     "pricing": {
       "input": 3,
       "output": 15,
       "cacheRead": 0.15,
-      "cacheWrite": 0.0833333333333333
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -199,9 +519,9 @@
     "maxOutput": 943718,
     "openWeights": false,
     "pricing": {
-      "input": 0.2403,
-      "output": 8.1523,
-      "cacheRead": 0.19999999999999998,
+      "input": 0.2298,
+      "output": 8.991000000000001,
+      "cacheRead": 0.17205,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -212,7 +532,7 @@
     "name": "StepFun: Step 5",
     "provider": "stepfun",
     "contextLength": 1048576,
-    "maxOutput": 943718,
+    "maxOutput": 64000,
     "openWeights": true,
     "pricing": {
       "input": 1,
@@ -263,9 +583,9 @@
     "maxOutput": 131072,
     "openWeights": false,
     "pricing": {
-      "input": 0.01,
-      "output": 0.04,
-      "cacheRead": 0.001,
+      "input": 0.03,
+      "output": 0.12,
+      "cacheRead": 0.003,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -327,9 +647,9 @@
     "maxOutput": 65536,
     "openWeights": true,
     "pricing": {
-      "input": 0.024999999999999998,
-      "output": 0.09999999999999999,
-      "cacheRead": 0.0025,
+      "input": 0.06,
+      "output": 0.24,
+      "cacheRead": 0.02838,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -343,9 +663,9 @@
     "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
-      "input": 0.15,
-      "output": 1.875,
-      "cacheRead": 0.0375,
+      "input": 0.19999999999999998,
+      "output": 2.5,
+      "cacheRead": 0.049999999999999996,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -378,7 +698,7 @@
       "input": 3,
       "output": 15,
       "cacheRead": 0.15,
-      "cacheWrite": 0.0833333333333333
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -394,7 +714,7 @@
       "input": 1.5,
       "output": 7.5,
       "cacheRead": 0.075,
-      "cacheWrite": 0.0833333333333333
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -586,7 +906,7 @@
       "input": 1.5,
       "output": 7.5,
       "cacheRead": 0.075,
-      "cacheWrite": 0.0833333333333333
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -602,7 +922,7 @@
       "input": 0.75,
       "output": 3.75,
       "cacheRead": 0.0375,
-      "cacheWrite": 0.0833333333333333
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -650,7 +970,7 @@
       "input": 4,
       "output": 20,
       "cacheRead": 0.19999999999999998,
-      "cacheWrite": 0.375
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -666,7 +986,7 @@
       "input": 2,
       "output": 10,
       "cacheRead": 0.09999999999999999,
-      "cacheWrite": 0.375
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -681,6 +1001,22 @@
     "pricing": {
       "input": 0.15,
       "output": 0.5,
+      "cacheRead": 0.03,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "thinkingmachines/inkling-2-small:tee",
+    "name": "Thinking Machines: Inkling 2 Small (TEE)",
+    "provider": "thinkingmachines",
+    "contextLength": 524288,
+    "maxOutput": 471859,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.3,
+      "output": 1,
       "cacheRead": 0.03,
       "cacheWrite": null
     },
@@ -724,13 +1060,13 @@
     "name": "Meta: Muse Ember",
     "provider": "meta",
     "contextLength": 1048576,
-    "maxOutput": 943718,
+    "maxOutput": 524288,
     "openWeights": false,
     "pricing": {
       "input": 0.09999999999999999,
       "output": 0.5,
       "cacheRead": 0.004,
-      "cacheWrite": 0.125
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -852,12 +1188,12 @@
     "name": "Tencent: Hy4",
     "provider": "tencent",
     "contextLength": 1048576,
-    "maxOutput": 943718,
+    "maxOutput": 65536,
     "openWeights": true,
     "pricing": {
-      "input": 0.834,
-      "output": 2.501,
-      "cacheRead": 0.041999999999999996,
+      "input": 0.417,
+      "output": 1.2505,
+      "cacheRead": 0.020999999999999998,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -960,22 +1296,6 @@
     "intelligenceIndex": null
   },
   {
-    "id": "particle-ai/particle-1:free",
-    "name": "Particle AI: Particle-1 (free)",
-    "provider": "particle-ai",
-    "contextLength": 1048576,
-    "maxOutput": 943718,
-    "openWeights": false,
-    "pricing": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": null,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
     "id": "openai/gpt-6.1-terra-pro",
     "name": "OpenAI: GPT-6.1 Terra Pro",
     "provider": "openai",
@@ -1047,9 +1367,9 @@
     "maxOutput": 943718,
     "openWeights": true,
     "pricing": {
-      "input": 0.253,
-      "output": 8.1,
-      "cacheRead": 0.18,
+      "input": 0.2298,
+      "output": 8.991000000000001,
+      "cacheRead": 0.17205,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -1092,12 +1412,12 @@
     "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
     "provider": "deepseek",
     "contextLength": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "openWeights": true,
     "pricing": {
-      "input": 0.02,
-      "output": 0.19999999999999998,
-      "cacheRead": 0.001,
+      "input": 0.098,
+      "output": 0.29400000000000004,
+      "cacheRead": 0.0029400000000000003,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -1156,12 +1476,12 @@
     "name": "Reflection: Beam 1.0 501B A23B",
     "provider": "reflection",
     "contextLength": 1048576,
-    "maxOutput": 943718,
+    "maxOutput": 131072,
     "openWeights": true,
     "pricing": {
-      "input": 0.3,
-      "output": 1,
-      "cacheRead": 0.04,
+      "input": 0.125,
+      "output": 0.39999999999999997,
+      "cacheRead": 0.015,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -1274,7 +1594,7 @@
       "input": 4,
       "output": 20,
       "cacheRead": 0.19999999999999998,
-      "cacheWrite": 0.375
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -1284,13 +1604,13 @@
     "name": "Google: Gemini 4 Argon (batch)",
     "provider": "google",
     "contextLength": 1048576,
-    "maxOutput": 943718,
+    "maxOutput": 32768,
     "openWeights": false,
     "pricing": {
       "input": 2,
       "output": 10,
       "cacheRead": 0.09999999999999999,
-      "cacheWrite": 0.375
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -1392,6 +1712,22 @@
     "intelligenceIndex": null
   },
   {
+    "id": "google/gemini-nano-banana-2.1:batch",
+    "name": "Google: Nano Banana 2.1 (batch)",
+    "provider": "google",
+    "contextLength": 65536,
+    "maxOutput": 58982,
+    "openWeights": false,
+    "pricing": {
+      "input": 0.75,
+      "output": 3.75,
+      "cacheRead": 0.075,
+      "cacheWrite": 0
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
     "id": "mistralai/mistral-large-4-0",
     "name": "Mistral: Mistral Large 4",
     "provider": "mistralai",
@@ -1415,9 +1751,9 @@
     "maxOutput": 262144,
     "openWeights": true,
     "pricing": {
-      "input": 0.3,
-      "output": 0.8999999999999999,
-      "cacheRead": 0.06,
+      "input": 0.075,
+      "output": 0.22499999999999998,
+      "cacheRead": 0.015,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -1927,9 +2263,9 @@
     "maxOutput": 393216,
     "openWeights": false,
     "pricing": {
-      "input": 0.3,
-      "output": 4.4,
-      "cacheRead": 0.3,
+      "input": 0.66,
+      "output": 1.9800000000000002,
+      "cacheRead": 0.022,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -1940,12 +2276,12 @@
     "name": "DeepSeek: DeepSeek Flash Latest",
     "provider": "~deepseek",
     "contextLength": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 943718,
     "openWeights": false,
     "pricing": {
-      "input": 0.02,
-      "output": 0.19999999999999998,
-      "cacheRead": 0.001,
+      "input": 0.034,
+      "output": 0.6,
+      "cacheRead": 0.016499999999999997,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -1956,12 +2292,12 @@
     "name": "DeepSeek: DeepSeek Flash Latest (TEE)",
     "provider": "~deepseek",
     "contextLength": 1048576,
-    "maxOutput": 943718,
+    "maxOutput": 393216,
     "openWeights": false,
     "pricing": {
-      "input": 0.3,
-      "output": 1.2,
-      "cacheRead": 0.006,
+      "input": 0.55,
+      "output": 1.4,
+      "cacheRead": 0.077,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -2096,22 +2432,6 @@
     "intelligenceIndex": null
   },
   {
-    "id": "inclusionai/ling-3.0-flash-vl",
-    "name": "inclusionAI: Ling 3.0 Flash VL",
-    "provider": "inclusionai",
-    "contextLength": 131072,
-    "maxOutput": 32768,
-    "openWeights": true,
-    "pricing": {
-      "input": 0.06,
-      "output": 0.18,
-      "cacheRead": 0.012,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
     "id": "deepseek/deepseek-v4.1-flash",
     "name": "DeepSeek: DeepSeek V4.1 Flash",
     "provider": "deepseek",
@@ -2119,9 +2439,9 @@
     "maxOutput": 943718,
     "openWeights": true,
     "pricing": {
-      "input": 0.0503,
-      "output": 0.48,
-      "cacheRead": 0.018,
+      "input": 0.13,
+      "output": 0.59,
+      "cacheRead": 0.002,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -2218,7 +2538,7 @@
       "input": 2,
       "output": 6,
       "cacheRead": 0.25,
-      "cacheWrite": null
+      "cacheWrite": 2.5
     },
     "codingIndex": 76.2,
     "intelligenceIndex": 45.4
@@ -2238,22 +2558,6 @@
     },
     "codingIndex": null,
     "intelligenceIndex": null
-  },
-  {
-    "id": "meta/muse-spark-1.3-contributor",
-    "name": "Meta: Muse Spark 1.3 Contributor",
-    "provider": "meta",
-    "contextLength": 1048576,
-    "maxOutput": 943718,
-    "openWeights": false,
-    "pricing": {
-      "input": 0.09999999999999999,
-      "output": 0.19999999999999998,
-      "cacheRead": 0.002,
-      "cacheWrite": null
-    },
-    "codingIndex": 75.8,
-    "intelligenceIndex": 48.1
   },
   {
     "id": "meta/muse-spark-1.3",
@@ -2352,32 +2656,16 @@
     "intelligenceIndex": null
   },
   {
-    "id": "tencent/hy4-preview",
-    "name": "Tencent: Hy4 preview",
-    "provider": "tencent",
-    "contextLength": 1048576,
-    "maxOutput": 262144,
-    "openWeights": true,
-    "pricing": {
-      "input": 0.834,
-      "output": 2.501,
-      "cacheRead": 0.041999999999999996,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
     "id": "~z-ai/glm-flash-latest",
     "name": "Z.ai: GLM Flash Latest",
     "provider": "~z-ai",
     "contextLength": 1048576,
-    "maxOutput": 131072,
+    "maxOutput": 943718,
     "openWeights": false,
     "pricing": {
-      "input": 0.0399,
-      "output": 0.0784,
-      "cacheRead": 0.03,
+      "input": 0.041999999999999996,
+      "output": 0.184,
+      "cacheRead": 0.041,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -2405,12 +2693,12 @@
     "provider": "qwen",
     "contextLength": 1000000,
     "maxOutput": 131072,
-    "openWeights": true,
+    "openWeights": false,
     "pricing": {
       "input": 0.15,
       "output": 0.47,
       "cacheRead": 0.016,
-      "cacheWrite": null
+      "cacheWrite": 0.19999999999999998
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -2420,12 +2708,12 @@
     "name": "Z.ai: GLM 5.3 Flash",
     "provider": "z-ai",
     "contextLength": 1048576,
-    "maxOutput": 131072,
+    "maxOutput": 943718,
     "openWeights": true,
     "pricing": {
-      "input": 0.0399,
-      "output": 0.0784,
-      "cacheRead": 0.03,
+      "input": 0.041999999999999996,
+      "output": 0.184,
+      "cacheRead": 0.041,
       "cacheWrite": null
     },
     "codingIndex": 71.5,
@@ -2462,22 +2750,6 @@
     },
     "codingIndex": 71.5,
     "intelligenceIndex": 41.8
-  },
-  {
-    "id": "meta/muse-spark-1.2-contributor",
-    "name": "Meta: Muse Spark 1.2 Contributor",
-    "provider": "meta",
-    "contextLength": 1048576,
-    "maxOutput": 943718,
-    "openWeights": false,
-    "pricing": {
-      "input": 0.09999999999999999,
-      "output": 0.19999999999999998,
-      "cacheRead": 0.002,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
   },
   {
     "id": "deepseek/deepseek-v4-flash-vision-exp",
@@ -2532,12 +2804,44 @@
     "name": "Z.ai: GLM Latest",
     "provider": "~z-ai",
     "contextLength": 1048576,
-    "maxOutput": 131072,
+    "maxOutput": 943718,
     "openWeights": false,
     "pricing": {
-      "input": 1.2,
-      "output": 4,
-      "cacheRead": 0.22,
+      "input": 1.4,
+      "output": 4.4,
+      "cacheRead": 0.26,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "~z-ai/glm-latest:free",
+    "name": "Z.ai: GLM Latest (free)",
+    "provider": "~z-ai",
+    "contextLength": 1048576,
+    "maxOutput": 943718,
+    "openWeights": false,
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": null,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "~z-ai/glm-latest:tee",
+    "name": "Z.ai: GLM Latest (TEE)",
+    "provider": "~z-ai",
+    "contextLength": 1048576,
+    "maxOutput": 943718,
+    "openWeights": false,
+    "pricing": {
+      "input": 1.7999999999999998,
+      "output": 5.75,
+      "cacheRead": 0.44999999999999996,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -2567,9 +2871,9 @@
     "maxOutput": 943718,
     "openWeights": true,
     "pricing": {
-      "input": 0.0697,
-      "output": 1.4,
-      "cacheRead": 0.0689,
+      "input": 0.07740000000000001,
+      "output": 1.554,
+      "cacheRead": 0.0765,
       "cacheWrite": null
     },
     "codingIndex": 74.8,
@@ -2586,6 +2890,38 @@
       "input": 0.28,
       "output": 1.249,
       "cacheRead": 0.061000000000000006,
+      "cacheWrite": null
+    },
+    "codingIndex": 74.8,
+    "intelligenceIndex": 44.8
+  },
+  {
+    "id": "z-ai/glm-5.3:free",
+    "name": "Z.ai: GLM 5.3 (free)",
+    "provider": "z-ai",
+    "contextLength": 1048576,
+    "maxOutput": 943718,
+    "openWeights": true,
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": null,
+      "cacheWrite": null
+    },
+    "codingIndex": 74.8,
+    "intelligenceIndex": 44.8
+  },
+  {
+    "id": "z-ai/glm-5.3:tee",
+    "name": "Z.ai: GLM 5.3 (TEE)",
+    "provider": "z-ai",
+    "contextLength": 1048576,
+    "maxOutput": 943718,
+    "openWeights": true,
+    "pricing": {
+      "input": 1.7999999999999998,
+      "output": 5.75,
+      "cacheRead": 0.44999999999999996,
       "cacheWrite": null
     },
     "codingIndex": 74.8,
@@ -2618,6 +2954,22 @@
       "input": 0.16,
       "output": 2,
       "cacheRead": 0.04,
+      "cacheWrite": null
+    },
+    "codingIndex": 44.6,
+    "intelligenceIndex": 22.4
+  },
+  {
+    "id": "qwen/qwen3.8-27b:tee",
+    "name": "Qwen: Qwen3.8 27B (TEE)",
+    "provider": "qwen",
+    "contextLength": 262144,
+    "maxOutput": 65536,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.04,
+      "output": 1.25,
+      "cacheRead": 0.01632,
       "cacheWrite": null
     },
     "codingIndex": 44.6,
@@ -2695,9 +3047,9 @@
     "maxOutput": 393216,
     "openWeights": true,
     "pricing": {
-      "input": 0.3,
-      "output": 4.4,
-      "cacheRead": 0.3,
+      "input": 0.66,
+      "output": 1.9800000000000002,
+      "cacheRead": 0.022,
       "cacheWrite": null
     },
     "codingIndex": 68.8,
@@ -2739,13 +3091,13 @@
     "id": "nvidia/nemotron-3.5-lightning",
     "name": "NVIDIA: Nemotron 3.5 Lightning",
     "provider": "nvidia",
-    "contextLength": 1048576,
-    "maxOutput": 32768,
+    "contextLength": 262144,
+    "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
-      "input": 0.06,
-      "output": 0.16,
-      "cacheRead": 0.03,
+      "input": 0.024999999999999998,
+      "output": 0.09999999999999999,
+      "cacheRead": 0.005,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -2852,12 +3204,12 @@
     "name": "DeepSeek: DeepSeek V4 Flash Latest",
     "provider": "~deepseek",
     "contextLength": 1048576,
-    "maxOutput": 943718,
+    "maxOutput": 384000,
     "openWeights": false,
     "pricing": {
-      "input": 0.0458,
-      "output": 0.27,
-      "cacheRead": 0.035,
+      "input": 0.06,
+      "output": 0.18,
+      "cacheRead": 0.015,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -3060,12 +3412,12 @@
     "name": "Thinking Machines: Inkling",
     "provider": "thinkingmachines",
     "contextLength": 1048576,
-    "maxOutput": 471859,
+    "maxOutput": 262144,
     "openWeights": true,
     "pricing": {
-      "input": 1,
-      "output": 4.05,
-      "cacheRead": 0.16999999999999998,
+      "input": 1.2,
+      "output": 5,
+      "cacheRead": 0.27,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -3098,6 +3450,22 @@
       "input": 2.2800000000000002,
       "output": 11.399999999999999,
       "cacheRead": 0.228,
+      "cacheWrite": null
+    },
+    "codingIndex": 76.2,
+    "intelligenceIndex": 43.6
+  },
+  {
+    "id": "moonshotai/kimi-k3:tee",
+    "name": "MoonshotAI: Kimi K3 (TEE)",
+    "provider": "moonshotai",
+    "contextLength": 1048576,
+    "maxOutput": 65535,
+    "openWeights": true,
+    "pricing": {
+      "input": 1.85,
+      "output": 9.5,
+      "cacheRead": 0.140045,
       "cacheWrite": null
     },
     "codingIndex": 76.2,
@@ -3146,7 +3514,7 @@
       "input": 0.09999999999999999,
       "output": 0.6,
       "cacheRead": 0.01,
-      "cacheWrite": null
+      "cacheWrite": 0.125
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -3178,7 +3546,7 @@
       "input": 0.09999999999999999,
       "output": 0.6,
       "cacheRead": 0.01,
-      "cacheWrite": null
+      "cacheWrite": 0.125
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -3210,7 +3578,7 @@
       "input": 1,
       "output": 6,
       "cacheRead": 0.09999999999999999,
-      "cacheWrite": null
+      "cacheWrite": 1.25
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -3242,7 +3610,7 @@
       "input": 1,
       "output": 6,
       "cacheRead": 0.09999999999999999,
-      "cacheWrite": null
+      "cacheWrite": 1.25
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -3287,10 +3655,10 @@
     "maxOutput": 128000,
     "openWeights": false,
     "pricing": {
-      "input": 5.5,
-      "output": 33,
-      "cacheRead": 0.55,
-      "cacheWrite": 6.875
+      "input": 5,
+      "output": 30,
+      "cacheRead": 0.5,
+      "cacheWrite": 6.25
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -3338,7 +3706,7 @@
       "input": 2,
       "output": 6,
       "cacheRead": 0.5,
-      "cacheWrite": 0
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -3370,22 +3738,6 @@
       "input": 3,
       "output": 6,
       "cacheRead": 0.75,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
-    "id": "tencent/hy3",
-    "name": "Tencent: Hy3",
-    "provider": "tencent",
-    "contextLength": 262144,
-    "maxOutput": 128000,
-    "openWeights": true,
-    "pricing": {
-      "input": 0.13199999999999998,
-      "output": 0.5279999999999999,
-      "cacheRead": 0.032999999999999995,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -3440,6 +3792,22 @@
     "intelligenceIndex": null
   },
   {
+    "id": "google/gemini-3.1-flash-lite-image:batch",
+    "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) (batch)",
+    "provider": "google",
+    "contextLength": 65536,
+    "maxOutput": 58982,
+    "openWeights": false,
+    "pricing": {
+      "input": 0.125,
+      "output": 0.75,
+      "cacheRead": 0.012499999999999999,
+      "cacheWrite": 0
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
     "id": "sakana/fugu-ultra",
     "name": "Sakana: Fugu Ultra",
     "provider": "sakana",
@@ -3460,7 +3828,7 @@
     "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image)",
     "provider": "google",
     "contextLength": 131072,
-    "maxOutput": 32768,
+    "maxOutput": 58982,
     "openWeights": false,
     "pricing": {
       "input": 0.5,
@@ -3495,25 +3863,9 @@
     "maxOutput": 943718,
     "openWeights": true,
     "pricing": {
-      "input": 0.007,
-      "output": 5.800000000000001,
-      "cacheRead": 0.006,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
-    "id": "z-ai/glm-5.2:tee",
-    "name": "Z.ai: GLM 5.2 (TEE)",
-    "provider": "z-ai",
-    "contextLength": 1048576,
-    "maxOutput": 65535,
-    "openWeights": true,
-    "pricing": {
-      "input": 0.55,
-      "output": 1.75,
-      "cacheRead": 0.055,
+      "input": 0.62,
+      "output": 2.42,
+      "cacheRead": 0.14,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -3591,9 +3943,9 @@
     "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
-      "input": 0.25,
-      "output": 2,
-      "cacheRead": 0.09999999999999999,
+      "input": 0.3,
+      "output": 1.2,
+      "cacheRead": 0.06,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -3962,7 +4314,7 @@
       "input": 4,
       "output": 20,
       "cacheRead": 0.19999999999999998,
-      "cacheWrite": 0.375
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -3975,9 +4327,25 @@
     "maxOutput": 943718,
     "openWeights": false,
     "pricing": {
-      "input": 0.1453,
-      "output": 12.289399999999999,
-      "cacheRead": 0.14,
+      "input": 0.192,
+      "output": 15.9,
+      "cacheRead": 0.182,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "~moonshotai/kimi-latest:tee",
+    "name": "MoonshotAI: Kimi Latest (TEE)",
+    "provider": "~moonshotai",
+    "contextLength": 1048576,
+    "maxOutput": 65535,
+    "openWeights": false,
+    "pricing": {
+      "input": 1.85,
+      "output": 9.5,
+      "cacheRead": 0.140045,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -3988,13 +4356,13 @@
     "name": "Google: Gemini Flash Latest",
     "provider": "~google",
     "contextLength": 1048576,
-    "maxOutput": 943718,
+    "maxOutput": 65536,
     "openWeights": false,
     "pricing": {
       "input": 1.5,
       "output": 7.5,
       "cacheRead": 0.075,
-      "cacheWrite": 0.0833333333333333
+      "cacheWrite": null
     },
     "codingIndex": null,
     "intelligenceIndex": null
@@ -4068,12 +4436,28 @@
     "name": "Qwen: Qwen3.6 27B",
     "provider": "qwen",
     "contextLength": 262144,
+    "maxOutput": 32768,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.44999999999999996,
+      "output": 3.1999999999999997,
+      "cacheRead": 0.09999999999999999,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "qwen/qwen3.6-27b:tee",
+    "name": "Qwen: Qwen3.6 27B (TEE)",
+    "provider": "qwen",
+    "contextLength": 262144,
     "maxOutput": 65536,
     "openWeights": true,
     "pricing": {
-      "input": 0.25,
-      "output": 2.43,
-      "cacheRead": 0.024999999999999998,
+      "input": 0.31,
+      "output": 3.04,
+      "cacheRead": 0.1178,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -4151,8 +4535,8 @@
     "maxOutput": 393216,
     "openWeights": true,
     "pricing": {
-      "input": 0.8899999999999999,
-      "output": 1.5069,
+      "input": 0.888188,
+      "output": 1.5082,
       "cacheRead": 0.19999999999999998,
       "cacheWrite": null
     },
@@ -4215,9 +4599,9 @@
     "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
-      "input": 0.95,
-      "output": 4,
-      "cacheRead": 0.16,
+      "input": 0.65,
+      "output": 3.41,
+      "cacheRead": 0.15,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -4260,12 +4644,12 @@
     "name": "Z.ai: GLM 5.1",
     "provider": "z-ai",
     "contextLength": 204800,
-    "maxOutput": 131072,
+    "maxOutput": 128000,
     "openWeights": true,
     "pricing": {
-      "input": 1.4,
-      "output": 4.4,
-      "cacheRead": 0.26,
+      "input": 0.966,
+      "output": 3.036,
+      "cacheRead": 0.1794,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -4279,9 +4663,9 @@
     "maxOutput": 65535,
     "openWeights": true,
     "pricing": {
-      "input": 0.85,
-      "output": 2.75,
-      "cacheRead": 0.08499999999999999,
+      "input": 1.25,
+      "output": 4,
+      "cacheRead": 0.19999999999999998,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -4295,9 +4679,9 @@
     "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
-      "input": 0.04455,
-      "output": 0.16335,
-      "cacheRead": 0.012499999999999999,
+      "input": 0.075,
+      "output": 0.22499999999999998,
+      "cacheRead": 0.0375,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -4324,12 +4708,12 @@
     "name": "Google: Gemma 4 26B A4B  (TEE)",
     "provider": "google",
     "contextLength": 262144,
-    "maxOutput": 65536,
+    "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
-      "input": 0.045,
-      "output": 0.165,
-      "cacheRead": 0.0045,
+      "input": 0.032,
+      "output": 0.117,
+      "cacheRead": 0.00864,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -4362,6 +4746,22 @@
       "input": 0,
       "output": 0,
       "cacheRead": null,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "google/gemma-4-31b-it:tee",
+    "name": "Google: Gemma 4 31B (TEE)",
+    "provider": "google",
+    "contextLength": 262144,
+    "maxOutput": 235929,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.096,
+      "output": 0.296,
+      "cacheRead": 0.05664,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -4592,22 +4992,6 @@
     "intelligenceIndex": 11.3
   },
   {
-    "id": "z-ai/glm-5-turbo",
-    "name": "Z.ai: GLM 5 Turbo",
-    "provider": "z-ai",
-    "contextLength": 202752,
-    "maxOutput": 131072,
-    "openWeights": false,
-    "pricing": {
-      "input": 1.2,
-      "output": 4,
-      "cacheRead": 0.24,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
     "id": "nvidia/nemotron-3-super-120b-a12b",
     "name": "NVIDIA: Nemotron 3 Super",
     "provider": "nvidia",
@@ -4772,12 +5156,12 @@
     "name": "Qwen: Qwen3.5-35B-A3B",
     "provider": "qwen",
     "contextLength": 262144,
-    "maxOutput": 81920,
+    "maxOutput": 131072,
     "openWeights": true,
     "pricing": {
-      "input": 0.14,
-      "output": 1,
-      "cacheRead": 0.049999999999999996,
+      "input": 0.065,
+      "output": 0.75,
+      "cacheRead": 0.0325,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -4794,6 +5178,22 @@
       "input": 0.26,
       "output": 2.6,
       "cacheRead": null,
+      "cacheWrite": null
+    },
+    "codingIndex": null,
+    "intelligenceIndex": null
+  },
+  {
+    "id": "qwen/qwen3.5-27b:tee",
+    "name": "Qwen: Qwen3.5-27B (TEE)",
+    "provider": "qwen",
+    "contextLength": 262144,
+    "maxOutput": 235929,
+    "openWeights": true,
+    "pricing": {
+      "input": 0.22499999999999998,
+      "output": 1.88,
+      "cacheRead": 0.056249999999999994,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -4964,12 +5364,12 @@
     "name": "Qwen: Qwen3.5 397B A17B",
     "provider": "qwen",
     "contextLength": 262144,
-    "maxOutput": 235929,
+    "maxOutput": 81920,
     "openWeights": true,
     "pricing": {
-      "input": 0.5,
-      "output": 3.5999999999999996,
-      "cacheRead": 0.3,
+      "input": 0.44999999999999996,
+      "output": 3,
+      "cacheRead": 0.22,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -4996,12 +5396,12 @@
     "name": "Z.ai: GLM 5",
     "provider": "z-ai",
     "contextLength": 204800,
-    "maxOutput": 131072,
+    "maxOutput": 128000,
     "openWeights": true,
     "pricing": {
-      "input": 1,
-      "output": 3.1999999999999997,
-      "cacheRead": 0.19999999999999998,
+      "input": 0.6,
+      "output": 1.92,
+      "cacheRead": 0.12,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -5063,9 +5463,9 @@
     "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
-      "input": 0.5,
-      "output": 2.5,
-      "cacheRead": 0.15,
+      "input": 0.6,
+      "output": 3,
+      "cacheRead": 0.09999999999999999,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -5460,12 +5860,12 @@
     "name": "DeepSeek: DeepSeek V3.2",
     "provider": "deepseek",
     "contextLength": 163840,
-    "maxOutput": 65536,
+    "maxOutput": 147456,
     "openWeights": true,
     "pricing": {
-      "input": 0.28,
-      "output": 0.42,
-      "cacheRead": 0.028,
+      "input": 0.26,
+      "output": 0.38,
+      "cacheRead": 0.13,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -5680,22 +6080,6 @@
     "intelligenceIndex": null
   },
   {
-    "id": "openai/gpt-5-image",
-    "name": "OpenAI: GPT-5 Image",
-    "provider": "openai",
-    "contextLength": 400000,
-    "maxOutput": 128000,
-    "openWeights": false,
-    "pricing": {
-      "input": 10,
-      "output": 10,
-      "cacheRead": 1.25,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
     "id": "google/gemini-2.5-flash-image",
     "name": "Google: Nano Banana (Gemini 2.5 Flash Image)",
     "provider": "google",
@@ -5721,38 +6105,6 @@
     "pricing": {
       "input": 0.15,
       "output": 0.6,
-      "cacheRead": null,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
-    "id": "openai/gpt-5-pro",
-    "name": "OpenAI: GPT-5 Pro",
-    "provider": "openai",
-    "contextLength": 400000,
-    "maxOutput": 128000,
-    "openWeights": false,
-    "pricing": {
-      "input": 15,
-      "output": 120,
-      "cacheRead": null,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
-    "id": "openai/gpt-5-pro:batch",
-    "name": "OpenAI: GPT-5 Pro (batch)",
-    "provider": "openai",
-    "contextLength": 400000,
-    "maxOutput": 128000,
-    "openWeights": false,
-    "pricing": {
-      "input": 7.5,
-      "output": 60,
       "cacheRead": null,
       "cacheWrite": null
     },
@@ -5844,7 +6196,7 @@
     "name": "Qwen: Qwen3 VL 235B A22B Instruct",
     "provider": "qwen",
     "contextLength": 262144,
-    "maxOutput": 32768,
+    "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
       "input": 0.21,
@@ -5936,22 +6288,6 @@
     "intelligenceIndex": null
   },
   {
-    "id": "z-ai/glm-4.5v",
-    "name": "Z.ai: GLM 4.5V",
-    "provider": "z-ai",
-    "contextLength": 65536,
-    "maxOutput": 16384,
-    "openWeights": true,
-    "pricing": {
-      "input": 0.6,
-      "output": 1.7999999999999998,
-      "cacheRead": 0.11,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
     "id": "openai/gpt-5",
     "name": "OpenAI: GPT-5",
     "provider": "openai",
@@ -5968,48 +6304,16 @@
     "intelligenceIndex": null
   },
   {
-    "id": "openai/gpt-5:batch",
-    "name": "OpenAI: GPT-5 (batch)",
-    "provider": "openai",
-    "contextLength": 400000,
-    "maxOutput": 128000,
-    "openWeights": false,
-    "pricing": {
-      "input": 0.625,
-      "output": 5,
-      "cacheRead": 0.0625,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
     "id": "openai/gpt-5-mini",
     "name": "OpenAI: GPT-5 Mini",
     "provider": "openai",
     "contextLength": 400000,
-    "maxOutput": 128000,
+    "maxOutput": 360000,
     "openWeights": false,
     "pricing": {
       "input": 0.25,
       "output": 2,
-      "cacheRead": 0.024999999999999998,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
-    "id": "openai/gpt-5-mini:batch",
-    "name": "OpenAI: GPT-5 Mini (batch)",
-    "provider": "openai",
-    "contextLength": 400000,
-    "maxOutput": 128000,
-    "openWeights": false,
-    "pricing": {
-      "input": 0.125,
-      "output": 1,
-      "cacheRead": 0.012499999999999999,
+      "cacheRead": 0.03,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -6020,28 +6324,12 @@
     "name": "OpenAI: GPT-5 Nano",
     "provider": "openai",
     "contextLength": 400000,
-    "maxOutput": 128000,
+    "maxOutput": 360000,
     "openWeights": false,
     "pricing": {
       "input": 0.049999999999999996,
       "output": 0.39999999999999997,
-      "cacheRead": 0.005,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
-    "id": "openai/gpt-5-nano:batch",
-    "name": "OpenAI: GPT-5 Nano (batch)",
-    "provider": "openai",
-    "contextLength": 400000,
-    "maxOutput": 128000,
-    "openWeights": false,
-    "pricing": {
-      "input": 0.024999999999999998,
-      "output": 0.19999999999999998,
-      "cacheRead": 0.0025,
+      "cacheRead": 0.01,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -6055,9 +6343,9 @@
     "maxOutput": 117964,
     "openWeights": true,
     "pricing": {
-      "input": 0.09,
-      "output": 0.36,
-      "cacheRead": null,
+      "input": 0.037,
+      "output": 0.16999999999999998,
+      "cacheRead": 0.0185,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -6183,8 +6471,8 @@
     "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
-      "input": 0.07,
-      "output": 0.28,
+      "input": 0.15,
+      "output": 0.6,
       "cacheRead": null,
       "cacheWrite": null
     },
@@ -6202,22 +6490,6 @@
       "input": 0.09999999999999999,
       "output": 0.3,
       "cacheRead": 0.09999999999999999,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
-    "id": "z-ai/glm-4.5",
-    "name": "Z.ai: GLM 4.5",
-    "provider": "z-ai",
-    "contextLength": 131072,
-    "maxOutput": 98304,
-    "openWeights": true,
-    "pricing": {
-      "input": 0.6,
-      "output": 2.2,
-      "cacheRead": 0.11,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -6292,7 +6564,7 @@
     "name": "Qwen: Qwen3 235B A22B Instruct 2507",
     "provider": "qwen",
     "contextLength": 262144,
-    "maxOutput": 117964,
+    "maxOutput": 235929,
     "openWeights": true,
     "pricing": {
       "input": 0.14,
@@ -6384,22 +6656,6 @@
     "intelligenceIndex": null
   },
   {
-    "id": "morph/morph-v3-fast:batch",
-    "name": "Morph: Morph V3 Fast (batch)",
-    "provider": "morph",
-    "contextLength": 81920,
-    "maxOutput": 38000,
-    "openWeights": false,
-    "pricing": {
-      "input": 0.39999999999999997,
-      "output": 0.6,
-      "cacheRead": null,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
     "id": "mistralai/mistral-small-3.2-24b-instruct",
     "name": "Mistral: Mistral Small 3.2 24B",
     "provider": "mistralai",
@@ -6409,22 +6665,6 @@
     "pricing": {
       "input": 0.075,
       "output": 0.19999999999999998,
-      "cacheRead": null,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
-    "id": "openai/o3-pro",
-    "name": "OpenAI: o3 Pro",
-    "provider": "openai",
-    "contextLength": 200000,
-    "maxOutput": 100000,
-    "openWeights": false,
-    "pricing": {
-      "input": 20,
-      "output": 80,
       "cacheRead": null,
       "cacheWrite": null
     },
@@ -6528,38 +6768,6 @@
     "intelligenceIndex": null
   },
   {
-    "id": "openai/o3",
-    "name": "OpenAI: o3",
-    "provider": "openai",
-    "contextLength": 200000,
-    "maxOutput": 100000,
-    "openWeights": false,
-    "pricing": {
-      "input": 2,
-      "output": 8,
-      "cacheRead": 0.5,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
-    "id": "openai/o3:batch",
-    "name": "OpenAI: o3 (batch)",
-    "provider": "openai",
-    "contextLength": 200000,
-    "maxOutput": 100000,
-    "openWeights": false,
-    "pricing": {
-      "input": 1,
-      "output": 4,
-      "cacheRead": 0.25,
-      "cacheWrite": null
-    },
-    "codingIndex": null,
-    "intelligenceIndex": null
-  },
-  {
     "id": "openai/gpt-4.1",
     "name": "OpenAI: GPT-4.1",
     "provider": "openai",
@@ -6585,7 +6793,7 @@
     "pricing": {
       "input": 1,
       "output": 4,
-      "cacheRead": 0.25,
+      "cacheRead": null,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -6617,7 +6825,7 @@
     "pricing": {
       "input": 0.19999999999999998,
       "output": 0.7999999999999999,
-      "cacheRead": 0.049999999999999996,
+      "cacheRead": null,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -6708,12 +6916,12 @@
     "name": "Google: Gemma 3 4B",
     "provider": "google",
     "contextLength": 131072,
-    "maxOutput": 117964,
+    "maxOutput": 16384,
     "openWeights": true,
     "pricing": {
-      "input": 0.04,
-      "output": 0.049999999999999996,
-      "cacheRead": 0.02,
+      "input": 0.049999999999999996,
+      "output": 0.09999999999999999,
+      "cacheRead": null,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -6948,11 +7156,11 @@
     "name": "DeepSeek: DeepSeek V3",
     "provider": "deepseek",
     "contextLength": 163840,
-    "maxOutput": 16384,
+    "maxOutput": 16000,
     "openWeights": true,
     "pricing": {
-      "input": 0.32,
-      "output": 0.8899999999999999,
+      "input": 0.2574,
+      "output": 1.0287,
       "cacheRead": null,
       "cacheWrite": null
     },
@@ -7273,7 +7481,7 @@
     "pricing": {
       "input": 0.075,
       "output": 0.3,
-      "cacheRead": 0.0375,
+      "cacheRead": null,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -7337,7 +7545,7 @@
     "pricing": {
       "input": 1.25,
       "output": 5,
-      "cacheRead": 0.625,
+      "cacheRead": null,
       "cacheWrite": null
     },
     "codingIndex": null,
@@ -7364,7 +7572,7 @@
     "name": "Auto Router",
     "provider": "openrouter",
     "contextLength": 2000000,
-    "maxOutput": null,
+    "maxOutput": 65536,
     "openWeights": false,
     "pricing": {
       "input": null,
@@ -7380,7 +7588,7 @@
     "name": "Auto Code",
     "provider": "openrouter",
     "contextLength": 2000000,
-    "maxOutput": 128000,
+    "maxOutput": 65536,
     "openWeights": false,
     "pricing": {
       "input": null,
@@ -7396,7 +7604,7 @@
     "name": "TypeSafe: Jev Router",
     "provider": "typesafe",
     "contextLength": 1000000,
-    "maxOutput": 128000,
+    "maxOutput": 65536,
     "openWeights": false,
     "pricing": {
       "input": null,
@@ -7428,7 +7636,7 @@
     "name": "Auto Router (Beta)",
     "provider": "openrouter",
     "contextLength": 2000000,
-    "maxOutput": 128000,
+    "maxOutput": 65536,
     "openWeights": false,
     "pricing": {
       "input": null,
